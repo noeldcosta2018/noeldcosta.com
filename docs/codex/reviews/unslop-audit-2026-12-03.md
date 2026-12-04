@@ -107,3 +107,44 @@ Not done (next batches, need Noel):
 3. Legacy `cc-*` loops in `globals.css`: confirm unused, then delete.
 
 Taste skill: not run (`TASTE_UNAVAILABLE` for this batch).
+
+---
+
+## Batch 2 review: expertise H1 (4 December 2026)
+
+Noel chose the H1 "ERP and AI services, from first call to go-live" and asked for H1 and numbering only. Branch `content/expertise-h1`, cut from `origin/master` `08a0546e` (batch 1 merged as PR #9 and live).
+
+| Locale | Old H1 | New H1 |
+| --- | --- | --- |
+| en | When ERP and AI Projects Go Wrong, Everything Falls Apart | ERP and AI services, from first call to go-live |
+| de | Wenn ERP- und KI-Projekte scheitern, bricht alles zusammen | ERP- und KI-Leistungen, vom ersten Gespräch bis zum Go-live |
+| es | Cuando los proyectos de ERP e IA fracasan, todo se viene abajo | Servicios de ERP e IA, de la primera llamada al go-live |
+| fr | Quand les projets ERP et IA tournent mal, tout s'effondre | Services ERP et IA, du premier appel au go-live |
+| it | Quando i progetti ERP e AI vanno male, crolla tutto | Servizi ERP e AI, dalla prima call al go-live |
+| pt | Quando os projetos de ERP e IA dão errado, tudo desmorona | Serviços de ERP e IA, da primeira conversa ao go-live |
+| nl | Als ERP- en AI-projecten misgaan, valt alles uit elkaar | ERP- en AI-diensten, van eerste gesprek tot go-live |
+| ru | Когда проекты ERP и ИИ идут не так, рушится всё | Услуги в области ERP и ИИ: от первого звонка до go-live |
+| el | Όταν τα έργα ERP και AI πηγαίνουν στραβά, καταρρέουν τα πάντα | Υπηρεσίες ERP και AI, από την πρώτη κλήση ως το go-live |
+| hr | Kad ERP i AI projekti krenu po zlu, sve se raspada | ERP i AI usluge, od prvog razgovora do puštanja u rad |
+| tr | ERP ve yapay zeka projeleri ters gittiğinde her şey çöker | İlk görüşmeden canlıya geçişe kadar ERP ve yapay zeka hizmetleri |
+| hi | जब ERP और AI प्रोजेक्ट गड़बड़ाते हैं, तो सब कुछ बिखर जाता है | ERP और AI सर्विसेज़, पहली कॉल से go-live तक |
+| ja | ERPとAIのプロジェクトが失敗すれば、すべてが崩れる | ERPとAIのサービス、初回の通話から本稼働まで |
+| ko | ERP와 AI 프로젝트가 잘못되면 모든 것이 무너집니다 | ERP 및 AI 서비스, 첫 통화부터 Go-Live까지 |
+| zh | ERP 和 AI 项目一旦出问题，一切都会崩塌 | ERP 与 AI 服务，从第一次通话到上线 |
+| zh-TW | ERP 與 AI 專案一旦出錯，一切都會跟著崩解 | ERP 與 AI 服務，從第一通電話到上線 |
+| ar | حين تتعثر مشاريع ERP والذكاء الاصطناعي، ينهار كل شيء | خدمات ERP والذكاء الاصطناعي، من المكالمة الأولى إلى التشغيل الفعلي |
+
+Reason: the old H1 was fear copy. The new one names the service and reuses each locale's existing wording for the page's own "From first call to go-live" section, so terms match the body. Translations were written by Claude from that wording; no native-language review happened.
+
+Also changed:
+- The four step headings lose their "1." to "4." prefixes in all 17 files, so the contents list no longer reads "11 1. Learn Your Business". English step headings are sentence case ("Launch + Keep it Simple" is "Launch and keep it simple").
+- `updated` is 2026-12-04 in all 17 files.
+- `src/data/chat-index.json`: the page's title entry (one line; the index was not regenerated).
+
+Unchanged: URL, title, meta description, canonical, hreflang (18 alternates), anchors used by the menu, footer and homepage (`#enterprise-applications`, `#oracle` and so on, which come from the grid, not these headings).
+
+Checks: `check-translation.mjs --pages erp-ai-services` passes for all 16 locales; `check-i18n.mjs` shows only its existing vocabulary warnings; `npm test` 333 passed; `npm run build` passed. Production build checked for EN, DE, AR, JA and zh-TW: status 200, H1, title, canonical, `lang`, and `dir="rtl"` on Arabic. Screenshots taken at 1440 and 390 px for EN and AR.
+
+Found, not changed (existing, other locales):
+1. The translated pages do not render the expertise grid that English has, and show the empty "01." to "06." headings as visible H2s. The contents list in Arabic runs the number into the text ("01استراتيجية").
+2. The intro paragraph and the lower sections are still fear copy (Noel deferred this).
