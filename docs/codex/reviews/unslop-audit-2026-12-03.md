@@ -148,3 +148,60 @@ Checks: `check-translation.mjs --pages erp-ai-services` passes for all 16 locale
 Found, not changed (existing, other locales):
 1. The translated pages do not render the expertise grid that English has, and show the empty "01." to "06." headings as visible H2s. The contents list in Arabic runs the number into the text ("01استراتيجية").
 2. The intro paragraph and the lower sections are still fear copy (Noel deferred this).
+
+---
+
+## Batch 3: AI Academy (`/ai-academy/`) audit, 4 December 2026
+
+Branch `design/academy-unslop`, cut from origin/master 909d7fdc. Page is English only
+(no entry in `locale-content-manifest.json`, no translated route), so no hreflang or
+RTL content is at stake; the shared header and footer still need an Arabic check.
+
+The academy is a deliberate sub-brand (yellow marker `#ffd37a`, cream paper) recorded in
+`DESIGN_SYSTEM.md`. The palette is not slop. The decorations layered on top of it are.
+
+### Signs found (`src/app/nd-academy.css`, `src/app/(site)/ai-academy/page.tsx`)
+
+1. Hard offset yellow shadows `10px 10px 0` on `.ar-turn`, `.ar-ba-after`, `.ar-day30-shot img`, `.ar-output img` and the "What is included" card.
+2. Tilted screenshots: `.ar-day30-shot` rotate 1.5deg, `.ar-output:nth-child` rotations.
+3. Highlighter underline marks behind headline words ("Two lanes", "One result", "are AI ready").
+4. Yellow sticky bar "For professionals with 10+ years behind them." (`.ar-bar`) with highlighter fill.
+5. Outlined 800-weight numerals with `-webkit-text-stroke` (`.ar-week-n` 01-04, `.ar-step-n`).
+6. Uppercase tracked labels: `.ar-lane-label`, `.ar-week-label`, `.ar-finish .k`, `.ar-table thead th`.
+7. Uppercase week titles ("BUILD YOUR SETUP", "IT WRITES") and "WHAT IS SAFE. WHAT IS HYPE. WHAT WORKS." block.
+8. Rotating circle stamp "My guarantee: I review until all four are accepted" (`.ar-stamp`), repeating the guarantee box below it.
+9. Radial accent wash behind the final CTA (`.ar-final`).
+10. CTA glow shadow and hover lift (`.ar-cta`, weight 700, translateY -1px).
+11. Dot-grid background (`.ar-dots`).
+12. Entrance animations on the ring diagram (`ar-rise`, `nd-draw`).
+13. Arrows between "How it runs" steps reading as decoration.
+
+### Proposed direction (five lines)
+
+- Keep the academy palette and the cream paper; it is the sub-brand.
+- Screenshots sit flat and straight on a hairline border; no offset shadows, no tilt.
+- One emphasis device per section: drop highlighter marks and the stamp, keep the guarantee box.
+- Numerals solid at normal weight; labels and week titles in sentence case.
+- Flat CTA without glow or lift, no radial wash, no dot grid, diagram shown at rest.
+
+Copy is unchanged in this batch, except casing of the uppercase titles, which is CSS only.
+
+### Batch 3 review (applied 4 December 2026, approved by Noel: "Yes, apply it")
+
+Files: `src/app/nd-academy.css`, `src/app/(site)/ai-academy/page.tsx` (stamp element removed). No copy,
+title, H1, URL or metadata change. H1 stays uppercase like every other page H1.
+
+- Offset yellow shadows removed from the turn card, Day 30 card, Day 30 photo, output images and offer card; hairline borders instead.
+- Tilt removed from the Day 30 photo and the four output images (and their hover un-tilt transition).
+- `.nd-mark` highlighter neutralised inside `.ar-page` only; the site-wide kit is untouched.
+- Hero bar is now a quiet line inside the hero with a 2px accent rule; the overlap padding on the numbers section is gone.
+- Week and step numerals: solid, weight 500, muted, tabular; outlined 800 weight removed.
+- Sentence case: lane labels, "Your work", week labels and titles, "You finish with", table head, and every `.nd-display` h2/h3/p on the page ("Day 30. You are AI ready.", "What is safe. What is hype. What works.").
+- Stamp removed (it repeated the guarantee box).
+- CTA weight 600, no glow, no lift, `:active` scale 0.98; final section radial wash removed; dead `.ar-dots` and `ar-rise` rules removed; ring diagram shows at rest.
+
+Not changed: hand-drawn notes and arrows ("Hi, I'm Noel", "30 days", "Wi-Fi is off"), the yellow lane colour, cream paper.
+
+Checks: `tsc` clean, eslint clean, 333/333 tests, `npm run build` passes. Desktop 1440 and mobile 390 screenshots in
+`unslop-2026-12-03/academy/`. `/ar/` renders `lang="ar" dir="rtl"`; this batch touches only academy-scoped CSS.
+Taste: TASTE_UNAVAILABLE.
