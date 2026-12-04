@@ -7,8 +7,8 @@ import { ASSISTANT_FALLBACK, retrieve, systemPrompt } from "@/lib/chat-assistant
 /**
  * POST /api/chat
  * Body: { messages: { role: "user" | "assistant", content: string }[], page?: string }
- * Answers with DeepSeek (OpenAI-compatible API) when DEEPSEEK_API_KEY is set,
- * and with Claude (ANTHROPIC_API_KEY) when DeepSeek is not set or fails.
+ * Answers with Claude (ANTHROPIC_API_KEY), and with DeepSeek (OpenAI-compatible
+ * API, DEEPSEEK_API_KEY) only when Claude is not set or fails.
  * Provider failures are logged with status and error text, never the key.
  * Conversations are not stored.
  */
@@ -50,10 +50,10 @@ export async function POST(request: NextRequest) {
   const docs = retrieve(`${lastUser.content} ${messages.length > 2 ? messages[messages.length - 3]?.content ?? "" : ""}`);
   const system = systemPrompt(docs, page);
 
-  // DeepSeek first when configured; Claude answers if DeepSeek is missing or fails.
+  // Claude first; DeepSeek answers only if Claude is missing or fails.
   let reply: string | undefined;
-  if (deepseekKey) reply = await askDeepSeek(deepseekKey, system, messages).catch(logFailure("DeepSeek"));
-  if (!reply && anthropicKey) reply = await askClaude(anthropicKey, system, messages).catch(logFailure("Claude"));
+  if (anthropicKey) reply = await askClaude(anthropicKey, system, messages).catch(logFailure("Claude"));
+  if (!reply && deepseekKey) reply = await askDeepSeek(deepseekKey, system, messages).catch(logFailure("DeepSeek"));
   // House style: no em dashes, even if the model produces one.
   return json({ reply: reply ? reply.replace(/\s*—\s*/g, ", ") : ASSISTANT_FALLBACK, ...(reply ? {} : { unavailable: true }) });
 }
@@ -77,7 +77,7 @@ async function failure(provider: string, res: Response): Promise<never> {
   throw new Error(`${provider} HTTP ${res.status} ${detail}`);
 }
 
-/** DeepSeek (OpenAI-compatible chat completions). Used when DEEPSEEK_API_KEY is set. */
+/** DeepSeek (OpenAI-compatible chat completions). Fallback when Claude is not set or fails. */
 async function askDeepSeek(key: string, system: string, messages: Msg[]): Promise<string | undefined> {
   const res = await fetch(ENDPOINT, {
     method: "POST",
@@ -96,7 +96,7 @@ async function askDeepSeek(key: string, system: string, messages: Msg[]): Promis
 }
 
 /**
- * Claude (Anthropic Messages API), used when only ANTHROPIC_API_KEY is set.
+ * Claude (Anthropic Messages API), the primary provider.
  * The API wants the conversation to start with the visitor and alternate, so
  * leading assistant turns are dropped and consecutive turns are merged.
  */
