@@ -258,3 +258,13 @@ Branch `fix/ar-back-arrow`, cut from origin/master `af9f0f14`.
 - Checks: tsc, eslint on the file, 333/333 tests, full build (3057 pages).
 - Browser: `/ar/sap-implementation/` arrow computes to `matrix(-1, 0, 0, 1, 0, 0)` and renders pointing right; `/sap-implementation/` arrow transform is `none`, unchanged.
 - Not changed: left arrows inside the cost calculator and solution builder tools ("← Back", "← Start over"). Those strings are English-only UI.
+
+## Batch 7: remove unused legacy animations (5 December 2026)
+
+Branch `chore/remove-unused-cc-animations`, cut from origin/master `5ac8f77a`.
+
+- Audit: the rules below are referenced only by `Hero.tsx`, `AICapabilities.tsx`, `TrackRecord.tsx`, `LogoScroll.tsx` and `Ticker.tsx`. None of those components is imported anywhere, so no page renders them.
+- Removed from `src/app/globals.css` (201 lines): keyframes `tick-scroll`, `logo-scroll`, `pulse-dot`, `fade-up-in`, `shine-sweep`, `cc-enter-up`, `cc-enter-up-word`, `cc-enter-scale`, `ken-burns`, `cc-fade-in`, `cc-pulse-dot`, `cc-scan`, `cc-cursor-blink`; classes `.cc-enter-*`, `.cc-ken-burns`, `.hero-stagger`, `.cc-pulse-dot`, `.cc-scan-line`, `.cc-cursor`; the matching `--animate-*` theme variables and reduced-motion exceptions.
+- Kept: `soft-pulse` and `.animate-soft-pulse`, used by `ToolOutput.tsx` on the three tool pages.
+- Checks: 333/333 tests, full build (3057 pages). None of the 3022 built HTML pages and none of the built JS uses a removed class name. Homepage renders normally; its stylesheet now holds only `nd-*` keyframes plus `soft-pulse`.
+- Not changed: the five dead components themselves, and `DESIGN_SYSTEM.md` lines 318-322, which still describe `.cc-pulse-dot`, `.cc-scan-line` and `.cc-cursor`. Both need Noel's call.
