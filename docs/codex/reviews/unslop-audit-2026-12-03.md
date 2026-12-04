@@ -233,3 +233,17 @@ No URL, title, meta description, H1, canonical or hreflang change.
 ### Still open
 - The Arabic contents rail runs numbers into the label ("01تطبيقات"), pre-existing.
 - Expertise intro and lower sections still lead with fear copy ("Failed implementations blow your budget").
+
+---
+
+## Batch 5: contents rail in right-to-left pages (4 December 2026)
+
+Approved by Noel: "Yes, fix it". Branch `fix/ar-rail-numbers` from origin/master 543d7fa7.
+
+Problem: in Arabic the contents rail ran the number into the label ("01تطبيقات") and drew the active bar on the wrong edge. The rail used physical `margin-right`, `border-left`, `margin-left` and a left-anchored radius.
+
+Change (`src/app/nd-theme.css`, rail block only): `margin-inline-end` on the number, `border-inline-start` on the list and items, `margin-inline-start`, logical end radii, and a mirrored hover nudge under `[dir="rtl"]`. Left-to-right pages compute the same values as before.
+
+Checks: `tsc`, 333/333 tests, `npm run build` pass. Computed styles: Arabic number has 8px on its left and the 2px bar on the right; English unchanged (8px right, bar left). Screenshots in `unslop-2026-12-03/ar-rail/`.
+
+Seen, not changed: the Arabic back link arrow still points left ("← الخبرة").
