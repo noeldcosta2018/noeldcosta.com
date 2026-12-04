@@ -54,7 +54,7 @@ export default function SideRail({
     <aside className="nd-rail">
       {back && (
         <Link className="back" href={back.href}>
-          <span aria-hidden="true">←</span>
+          <span className="back-arrow" aria-hidden="true">←</span>
           {back.label}
         </Link>
       )}
@@ -66,7 +66,7 @@ export default function SideRail({
           </span>
         )}
         {items.length > 0 && (
-          <nav className="nd-rail-steps" aria-label={`${current ?? label}: sections`} style={current ? { marginLeft: 16 } : undefined}>
+          <nav className="nd-rail-steps" aria-label={`${current ?? label}: sections`} style={current ? { marginInlineStart: 16 } : undefined}>
             {items.map((item, i) => (
               <a
                 key={item.id}

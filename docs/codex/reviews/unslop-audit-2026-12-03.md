@@ -247,3 +247,14 @@ Change (`src/app/nd-theme.css`, rail block only): `margin-inline-end` on the num
 Checks: `tsc`, 333/333 tests, `npm run build` pass. Computed styles: Arabic number has 8px on its left and the 2px bar on the right; English unchanged (8px right, bar left). Screenshots in `unslop-2026-12-03/ar-rail/`.
 
 Seen, not changed: the Arabic back link arrow still points left ("← الخبرة").
+
+## Batch 6: Arabic back-link arrow (5 December 2026)
+
+Branch `fix/ar-back-arrow`, cut from origin/master `af9f0f14`.
+
+- Problem: the side rail back link ("← الخبرة") pointed left on Arabic pages, away from the reading start.
+- Change: `src/components/site/SideRail.tsx` gives the arrow a `back-arrow` class; `src/app/nd-theme.css` mirrors it with `scaleX(-1)` under `[dir="rtl"]`. The same component's inline `marginLeft: 16` on the nested steps list is now `marginInlineStart: 16`, so the indent follows reading direction.
+- No copy, URL or SEO changes.
+- Checks: tsc, eslint on the file, 333/333 tests, full build (3057 pages).
+- Browser: `/ar/sap-implementation/` arrow computes to `matrix(-1, 0, 0, 1, 0, 0)` and renders pointing right; `/sap-implementation/` arrow transform is `none`, unchanged.
+- Not changed: left arrows inside the cost calculator and solution builder tools ("← Back", "← Start over"). Those strings are English-only UI.
