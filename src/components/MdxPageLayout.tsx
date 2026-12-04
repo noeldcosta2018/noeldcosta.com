@@ -164,7 +164,7 @@ export default function MdxPageLayout({
   const isLibrary = fm.slug === LIBRARY_SLUG;
   const isCaseStudies = fm.slug === "case-studies";
   const isPartners = fm.slug === PARTNERS_SLUG;
-  const isExpertiseHub = fm.slug === EXPERTISE_SLUG && isEnglish;
+  const isExpertiseHub = fm.slug === EXPERTISE_SLUG;
 
   const headings = body ? extractHeadings(body) : [];
   const railItems = isLibrary
@@ -239,7 +239,7 @@ export default function MdxPageLayout({
                 <img src={fm.hero} alt={fm.title} />
               </figure>
             )}
-            {isExpertiseHub && <ExpertiseAreas />}
+            {isExpertiseHub && <ExpertiseAreas locale={page.locale} prefix={prefix} />}
             {isLibrary && <ArticlesLibrary locale={page.locale} />}
             {isCaseStudies && <AiProjects locale={page.locale} level={2} />}
             {isPartners && !body && (

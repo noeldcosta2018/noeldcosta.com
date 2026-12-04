@@ -205,3 +205,31 @@ Not changed: hand-drawn notes and arrows ("Hi, I'm Noel", "30 days", "Wi-Fi is o
 Checks: `tsc` clean, eslint clean, 333/333 tests, `npm run build` passes. Desktop 1440 and mobile 390 screenshots in
 `unslop-2026-12-03/academy/`. `/ar/` renders `lang="ar" dir="rtl"`; this batch touches only academy-scoped CSS.
 Taste: TASTE_UNAVAILABLE.
+
+---
+
+## Batch 4: expertise page in every language (4 December 2026)
+
+Approved by Noel: "Headings + translate grid". Branch `design/expertise-i18n-grid` from origin/master d37c78b8.
+
+### Problems
+1. All 17 versions of `/erp-ai-services/` carried six empty H2s ("01." to "06."), each followed by the real heading: a WordPress layout leftover. 12 H2s where 6 were meant.
+2. The three-area grid (Enterprise applications, Data & analytics, AI) was English-only code, rendered only when `locale === "en"`. The 16 translated pages showed the rail links to it, but the sections were missing.
+
+### Changes
+- `content/pages/erp-ai-services/*.mdx` (17 files, not `.raw.mdx`): removed the `## 0N.` lines. No other text changed; line endings kept.
+- `src/components/pages/ExpertiseAreas.tsx`: takes `locale` and `prefix`; every string goes through `translator`, links through `localizeHref` (falls back to the English URL when a translation does not exist, for example `/tag/sap-joule/` in zh). Anchor ids stay English so menu and footer links work in every locale.
+- `src/components/MdxPageLayout.tsx`: the grid renders for every locale.
+- `src/i18n/locales/<16>.json` and `src/i18n/vocabulary.json`: 20 new strings (card texts, link labels, the circled phrase "84 government entities"). The other 18 grid strings were already translated for the homepage. Translations follow `docs/claude/i18n/ARTICLE-AGENT.md` language notes (formal address, SAP terms, Turkish "yapay zeka", Arabic Western digits, masculine first person). Machine-written by Claude; no native-speaker review has happened.
+
+No URL, title, meta description, H1, canonical or hreflang change.
+
+### Checks
+- `check-i18n`: 943/943 keys in every locale, no errors (warnings are older keys).
+- `check-translation --pages erp-ai-services`: OK in ar, es, fr, hi, it, nl, pt, ru, tr; WARN in de, el, hr, ja, ko, zh, zh-TW for "numbers missing" in untouched body text (number formatting, pre-existing).
+- `tsc`, eslint, 333/333 tests, `npm run build` (3057 pages) pass.
+- Local render: en, de, ar, ja, zh-CN show the grid with translated headings and localized links, zero empty number headings; `/ar/` has `lang="ar" dir="rtl"` and the grid mirrors correctly. Screenshots in `unslop-2026-12-03/expertise-i18n/`.
+
+### Still open
+- The Arabic contents rail runs numbers into the label ("01تطبيقات"), pre-existing.
+- Expertise intro and lower sections still lead with fear copy ("Failed implementations blow your budget").
