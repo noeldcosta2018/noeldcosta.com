@@ -75,11 +75,12 @@ const nextConfig: NextConfig = {
   // Noel's approval (7 October 2026). Checked before pages and the proxy.
   // WordPress media, feed and sitemap addresses: see wordpressSystemRedirects.
   redirects: async () => [...legacyRedirectRules(), ...wordpressSystemRedirects()],
-  // Security headers — applied globally. CSP intentionally omitted because
-  // the site loads external resources (Calendly embed, Google Fonts, OG
-  // image previews) that need a careful per-resource allowlist; doing it
-  // wrong silently breaks features. Will revisit as a dedicated task.
-  // Strict-Transport-Security is set at the Vercel platform layer already.
+  // Security headers — applied globally. The Content-Security-Policy below
+  // only sets directives that cannot block a resource the site loads
+  // (frame-ancestors, base-uri, object-src, upgrade-insecure-requests).
+  // A full script-src/connect-src allowlist is still a separate task: the
+  // site loads external resources (Calendly embed, Google Fonts, GTranslate,
+  // Stripe, OG image previews) and doing it wrong silently breaks features.
   headers: async () => [
     // The site-search data files are JSON for the search box, not pages:
     // keep them out of search results and SEO reports.
@@ -111,7 +112,16 @@ const nextConfig: NextConfig = {
         {
           key: "Permissions-Policy",
           value:
-            "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+            "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+        },
+        // Content-Security-Policy, safe subset: no other site may frame these
+        // pages (modern form of X-Frame-Options), injected <base> tags cannot
+        // redirect relative URLs, no plugin content, and any http:// resource
+        // is upgraded to https://.
+        {
+          key: "Content-Security-Policy",
+          value:
+            "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
         },
       ],
     },
