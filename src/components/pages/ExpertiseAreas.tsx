@@ -1,6 +1,11 @@
 import Link from "next/link";
+import { translator } from "@/i18n";
+import type { Locale } from "@/lib/locales";
+import { localizeHref } from "@/lib/link-repair";
 
-// Anchored expertise sections on /erp-ai-services/ (English). Each anchor is a
+// Anchored expertise sections on /erp-ai-services/ in every published
+// language. The English strings are keys into src/i18n/locales/<locale>.json;
+// anchors (ids) stay English so menu links work in every locale. Each anchor is a
 // destination in the Expertise menu. Copy comes from the approved revamp plan
 // (section 4.3), plus ServiceNow (added by Noel, 8 October 2026); no claims
 // beyond them.
@@ -131,7 +136,9 @@ function Circled({ text, phrase }: { text: string; phrase: string }) {
   );
 }
 
-export default function ExpertiseAreas() {
+export default function ExpertiseAreas({ locale = "en", prefix = null }: { locale?: Locale; prefix?: string | null }) {
+  const t = translator(locale);
+  const href = (h: string) => localizeHref(prefix, h);
   return (
     <div className="nd-areas">
       {AREAS.map((area) => (
@@ -140,18 +147,18 @@ export default function ExpertiseAreas() {
             <span className="nd-card-band" style={{ background: area.color }} aria-hidden="true" />
             <span className="num">{area.num}</span>
             <h2 id={`${area.id}-title`} className="nd-display">
-              {area.name}
+              {t(area.name)}
             </h2>
-            <p className="claim">{area.claim}</p>
+            <p className="claim">{t(area.claim)}</p>
           </div>
           <ul className="nd-area-items">
             {area.items.map((item) => (
               <li key={item.id} id={item.id} className="nd-card nd-glow">
-                <h3>{item.title}</h3>
-                <p className="text">{item.circle ? <Circled text={item.text} phrase={item.circle} /> : item.text}</p>
+                <h3>{t(item.title)}</h3>
+                <p className="text">{item.circle ? <Circled text={t(item.text)} phrase={t(item.circle)} /> : t(item.text)}</p>
                 {item.link && (
-                  <Link className="nd-textlink" href={item.link.href}>
-                    {item.link.label} <span aria-hidden="true">→</span>
+                  <Link className="nd-textlink" href={href(item.link.href)}>
+                    {t(item.link.label)} <span aria-hidden="true">→</span>
                   </Link>
                 )}
               </li>
