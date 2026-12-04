@@ -2,18 +2,14 @@ import type { NextConfig } from "next";
 import { legacyRedirectRules, wordpressSystemRedirects } from "./src/lib/legacy-redirects.mjs";
 
 // ---------------------------------------------------------------------------
-// Full Content-Security-Policy, currently sent as Content-Security-Policy-Report-Only.
+// Full Content-Security-Policy, enforced.
 //
-// Report-only means the browser blocks nothing: it only prints a console
-// message for anything the policy would have blocked. The small enforced CSP
-// further down (frame-ancestors, base-uri, object-src, upgrade-insecure-
-// requests) keeps protecting the site meanwhile.
-//
-// To enforce: check the browser console on the live site (home, an article
-// with a video, /book-a-call/ after the form, /contact-noel-erp-support/,
-// /books/, /de/, /admin/login/) for "[Report Only]" violations, then change
-// FULL_CSP_MODE below to "enforce". That one line replaces the small enforced
-// CSP with this full policy and drops the report-only header.
+// It ran report-only first and showed no violations on the live site (home,
+// /de/, an article with the video played, the S/4HANA article with the
+// Netlify tool, /book-a-call/, /contact-noel-erp-support/, /books/,
+// /admin/login/). To go back to report-only, set FULL_CSP_MODE below to
+// "report-only": the small safe CSP is then enforced and this full policy is
+// sent as Content-Security-Policy-Report-Only.
 //
 // Every host is here because the site loads it:
 // - img-src i.ytimg.com: YouTube thumbnails as plain <img> (article video
@@ -34,7 +30,7 @@ import { legacyRedirectRules, wordpressSystemRedirects } from "./src/lib/legacy-
 // script and JSON-LD. 'unsafe-eval' only in `next dev` (React needs it for
 // dev error stacks; neither React nor Next.js use eval in production).
 // ---------------------------------------------------------------------------
-const FULL_CSP_MODE = "report-only" as "report-only" | "enforce";
+const FULL_CSP_MODE = "enforce" as "report-only" | "enforce";
 
 function originOf(url: string | undefined): string | null {
   if (!url) return null;
@@ -166,11 +162,8 @@ const nextConfig: NextConfig = {
   // Noel's approval (7 October 2026). Checked before pages and the proxy.
   // WordPress media, feed and sitemap addresses: see wordpressSystemRedirects.
   redirects: async () => [...legacyRedirectRules(), ...wordpressSystemRedirects()],
-  // Security headers — applied globally. The enforced Content-Security-Policy
-  // only sets directives that cannot block a resource the site loads
-  // (frame-ancestors, base-uri, object-src, upgrade-insecure-requests). The
-  // full allowlist policy is sent report-only until it has been checked on
-  // the live site (FULL_CSP_MODE at the top of this file).
+  // Security headers — applied globally. The full Content-Security-Policy
+  // is enforced (FULL_CSP_MODE at the top of this file).
   headers: async () => [
     // The site-search data files are JSON for the search box, not pages:
     // keep them out of search results and SEO reports.
@@ -204,11 +197,10 @@ const nextConfig: NextConfig = {
           value:
             "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
         },
-        // Content-Security-Policy, safe subset (SAFE_CSP): no other site may
-        // frame these pages (modern form of X-Frame-Options), injected <base>
-        // tags cannot redirect relative URLs, no plugin content, and any
-        // http:// resource is upgraded to https://. Plus the full policy as
-        // Content-Security-Policy-Report-Only; see FULL_CSP_MODE at the top.
+        // Content-Security-Policy: the full policy (see FULL_CSP_MODE at the
+        // top). In report-only mode, the safe subset (SAFE_CSP) is enforced
+        // instead and the full policy is sent as
+        // Content-Security-Policy-Report-Only.
         ...cspHeaders,
       ],
     },
