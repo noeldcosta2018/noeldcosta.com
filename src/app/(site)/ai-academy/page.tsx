@@ -636,9 +636,6 @@ export default function AiAcademyPage() {
         <section data-tone="light" className="nd-section ar-offer" aria-labelledby="ar-offer-title">
           <div className="nd-container">
             <div className="ar-offer-card">
-              <p className="ar-stamp" aria-hidden="true">
-                <span>My guarantee: I review until all four are accepted.</span>
-              </p>
               <h2 id="ar-offer-title" className="nd-display nd-h2">
                 What is included
               </h2>
