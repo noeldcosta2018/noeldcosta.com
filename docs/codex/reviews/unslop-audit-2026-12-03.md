@@ -1,0 +1,109 @@
+# Unslop audit: noeldcosta.com (3 December 2026)
+
+- Skill: unslop (Damir Sokolovsky, CC BY 4.0), steps 1 to 4 only. No site code changed yet.
+- Live site captured 3 Dec 2026, headless Edge, 1440x900 and 390x844, cookies "Essential only".
+- Pages: `/`, `/ai-academy/`, `/case-studies/`, `/erp-ai-services/`, `/contact-noel-erp-support/`, `/agentic-ai-security-control-points/`, `/ar/`.
+- Source: worktree `worktrees/unslop`, branch `design/unslop`, cut from `origin/master` `6036d579`.
+- Earlier work: the Hallmark audit (7 Nov) and its fixes (PR #4, #5) already removed the fake dashboards, generated people, skyline video, spotlight, doodle overuse and count-ups. This audit lists only what is still there.
+
+## How heavy
+
+**Light slop on the main pages; medium on the academy.** The homepage, case studies and contact page are designed: real portrait, specific first-person copy, a real client table, left-aligned sections, one orange accent. What is left is a decoration layer in the shared theme (tinted gradients on surfaces, glows, many uppercase tracked labels) and a few component tells. Polish mode: keep the palette, type, layout and portrait; fix only what is listed.
+
+The academy is a separate yellow-and-cream sub-brand (recorded in `DESIGN_SYSTEM.md`) and carries more tells. It should be its own batch.
+
+## Signs found
+
+### Surfaces and color
+1. Every card is a 158deg tinted gradient (`.nd-card`, `src/app/nd-theme.css:392`); highlight cards too (`.nd-band :417`, `.nd-journey .loop :452`).
+2. Homepage callout "I start with the business process..." is a peach gradient card with an accent border and a star icon in a circle (`HomeSections.tsx:222`, `.nd-band`).
+3. Main nav is a vertical gradient with `blur(24px) saturate(1.18)` and an inset highlight (`nd-theme.css:276-277`).
+4. Dropdown panel is a gradient with an inset highlight (`:315`).
+5. Page banners have two radial colour washes (`.nd-banner .bg`, `:493`); the hero has a radial glow (`:219`) and a grid wash (`:231`).
+6. Reading progress bar is a gradient with an orange glow (`:312`).
+7. Side-rail active item is an accent gradient with an inset glow (`:546`).
+8. Books card is a navy gradient plus an orange radial wash in the corner (`:939`), a different black from the page.
+9. "Articles, tools and books" cards each have a different coloured top border (blue, teal, orange) for the category.
+10. Related-article placeholder is an orange radial wash (`nd-articles.css:257`).
+11. Orange glow shadow under primary buttons on the academy.
+
+### Type
+12. 69 uppercase rules with wide tracking (0.12em to 0.3em) across the CSS: eyebrows and crumbs (`:251`, `:518`), stat keys at 9.5px (`:377`), pills (`:413`), table heads (`:426`), footer and menu group labels (`:318`, `:333`, `:479`), rail labels (`:535`, `:542`), AI project sectors (`:878`), utility bar (`:754`).
+13. Uppercase expanded display used below the H1: expertise card titles ("SAP", "MICROSOFT", "ENTERPRISE APPLICATIONS"), the featured case title ("DECADE OF CUSTOM ECC..."), academy week titles ("IT BUILDS"), "DAY 30. YOU ARE AI READY."
+14. Labels at weight 700 (`.nd-label :255`, table heads, sectors).
+
+### Copy
+15. Expertise H1 is fear copy: "When ERP and AI projects go wrong, everything falls apart" (`/erp-ai-services/`).
+16. Expertise contents list has run-together numbering from legacy headings ("11 1. Learn Your Business", "12 2. Recommend What Works").
+17. Homepage "LAUNCHING SOON" pill above the academy goal.
+
+### Components
+18. Contact intake: option title and text run together ("Business consultingAn ERP, data or AI programme...") because the `<strong>` and `<span>` are inline (`CallIntake.tsx:61-66`). The chosen option is never highlighted: the CSS styles `aria-pressed`, the buttons set `aria-checked` (`nd-articles.css:692`). This is a real bug, not only slop.
+19. Free tools are a row of pill chips inside a tinted box.
+20. Recommendations are a looping marquee with fade edges and a Pause button (`nd-pages.css:56`).
+21. Academy process rail: seven circled numbers, the last filled orange.
+
+### Motion
+22. `transition: all` on chips, filter buttons, toggles and author links (`nd-archives.css:42, 126, 318`, `nd-articles.css:247`).
+23. Legacy `cc-*` loops (pulse dot, scan line, cursor blink, logo scroll) still in `globals.css:146-445`; check whether anything still uses them.
+
+### Academy only (separate batch)
+24. Hard yellow offset shadows on cards and photos, highlighter marks, outlined numerals "03", the yellow sticky label, uppercase week titles.
+
+### Right to left
+`/ar/` renders `lang="ar" dir="rtl"`, layout mirrored, arrows point the reading way. No RTL defects seen at this level.
+
+## What stays
+
+Noel's portrait, the "Hi, I'm Noel" note, the hero H1 in uppercase Archivo Expanded with the orange second line (approved MDLBeast foundation), the ink-navy ramp, orange `#ff7a2f`, the client table, the books render, the AI project text list, the article template.
+
+## Direction
+
+- **Product.** Noel's own site, where enterprise leaders, mostly in the Middle East, find an independent adviser for ERP, data and AI programmes, and consultants find his academy, books and tools.
+- **Character.** Plain-spoken, senior, exact.
+- **World.** A steering-committee room on a late night in the Gulf: dark decks, the month-end close calendar, figures someone has signed off. Ink-navy neutrals (the current ramp), one orange.
+- **Moments.** Noel's real portrait in the hero; the signed-off figures (hero stats, "Programmes I've worked on", case-study numbers); the book covers.
+- **Signature.** The short orange rule before a sentence-case section label. It is the only orange decoration; everything else orange is an action or a signed-off number.
+
+## Proposed batch 1 (shared theme + homepage + contact bug)
+
+1. Surfaces: cards, bands, nav, dropdown, banners, rail, books card become flat surfaces from the ramp with 6 to 10% hairlines; hero glow, grid wash and banner washes removed; progress bar solid with no glow.
+2. Callout: no card and no star; a pulled quote with the orange rule.
+3. Article cards: one hairline, category as muted text.
+4. Labels: sentence case, 12px, weight 500, tracking 0.02em. Uppercase display stays on page H1s only.
+5. "Launching soon" as quiet text; free tools as plain text links.
+6. Recommendations: static row with swipe on all sizes, no loop.
+7. `transition: all` replaced with named properties.
+8. Contact intake: title on its own line, selected state fixed.
+
+Suggestions for later batches: expertise H1 and contents list (copy change in 17 languages), academy sub-brand pass.
+
+Part of unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+
+---
+
+## Batch 1 review (3 December 2026)
+
+Noel approved batch 1 ("Yes, batch 1"). Applied on `design/unslop`, uncommitted. CSS only: `src/app/nd-theme.css`, `nd-pages.css`, `nd-articles.css`, `nd-archives.css`. No copy, content, route, SEO or translation file changed.
+
+| Pass | What changed |
+| --- | --- |
+| Surfaces | Card, highlight, nav and dropdown gradients are flat (token stops equal, inset highlights removed). Hero glow, grid wash, banner washes, books-card wash and placeholder washes removed. Progress bar, crumb rule and tool status dot have no glow. Rail active item is a surface step with a 2px accent rule. |
+| Callout | `.nd-band` is a pulled statement with the orange rule on the inline-start side; no card, tint or star. Also applies to the safeguard band, tag and coming-soon pages. |
+| Card bands | Coloured top bands on cards hidden site-wide (`.nd-card-band`); related-article cards use a hairline. |
+| Labels | 60 uppercase tracked rules now sentence case with 0.01em tracking; 700 labels are 600. Eyebrow and crumb 13px, stat keys 12px, `.nd-label` 12.5px. Uppercase display kept on `.nd-display` H1s and banners; smaller display heads (books, footer, related, CTA) are sentence case. Academy (`ar-*`) left for its own batch. |
+| Status pill | `.nd-pill` is quiet muted text with a 6px accent dot ("Launching soon", counts, "Free tool"). |
+| Free tools | Plain underlined text links under a hairline. |
+| Motion | Recommendations and video strips no longer loop: static rows people scroll or swipe, clones and Pause button hidden. Card lift on hover replaced by a border and surface step. Button lift and glow removed; press scales to 0.98. Every `transition: all` named. |
+| Contact bug | Intake option title and line on separate lines; selected option now shows (CSS matched `aria-pressed`, buttons set `aria-checked`). |
+
+Checks: `tsc` clean, `eslint src/app src/components/home` clean, `npm test` 333 passed, `npm run build` passed (twice). Production build captured at 1440 and 390 px for home, academy, case studies, expertise, contact, the agentic AI article and `/ar/`: no horizontal scroll anywhere, `/ar/` keeps `lang="ar" dir="rtl"` with the statement rule on the right. Contact intake click tested in the browser: chosen option gets the accent border, no console errors. One later line (related-card border) was checked in code only, not rebuilt.
+
+Screenshots: `unslop-2026-12-03/`.
+
+Not done (next batches, need Noel):
+1. Expertise H1 fear copy and the doubled contents numbering (copy in 17 languages).
+2. Academy sub-brand pass (offset shadows, highlighter, outlined numerals, uppercase week titles).
+3. Legacy `cc-*` loops in `globals.css`: confirm unused, then delete.
+
+Taste skill: not run (`TASTE_UNAVAILABLE` for this batch).
