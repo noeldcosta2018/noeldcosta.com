@@ -285,7 +285,7 @@ const AREAS = [
 export function Expertise({ locale }: L) {
   const { tr, href } = tools(locale);
   return (
-    <section className="nd-section" id="expertise" aria-labelledby="expertise-title">
+    <section data-tone="light" className="nd-section" id="expertise" aria-labelledby="expertise-title">
       <div className="nd-container">
         <SectionHead
           eyebrow={tr("Expertise")}
@@ -608,7 +608,7 @@ export function WorkingWithMe({ locale }: L) {
     "I came to ERP through finance and internal audit, so I look at the close, the controls and the numbers first.",
   ];
   return (
-    <section className="nd-section" aria-labelledby="why-title">
+    <section data-tone="light" className="nd-section" aria-labelledby="why-title">
       <div className="nd-container nd-why">
         <div>
           <h2 id="why-title" className="nd-display nd-h2">
@@ -751,7 +751,7 @@ export function Ecosystem({ locale }: L) {
 export function SignupBand({ locale }: L) {
   const { tr, href } = tools(locale);
   return (
-    <section className="nd-section" id="newsletter" aria-labelledby="signup-title">
+    <section data-tone="light" className="nd-section" id="newsletter" aria-labelledby="signup-title">
       <div className="nd-container nd-split">
         <div>
           <h2 id="signup-title" className="nd-display nd-h2">
