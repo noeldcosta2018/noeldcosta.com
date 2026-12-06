@@ -1,16 +1,19 @@
 # Design System
 
-## Read this first: what actually ships (updated 8 November 2026)
+## Read this first: what actually ships (v3, updated 6 December 2026)
 
-The live site no longer uses the Command Center tokens described further
-down. The revamp (see `CLAUDE.md`, "Current direction") replaced them with
-the `nd-` system. Until this file is rewritten in full, the section below is
-the source of truth and the Command Center section is history.
+The live site uses the `nd-` system described in this section. The Command
+Center tokens further down are history. v3 (5 and 6 December 2026, batches 1
+to 6) moved the palette to warm black and warm paper, made mixed mode the
+default, added depth to surfaces, moved display type to normal width and
+sentence case, and changed how the header sits over the hero. Batch reviews
+live in `docs/codex/reviews/capexo-mock-2026-12-05/batch1` to `batch6`.
 
 ### Source files
 
-- `src/app/nd-theme.css`: tokens (`:root`), dark default, light and hybrid
-  themes, every shared `nd-` component.
+- `src/app/nd-theme.css`: tokens (`:root`), the three themes, every shared
+  `nd-` component. The v3 rules that are not token changes sit at the end of
+  the file, each block dated.
 - `src/app/nd-articles.css`, `nd-archives.css`, `nd-pages.css`: articles,
   archives and case studies, contact, chat, recommendations.
 - `src/app/nd-academy.css`: the AI Academy sub-palette (see below).
@@ -24,41 +27,178 @@ The layout, type and motion patterns follow the MDLBeast source approved in
 `CLAUDE.md` (6 October 2026). Reuse patterns only; never its copy, data,
 client names, logos or media.
 
+### Themes
+
+One toggle in the header cycles three themes. The choice is stored in
+`localStorage` as `nd-theme-v2` and set as `data-theme` on `<html>`.
+
+1. **Mixed (`hybrid`), the default.** Dark tokens for the page, with light
+   areas painted on top. Light areas are sections marked `data-tone="light"`
+   on pages whose `<main>` has `.nd-tones` (homepage, AI Academy). On other
+   pages, everything between the banner and the closing band is light. So the
+   hero, the banners, the homepage's videos and academy band and the closing
+   call stay dark, and the reading area is light.
+2. **Light.** Light tokens everywhere, except the closing call.
+3. **Dark.** Dark tokens everywhere.
+
+The light-area selector list appears in several rules (tokens, the legacy
+bridge, the logo swap, image treatments). Keep every copy in step when the
+list changes. It sits inside `:is()` so a browser that cannot parse `:has()`
+skips that one selector and keeps the rule.
+
 ### Colour
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--bg`, `--bg2` | `#06090e`, `#0a0e15` | Page and hero field (dark default) |
-| `--panel`, `--panel2` | `#0e131c`, `#121a26` | Cards and panels |
-| `--ink`, `--ink-soft` | `#eef2f7`, `#c4ccd6` | Headings, body |
-| `--mut`, `--mut2` | `#a8b3c5`, `#8e9aae` | Meta, labels |
-| `--accent` | `#ff7a2f` (dark), `#c2410c` (light) | Primary action, the one highlight per statement |
-| `--area-apps`, `--area-data`, `--area-ai` | `#2476d7`, `#0f828d`, `#be5926` | Only where colour carries meaning |
+Dark tokens are the `:root` defaults. Light tokens apply in light mode and in
+the light areas of mixed mode.
 
-`--accent2` (`#5b8def`) and `--bg-glow` remain in the token block but should
-not be used for decoration.
+| Token | Dark | Light | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#12100e` | `#faf8f5` | Page canvas |
+| `--bg2` | `#171411` | `#f4f1ec` | Raised section, hero field |
+| `--panel` | `#1d1916` | `#ffffff` | Cards and panels |
+| `--panel2` | `#24201c` | `#f4f1ec` | Hover and nested panels |
+| `--line`, `--line2` | warm white at 8% and 15% | `#e8e3db`, `#d6cfc4` | Hairlines, borders |
+| `--ink` | `#f3eee8` | `#1f1b18` | Headings, strong text |
+| `--ink-soft` | `#cfc6bc` | `#4d4640` | Body |
+| `--mut`, `--mut2` | `#a39a90`, `#948a80` | `#6b645c`, `#736a61` | Meta, labels |
+| `--accent` | `#ff7a2e` | `#c2410c` | Primary action, the one highlight per statement |
+| `--accent-hover` | `#ff9152` | `#a8370a` | Hover on the accent |
+| `--accent-fg` | `#1a0d05` | `#ffffff` | Text on the accent |
+| `--area-apps`, `--area-data`, `--area-ai` | `#2476d7`, `#0f828d`, `#be5926` | `#1e63b5`, `#0e7c86`, `#d2622a` | Only where colour carries meaning |
+
+Notes:
+
+1. The light accent is the darker `#c2410c`. Brighter oranges fall below
+   4.5:1 for text on the light canvas.
+2. The closing call (`.nd-close`) is the one dark stage in every theme: canvas
+   `#0c0a09` with an ember glow. Its tokens are set on the band itself.
+3. `--accent2` and `--bg-glow` remain in the token block. Do not use them
+   for decoration.
+4. One accent per page. No blue or purple gradients.
+
+### Surfaces and depth
+
+1. Cards (`.nd-card`) and panels use a soft vertical gradient from
+   `--tile-grad-hi-a` to `--tile-grad-a`, a `--line` border and
+   `--shadow-card`. Hover on interactive cards uses `--shadow-lift`.
+2. Shadows are tinted, never pure black on light: light shadows use the ink
+   colour `rgba(31, 27, 24, …)` with a warm brown in the lift. Dark shadows
+   add a faint warm top edge (`inset 0 1px 0`).
+3. The homepage expertise areas ("What I work on") are raised tiles with the
+   same surface. Do not turn other homepage groups into cards: articles and
+   recommendations already use cards.
+4. A fine grain layer (`body::after`, 3.5 to 4.5% opacity, no pointer events,
+   hidden in print) gives flat surfaces texture.
+5. Frosted surfaces (`--glass`) fall back to solid panels under
+   `prefers-reduced-transparency`.
+
+### Radius
+
+| Token or value | Use |
+| --- | --- |
+| `--radius-card` (14px) | Cards, tables, rail boxes |
+| `--radius-figure` (16px) | Panels, figures, photos, menu panels, expertise tiles |
+| 10px | Buttons (`.nd-btn`) |
+| 6 to 8px | Small controls, links with a focus ring |
+| 999px | Pills, counts, round buttons |
+
+Nothing larger than 16px on a card.
+
+### Buttons
+
+1. **Primary (`.nd-btn-primary`).** The accent, with a slightly lighter top
+   edge and a soft accent shadow. Text is `--accent-fg`: near-black on the
+   dark accent (7.3:1), white on the light accent (5.2:1). This replaced the
+   white primary button of 7 October 2026.
+2. **Secondary (`.nd-btn-secondary`).** Frosted glass with a `--line2`
+   border, so it reads on photos and plain surfaces. The border turns accent
+   on hover.
+3. **Text link (`.nd-textlink`).** Accent text with an arrow.
+4. Press: `scale(0.98)`. Focus: 2px accent outline, 3px offset.
+5. The books panel keeps a white primary button on its dark photo.
 
 ### Type
 
-- Display: Archivo at 125% width (`.nd-display`), uppercase, for H1 and
-  section heads. Stand-in for GT Standard Extended.
-- Body: Outfit. Description text and the menus: Instrument Sans.
-- Hand notes: Caveat (`.nd-hand`, `HandNote`).
-- Figures and code: JetBrains Mono.
-- Arabic: Noto Kufi Arabic (display) and IBM Plex Sans Arabic (text).
+Fonts are unchanged by v3. Eudoxus Sans is under consideration for display
+and text; it needs a licence decision before any swap.
+
+| Role | Font | Notes |
+| --- | --- | --- |
+| Display (`.nd-display`, `.nd-h2`, hero H1) | Archivo | Normal width through `--display-stretch: 100%` (was 125%). Weight 400, sentence case. |
+| Card and row titles | Archivo | Weight 500 |
+| Body, buttons, header | Outfit | |
+| Descriptions and menus | Instrument Sans | |
+| Hand notes (`.nd-hand`, `HandNote`) | Caveat | |
+| Figures and code | JetBrains Mono | Hero figures are Archivo 500, 26px |
+| Arabic | Noto Kufi Arabic (display), IBM Plex Sans Arabic (text) | Arabic keeps its own heavier weights |
+
+Rules:
+
+1. Contrast comes from size and colour. Headlines stay regular weight and
+   sentence case.
+2. Headline tracking is `-0.025em` for Latin, Cyrillic and Greek pages only
+   (en, de, es, fr, it, nl, pt, ru, tr, el, hr). Arabic, Hindi, Japanese,
+   Korean and Chinese keep default spacing: negative tracking breaks Arabic
+   joining and Devanagari conjuncts, and cramps CJK.
+3. Hero H1: `clamp(34px, 3.9vw, 56px)`, line height 1.04, max width 690px so
+   longer lines (German) stay clear of the portrait. Hero sub-line 16px, 17px
+   from 768px.
+4. **Exception, pending copy approval:** page banner titles
+   (`.nd-banner h1.nd-display`) stay uppercase with no tracking. About 18
+   service pages have Title Case banner titles; capitals hide that until Noel
+   approves sentence-casing the copy.
+5. To bring the wide display back, change `--display-stretch`. Do not
+   hard-code `font-stretch` in components.
+
+### Hero
+
+1. The homepage hero is dark in mixed and dark modes and light in light mode.
+   Its field is the static `--hero-wash` gradient: an ember glow in dark, a
+   peach glow in light. No video, grid or cursor effects.
+2. The portrait fades out on all four sides (`mask-image`), mirrored for
+   right to left. Real photos of Noel only.
+3. The current photo has a bright studio window behind the head, which shows
+   as a lighter patch on the dark hero. A stronger mask would fade the head
+   too. The fix is a photo with a darker backdrop.
+
+### Header
+
+1. Two rows on wide screens: a utility row (books, YouTube, subscribe,
+   contact, language, saved articles, theme) above the main row. The utility
+   row slides away once the page scrolls.
+2. **Clear at the top.** On pages that open with the hero or a banner
+   (including articles, whose banner sits inside the article), the header has
+   no fill, border or blur until the page scrolls 8px. Other pages, and any
+   page while the mobile menu is open, get a solid header.
+3. **Light once scrolled, in mixed mode.** The scrolled header takes the light
+   tokens and the dark monogram, so it matches the light reading area. Light
+   and dark modes keep their own header colours.
+4. Known trade-off: in mixed mode the scrolled header stays light over the
+   dark hero and the dark bands lower on the homepage. A header that follows
+   the section under it would need a script change in `NavClient.tsx`.
+5. AI Academy has its own header styling and keeps a solid header.
+
+### Motion
+
+1. Framer Motion is the only motion layer. Reveals are restrained and respect
+   `prefers-reduced-motion`.
+2. Hover and colour transitions: 200 to 300ms on `--ease`
+   (`cubic-bezier(0.2, 0.8, 0.2, 1)`). No bounce, no scroll hijacking, no
+   count-up figures.
 
 ### Decoration rules (Hallmark audit, 7 November 2026)
 
 These came out of `docs/codex/reviews/hallmark-ai-slop-audit-2026-11-07.md`
-in the workspace root.
+in the workspace root. v3 keeps all of them.
 
 1. Accent highlight (`.nd-hl`) only on the hero H1, page banners and the
    closing band. Section heads (`.nd-h2`) are one colour.
 2. At most two hand-drawn notes per page, and only where Noel points at
    something a reader could miss. No arrows around buttons. Ticks and
    crosses in lists are icons, not notes, and are fine.
-3. Hero and banner fields are flat. No looping video under a scrim, no grid
-   wash, no cursor spotlight, no cursor-lit borders, no magnetic buttons.
+3. Hero and banner fields are static. The `--hero-wash` gradient is the only
+   texture. No looping video under a scrim, no grid wash, no cursor
+   spotlight, no cursor-lit borders, no magnetic buttons.
 4. Figures render as written. No count-up.
 5. No generated pictures of screens, dashboards or charts. Retired article
    heroes are listed in `src/lib/retired-images.ts`; case studies are
@@ -70,7 +210,17 @@ in the workspace root.
 
 `/ai-academy/` uses a cream paper (`--ar-paper`), a yellow marker
 (`--ar-marker`) and offset card shadows that appear nowhere else. This is a
-deliberate sub-brand for the programme page. Keep it on that page only.
+deliberate sub-brand for the programme page. Keep it on that page only. In
+light mode, and in the light sections of mixed mode, the page uses a warmer
+paper (`#f6f1e7`) than the site's light canvas.
+
+### Open decisions (Noel)
+
+1. Eudoxus Sans licence, before any font change.
+2. A hero photo with a darker backdrop.
+3. Sentence-casing about 18 Title Case banner titles (changes H1 text on
+   ranking pages).
+4. Whether the header should follow the section under it.
 
 ---
 
