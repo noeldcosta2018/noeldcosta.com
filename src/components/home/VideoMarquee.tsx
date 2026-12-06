@@ -2,24 +2,23 @@ import { CHANNEL_URL, formatDuration, getChannelVideos, type ChannelVideo } from
 import { translator } from "@/i18n";
 import type { Locale } from "@/lib/locales";
 
-// Every video on the channel, moving in two slow rows (opposite directions).
-// Pure CSS animation: pauses on hover and keyboard focus, and becomes a
-// swipeable static row under reduced motion. Links open the video on YouTube.
+// Every video on the channel in one static row that people scroll or swipe
+// themselves (unslop, 6 Dec 2026: one row, no loop, no cloned copy).
+// Links open the video on YouTube.
 
 // YouTube titles use dashes as separators; the site uses a colon instead.
 function plainTitle(title: string): string {
   return title.replace(/\s*[\u{2013}\u{2014}]\s*/gu, ": ");
 }
 
-function VideoCard({ video, hidden, titleLang }: { video: ChannelVideo; hidden?: boolean; titleLang?: string }) {
+function VideoCard({ video, titleLang }: { video: ChannelVideo; titleLang?: string }) {
   const length = formatDuration(video.duration);
   return (
-    <li className="nd-vcard" aria-hidden={hidden || undefined}>
+    <li className="nd-vcard">
       <a
         href={`https://www.youtube.com/watch?v=${video.id}`}
         target="_blank"
         rel="noopener noreferrer"
-        tabIndex={hidden ? -1 : undefined}
         className="nd-glow"
       >
         <span className="thumb">
@@ -48,16 +47,12 @@ function VideoCard({ video, hidden, titleLang }: { video: ChannelVideo; hidden?:
   );
 }
 
-function Row({ videos, reverse, label, titleLang }: { videos: ChannelVideo[]; reverse?: boolean; label: string; titleLang?: string }) {
+function Row({ videos, label, titleLang }: { videos: ChannelVideo[]; label: string; titleLang?: string }) {
   return (
-    <div className={`nd-marquee${reverse ? " reverse" : ""}`} role="region" aria-label={label}>
+    <div className="nd-marquee" role="region" aria-label={label}>
       <ul className="track">
         {videos.map((v) => (
           <VideoCard key={v.id} video={v} titleLang={titleLang} />
-        ))}
-        {/* Second copy makes the loop seamless; hidden from assistive tech and keyboard. */}
-        {videos.map((v) => (
-          <VideoCard key={`${v.id}-copy`} video={v} hidden titleLang={titleLang} />
         ))}
       </ul>
     </div>
@@ -69,9 +64,6 @@ export default async function VideoMarquee({ locale = "en" }: { locale?: Locale 
   const titleLang = locale === "en" ? undefined : "en";
   const videos = await getChannelVideos();
   if (videos.length === 0) return null;
-  const half = Math.ceil(videos.length / 2);
-  const top = videos.slice(0, half);
-  const bottom = videos.slice(half);
 
   return (
     <section className="nd-section nd-videos" id="videos" aria-labelledby="videos-title">
@@ -91,8 +83,7 @@ export default async function VideoMarquee({ locale = "en" }: { locale?: Locale 
         </div>
       </div>
       <div className="nd-marquee-wrap">
-        <Row videos={top} label={tr("Latest videos")} titleLang={titleLang} />
-        {bottom.length > 0 && <Row videos={bottom} reverse label={tr("More videos")} titleLang={titleLang} />}
+        <Row videos={videos} label={tr("Latest videos")} titleLang={titleLang} />
       </div>
     </section>
   );
