@@ -47,7 +47,8 @@ function SectionHead({
   lede,
   link,
 }: {
-  /** Section label. Used sparingly: at most one section in three carries one. */
+  /** Section label. The homepage uses none (6 Dec 2026): a label above every
+   *  heading read as a template habit, and the headings already say it. */
   eyebrow?: string;
   id: string;
   title: string;
@@ -228,55 +229,50 @@ export function HowIHelp({ locale }: L) {
   );
 }
 
+// "What I work on" (6 Dec 2026): one stance per area, how I help, one example
+// already on record elsewhere on the site, then the platforms. Plain English
+// for an international audience; each phrase is translated on its own.
 const AREAS = [
   {
     id: "area-apps",
-    num: "01",
-    color: "var(--area-apps)",
-    chip: "SAP · Oracle · Microsoft · ServiceNow",
     name: "Enterprise applications",
-    claim: "Pick the right platform. Then make the programme deliver.",
-    text: "I help you choose between SAP, Oracle, Microsoft and ServiceNow, connect the work to your business processes and keep delivery focused on what the business needs.",
+    stance: "Understand the business first. Then choose the system.",
     points: [
-      "Platform choice and business case across SAP, Oracle, Microsoft and ServiceNow, before you sign",
-      "The migration route: upgrade, re-implement or move in phases",
-      "Independent oversight of SI-led programmes, from design to go-live and after",
-      "Recovery when a programme has slipped on time, budget or scope",
+      ["Choosing a platform.", "An independent view before you sign a contract."],
+      ["Planning the move.", "Upgrade, rebuild or move step by step, based on how your business works."],
+      ["Overseeing the programme.", "An independent check on the implementation partner, from design to after go-live."],
+      ["Recovering a programme.", "When it is late or over budget, a clear plan to get it back on track."],
     ],
+    example: "Adviser on a move to Oracle Fusion for 84 government entities.",
     products: "SAP S/4HANA · Oracle Fusion · Microsoft Dynamics 365 · ServiceNow",
     link: { label: "Enterprise applications", href: "/erp-ai-services/#enterprise-applications" },
   },
   {
     id: "area-data",
-    num: "02",
-    color: "var(--area-data)",
-    chip: "Databricks · Microsoft · SAP Analytics Cloud",
-    name: "Data & analytics",
-    claim: "Bring your data into the decisions that matter.",
-    text: "I help you shape the data and reporting work behind better decisions, on Databricks, Microsoft or SAP. The starting point is what people need to know, not how many dashboards to build.",
+    name: "Data and analytics",
+    stance: "Reports that leaders can trust.",
     points: [
-      "Finance and management reporting that holds up at month-end close",
-      "Planning and reporting across your ERP and other systems",
-      "A data foundation that joins ERP data with the rest of the business, including Databricks",
-      "Data quality for migrations, so the new system starts with numbers people trust",
+      ["Finance reporting.", "Numbers that match the accounts at month-end."],
+      ["Planning.", "One set of numbers across all your systems."],
+      ["A data platform.", "On Databricks, Microsoft or SAP, joining ERP data with the rest of the business."],
+      ["Clean data for a new system.", "So it starts with numbers people trust."],
     ],
+    example: "Built and ran the SAP centre of excellence at a national airline, including finance reporting.",
     products: "Databricks · Microsoft reporting · SAP Analytics Cloud",
     link: { label: "Data and analytics", href: "/erp-ai-services/#data-and-analytics" },
   },
   {
     id: "area-ai",
-    num: "03",
-    color: "var(--area-ai)",
-    chip: "Enterprise · Private · Joule",
     name: "AI",
-    claim: "Make your systems smart, where it pays back.",
-    text: "I help you put AI to work on the systems you already run: the right use cases, private AI where data must stay inside, and AI steps in ERP processes with a person approving what matters.",
+    stance: "Start with the few AI uses that pay back.",
     points: [
-      "Choosing the few AI use cases worth funding, and dropping the rest",
-      "Private AI that keeps company information inside your own environment",
-      "AI steps inside ERP processes, with a person approving what matters",
-      "SAP Joule and other built-in AI: what your licence includes and what it needs",
+      ["Choosing what to build.", "The two or three uses worth funding first."],
+      ["Private AI.", "Your company data stays inside your own systems."],
+      ["AI in daily processes.", "A person still approves the important steps."],
+      ["SAP Joule.", "What your licence already includes, and what you need to use it."],
     ],
+    example: "A private AI assistant that helps government staff find answers in their own policies and rules.",
+    products: "Enterprise AI · Private AI · SAP Joule",
     link: { label: "Enterprise and private AI", href: "/erp-ai-services/#enterprise-ai" },
   },
 ];
@@ -287,49 +283,51 @@ export function Expertise({ locale }: L) {
     <section data-tone="light" className="nd-section" id="expertise" aria-labelledby="expertise-title">
       <div className="nd-container">
         <SectionHead
-          eyebrow={tr("Expertise")}
           id="expertise-title"
           title={tr("What I work on")}
-          lede={tr("Each area stands on its own. Most of my work touches at least two of them.")}
+          lede={tr("Most programmes I work on cover two or more of these areas.")}
           link={{ label: tr("All expertise"), href: href(EXPERTISE) }}
         />
-        {/* Typographic index: one promise per area and the work behind it,
-            separated by hairlines. No chips, numbers, dots or colour bars. */}
+        {/* Editorial index: full-width rows ruled in hairlines, no cards. The
+            stance stays in view on wide screens while the detail scrolls. */}
         <div className="nd-practice">
           {AREAS.map((a) => (
             <article key={a.id} className="nd-practice-row" aria-labelledby={a.id} data-inview>
-              <header>
-                <h3 id={a.id} className="nd-in">
+              <header className="nd-practice-head">
+                <h3 id={a.id} className="nd-practice-area nd-in">
                   {tr(a.name)}
                 </h3>
-                <p className="nd-in" style={{ ["--d" as string]: 1 }}>
-                  {tr(a.claim)}
+                <p className="nd-practice-stance nd-in" style={{ ["--d" as string]: 1 }}>
+                  {tr(a.stance)}
                 </p>
                 <Link className="nd-practice-link nd-in" style={{ ["--d" as string]: 2 }} href={href(a.link.href)}>
                   {tr(a.link.label)} <span aria-hidden="true">→</span>
                 </Link>
               </header>
-              <div>
+              <div className="nd-practice-body">
+                <p className="nd-practice-label">{tr("How I help")}</p>
                 <ul>
-                  {a.points.map((p, i) => (
-                    <li key={p} className="nd-in" style={{ ["--d" as string]: i + 2 }}>
-                      {tr(p)}
+                  {a.points.map(([lead, rest], i) => (
+                    <li key={lead} className="nd-in" style={{ ["--d" as string]: i + 1 }}>
+                      <b>{tr(lead)}</b> {tr(rest)}
                     </li>
                   ))}
                 </ul>
-                {"products" in a && a.products && (
-                  <p className="nd-practice-note nd-in" style={{ ["--d" as string]: a.points.length + 2 }}>
-                    {/* Each product is its own isolated run, so Latin names keep their order in Arabic. */}
-                    {tr(a.products)
-                      .split(/\s*·\s*/)
-                      .map((item, i) => (
-                        <span key={item}>
-                          {i > 0 && (locale === "ar" ? "، " : ", ")}
-                          <bdi>{item}</bdi>
-                        </span>
-                      ))}
-                  </p>
-                )}
+                <div className="nd-practice-example">
+                  <p className="nd-practice-label">{tr("Example")}</p>
+                  <p>{tr(a.example)}</p>
+                </div>
+                <p className="nd-practice-note">
+                  {/* Each product is its own isolated run, so Latin names keep their order in Arabic. */}
+                  {tr(a.products)
+                    .split(/\s*·\s*/)
+                    .map((item, i) => (
+                      <span key={item}>
+                        {i > 0 && <span aria-hidden="true"> · </span>}
+                        <bdi>{item}</bdi>
+                      </span>
+                    ))}
+                </p>
               </div>
             </article>
           ))}
@@ -382,7 +380,6 @@ export function ClientWork({ locale }: L) {
     <section data-tone="light" className="nd-section" id="client-work" aria-labelledby="work-title">
       <div className="nd-container">
         <SectionHead
-          eyebrow={tr("Client work")}
           id="work-title"
           title={tr("Programmes I've worked on")}
           lede={tr(
