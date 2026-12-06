@@ -84,9 +84,17 @@ Notes:
 2. Shadows are tinted, never pure black on light: light shadows use the ink
    colour `rgba(31, 27, 24, …)` with a warm brown in the lift. Dark shadows
    add a faint warm top edge (`inset 0 1px 0`).
-3. The homepage expertise areas ("What I work on") are raised tiles with the
-   same surface. Do not turn other homepage groups into cards: articles and
-   recommendations already use cards.
+3. The homepage expertise areas ("What I work on") are an editorial index
+   without cards (6 Dec 2026, replacing the raised tiles of batch 5). Full-width
+   rows ruled with hairlines: an ink rule above the first and below the last,
+   `--line2` between areas, `--line` between points. Each row pairs a large
+   display-face stance (5 columns, sticky on wide screens) with the detail
+   (7 columns). Spacing uses the `--space-1` to `--space-6` tokens
+   (8, 16, 24, 32, 48, 64px, added 6 Dec 2026), UI transitions use
+   `--dur-ui` (300ms), and the accent appears only on the link hover. The
+   section uses two font families: the platform line is in the body face.
+   Other sections move onto the spacing tokens in later batches. Do not turn other homepage groups into cards: articles
+   and recommendations already use cards.
 4. A fine grain layer (`body::after`, 3.5 to 4.5% opacity, no pointer events,
    hidden in print) gives flat surfaces texture.
 5. Frosted surfaces (`--glass`) fall back to solid panels under
@@ -97,7 +105,7 @@ Notes:
 | Token or value | Use |
 | --- | --- |
 | `--radius-card` (14px) | Cards, tables, rail boxes |
-| `--radius-figure` (16px) | Panels, figures, photos, menu panels, expertise tiles |
+| `--radius-figure` (16px) | Panels, figures, photos, menu panels |
 | 10px | Buttons (`.nd-btn`) |
 | 6 to 8px | Small controls, links with a focus ring |
 | 999px | Pills, counts, round buttons |
