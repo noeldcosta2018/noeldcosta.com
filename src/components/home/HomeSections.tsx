@@ -277,7 +277,6 @@ const AREAS = [
       "AI steps inside ERP processes, with a person approving what matters",
       "SAP Joule and other built-in AI: what your licence includes and what it needs",
     ],
-    products: "Most of my AI work: public sector, aviation, defence and retail",
     link: { label: "Enterprise and private AI", href: "/erp-ai-services/#enterprise-ai" },
   },
 ];
@@ -318,17 +317,19 @@ export function Expertise({ locale }: L) {
                     </li>
                   ))}
                 </ul>
-                <p className="nd-practice-note nd-in" style={{ ["--d" as string]: a.points.length + 2 }}>
-                  {/* Each product is its own isolated run, so Latin names keep their order in Arabic. */}
-                  {tr(a.products)
-                    .split(/\s*·\s*/)
-                    .map((item, i) => (
-                      <span key={item}>
-                        {i > 0 && (locale === "ar" ? "، " : ", ")}
-                        <bdi>{item}</bdi>
-                      </span>
-                    ))}
-                </p>
+                {"products" in a && a.products && (
+                  <p className="nd-practice-note nd-in" style={{ ["--d" as string]: a.points.length + 2 }}>
+                    {/* Each product is its own isolated run, so Latin names keep their order in Arabic. */}
+                    {tr(a.products)
+                      .split(/\s*·\s*/)
+                      .map((item, i) => (
+                        <span key={item}>
+                          {i > 0 && (locale === "ar" ? "، " : ", ")}
+                          <bdi>{item}</bdi>
+                        </span>
+                      ))}
+                  </p>
+                )}
               </div>
             </article>
           ))}
@@ -390,9 +391,6 @@ export function ClientWork({ locale }: L) {
           link={{ label: tr("All case studies"), href: href(CLIENT_WORK) }}
         />
         <div className="nd-role-wrap">
-          <HandNote text={tr("Read this column")} className="nd-role-note">
-            <Doodle name="arrow-down" />
-          </HandNote>
           <div className="nd-table-wrap" tabIndex={0} role="region" aria-label={tr("Programmes table")}>
             <table>
               <caption className="sr-only">{tr("Programmes, Noel's relationship to each, platforms and what changed")}</caption>
@@ -437,19 +435,18 @@ export function ClientWork({ locale }: L) {
 }
 
 export const JOURNEY = [
-  { n: "01", t: "Learn", d: "One technique at a time." },
-  { n: "02", t: "Build", d: "On your own work." },
-  { n: "03", t: "Submit", d: "A working automation." },
-  { n: "04", t: "Feedback", d: "What works, what doesn't.", loop: true },
-  { n: "05", t: "Fix", d: "Revise until it works.", loop: true },
-  { n: "06", t: "Complete", d: "Three accepted." },
-  { n: "07", t: "Certify", d: "Your certificate." },
+  { n: "01", t: "Learn", d: "One technique at a time" },
+  { n: "02", t: "Build", d: "On your own work" },
+  { n: "03", t: "Submit", d: "A working automation" },
+  { n: "04", t: "Feedback", d: "What works, what doesn't", loop: true },
+  { n: "05", t: "Fix", d: "Revise until it works", loop: true },
+  { n: "06", t: "Complete", d: "Three accepted" },
+  { n: "07", t: "Certify", d: "Your certificate" },
 ];
 
 /**
- * The programme as one rail: seven stops on a line that draws itself when the
- * section comes into view, with a dashed loop from Fix back to Feedback.
- * Vertical on phones and tablets.
+ * The programme as one rail: seven stops on a quiet line, with a dashed loop
+ * from Fix back to Feedback. Vertical on phones and tablets.
  */
 export function JourneyRail({ locale }: L) {
   const { tr } = tools(locale);
@@ -603,7 +600,7 @@ export function WorkingWithMe({ locale }: L) {
   const { tr } = tools(locale);
   const points = [
     "I work with your leadership team myself. No junior team learning on your budget.",
-    "We start with what the business needs to achieve, then decide what technology gets you there.",
+    "I start with what the business needs to achieve, then decide what technology gets you there.",
     "If your current system needs adjusting rather than replacing, I'll tell you.",
     "I came to ERP through finance and internal audit, so I look at the close, the controls and the numbers first.",
   ];
@@ -705,7 +702,7 @@ export function Ecosystem({ locale }: L) {
                 <li>{tr("One-to-one career advice with me (paid)")}</li>
               </ul>
               <div className="nd-eco-links">
-                <a className="nd-btn nd-btn-primary" href={ERPCV} target="_blank" rel="noopener">
+                <a className="nd-btn nd-btn-secondary" href={ERPCV} target="_blank" rel="noopener">
                   {tr("Visit ERPCV")} <span aria-hidden="true">↗</span>
                 </a>
                 <a className="nd-textlink" href={ERPCV_ADVISORY} target="_blank" rel="noopener">
@@ -732,7 +729,7 @@ export function Ecosystem({ locale }: L) {
                 <li>{tr("Books by Noel")}</li>
               </ul>
               <div className="nd-eco-links">
-                <a className="nd-btn nd-btn-primary" href={SAPOPEDIA} target="_blank" rel="noopener">
+                <a className="nd-btn nd-btn-secondary" href={SAPOPEDIA} target="_blank" rel="noopener">
                   {tr("Visit SAPopedia")} <span aria-hidden="true">↗</span>
                 </a>
                 {/* Same label as the books band above, so it goes to the same page. */}
