@@ -44,6 +44,10 @@
   --nav-bg-scrolled-a: rgba(18, 16, 14, 0.96);
   --nav-bg-scrolled-b: rgba(18, 16, 14, 0.96);
   --shadow-card: inset 0 1px 0 rgba(255, 240, 225, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  --shadow-lift: inset 0 1px 0 rgba(255, 240, 225, 0.08), 0 24px 60px -20px rgba(181, 58, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.5);
+  --glass: rgba(29, 25, 22, 0.55);
+  --glass-line: rgba(255, 240, 225, 0.12);
+  --hero-wash: radial-gradient(55% 75% at 76% 40%, rgba(181, 58, 0, 0.42), rgba(90, 37, 8, 0.18) 45%, rgba(18, 16, 14, 0) 72%), radial-gradient(40% 50% at 10% 90%, rgba(90, 37, 8, 0.25), rgba(18, 16, 14, 0) 70%), linear-gradient(180deg, #171411, #12100e);
   --ink-rgb: 243, 238, 232;
   --bg-rgb: 18, 16, 14;
   --accent-rgb: 255, 122, 46;
@@ -63,6 +67,9 @@
   --radius-card: 14px;
   --radius-figure: 16px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Width of the Archivo display face. It was 125% (Expanded) to echo the MDLBeast
+     reference; v3 (5 Dec 2026) uses the normal width for a calmer, more editorial voice. */
+  --display-stretch: 100%;
 
   /* ---------- 2. legacy bridge (dark) ---------- */
   --color-bone: var(--bg);
@@ -99,7 +106,8 @@
   [data-theme="light"],
   [data-theme="hybrid"] [data-tone="light"],
   [data-theme="hybrid"] .nd-main:not(.nd-tones) > :not(.nd-banner, .nd-close, .nd-article, :has(> .nd-close)),
-  [data-theme="hybrid"] .nd-main > .nd-article > :not(.nd-banner)
+  [data-theme="hybrid"] .nd-main > .nd-article > :not(.nd-banner),
+  [data-theme="hybrid"] .nd-header.is-scrolled
 ) {
   color-scheme: light;
   /* Warm paper (v3, 5 Dec 2026). */
@@ -133,6 +141,10 @@
   --nav-bg-scrolled-a: rgba(250, 248, 245, 0.97);
   --nav-bg-scrolled-b: rgba(250, 248, 245, 0.97);
   --shadow-card: 0 1px 1px rgba(31, 27, 24, 0.04), 0 2px 4px rgba(31, 27, 24, 0.04), 0 12px 32px -12px rgba(31, 27, 24, 0.16);
+  --shadow-lift: 0 1px 1px rgba(31, 27, 24, 0.04), 0 8px 16px -4px rgba(31, 27, 24, 0.08), 0 32px 64px -24px rgba(90, 37, 8, 0.22);
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-line: rgba(255, 255, 255, 0.9);
+  --hero-wash: radial-gradient(60% 70% at 78% 38%, rgba(255, 179, 138, 0.55), rgba(255, 179, 138, 0) 70%), radial-gradient(70% 90% at 0% 20%, #ffffff, rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #fff6ef, #faf8f5);
   --ink-rgb: 31, 27, 24;
   --bg-rgb: 250, 248, 245;
   --accent-rgb: 194, 65, 12;
@@ -239,11 +251,11 @@ body {
 @media (min-width: 768px) { .nd-container { padding: 0 40px; } }
 
 /* Theme-aware images: <img class="nd-on-dark"> and <img class="nd-on-light"> pairs */
-:is([data-theme="light"], [data-theme="hybrid"] :is([data-tone="light"], .nd-main:not(.nd-tones) > :not(.nd-banner, .nd-close, .nd-article, :has(> .nd-close)), .nd-main > .nd-article > :not(.nd-banner))) .nd-on-dark { display: none !important; }
-:root:not([data-theme="light"]) .nd-on-light:not(:is([data-tone="light"], .nd-main:not(.nd-tones) > :not(.nd-banner, .nd-close, .nd-article, :has(> .nd-close)), .nd-main > .nd-article > :not(.nd-banner)) *) { display: none !important; }
+:is([data-theme="light"], [data-theme="hybrid"] :is([data-tone="light"], .nd-main:not(.nd-tones) > :not(.nd-banner, .nd-close, .nd-article, :has(> .nd-close)), .nd-main > .nd-article > :not(.nd-banner), .nd-header.is-scrolled)) .nd-on-dark { display: none !important; }
+:root:not([data-theme="light"]) .nd-on-light:not(:is([data-tone="light"], .nd-main:not(.nd-tones) > :not(.nd-banner, .nd-close, .nd-article, :has(> .nd-close)), .nd-main > .nd-article > :not(.nd-banner), [data-theme="hybrid"] .nd-header.is-scrolled) *) { display: none !important; }
 
 /* ---------- type ---------- */
-.nd-display { font-family: var(--font-display), system-ui, sans-serif; font-stretch: 125%; font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; color: var(--ink); }
+.nd-display { font-family: var(--font-display), system-ui, sans-serif; font-stretch: var(--display-stretch); font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; color: var(--ink); }
 /* Accent highlight only on the page's opening and closing statements (Hallmark
    audit, 7 Nov 2026): every section head in two colours had become a formula. */
 .nd-hl { color: var(--accent); }
@@ -264,16 +276,22 @@ body {
 
 /* ---------- buttons and links ---------- */
 .nd-btn { cursor: pointer; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px; transition: color 200ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease), transform 120ms var(--ease); white-space: nowrap; border: 0; text-decoration: none; }
-/* Primary action: white button (Noel, 7 October 2026). In the light theme it keeps a
-   dark hairline and shadow so it still reads as the strongest action on a pale page. */
-.nd-btn-primary { background: #ffffff; color: #12100e; border: 1px solid #ffffff; }
-.nd-btn-primary:hover { background: #e4e9f0; border-color: #e4e9f0; }
+/* Primary action: accent button (v3, 5 Dec 2026; replaces the white button of
+   7 October 2026). Text uses --accent-fg: white on the light accent (5.2:1),
+   near-black on the dark accent (7.3:1). A slightly lighter top edge and a soft
+   accent shadow give it some depth. */
+.nd-btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), var(--accent));
+  color: var(--accent-fg);
+  border: 1px solid var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.15), 0 8px 20px -8px rgba(var(--accent-rgb), 0.55);
+}
+.nd-btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .nd-btn:active { transform: scale(0.98); }
-:is([data-theme="light"], [data-theme="hybrid"] :is([data-tone="light"], .nd-main:not(.nd-tones) > :not(.nd-banner, .nd-close, .nd-article, :has(> .nd-close)), .nd-main > .nd-article > :not(.nd-banner))) .nd-btn-primary { border-color: rgba(31, 27, 24, 0.22); box-shadow: 0 1px 2px rgba(31, 27, 24, 0.08); }
-:is([data-theme="light"], [data-theme="hybrid"] :is([data-tone="light"], .nd-main:not(.nd-tones) > :not(.nd-banner, .nd-close, .nd-article, :has(> .nd-close)), .nd-main > .nd-article > :not(.nd-banner))) .nd-btn-primary:hover { background: #f4f6fa; border-color: rgba(31, 27, 24, 0.4); }
 .nd-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.nd-btn-secondary { border: 1px solid var(--line2); color: var(--ink); background: transparent; }
-.nd-btn-secondary:hover { border-color: var(--mut2); background: var(--surface-overlay); }
+/* Secondary: frosted, so it reads on photos and glows as well as on plain surfaces. */
+.nd-btn-secondary { border: 1px solid var(--line2); color: var(--ink); background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.nd-btn-secondary:hover { border-color: var(--accent); }
 .nd-textlink { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--accent); border-radius: 6px; text-decoration: none; }
 .nd-textlink span { transition: transform 200ms ease; }
 .nd-textlink:hover span { transform: translateX(3px); }
@@ -335,7 +353,7 @@ body {
 .nd-site-menu .cols { column-gap: 40px; }
 @media (min-width: 640px) { .nd-site-menu .cols { columns: 2; } }
 .nd-site-menu .cols > * { break-inside: avoid; margin-bottom: 24px; }
-.nd-site-menu .home { display: block; font-family: var(--font-display), sans-serif; font-stretch: 125%; font-weight: 700; text-transform: uppercase; font-size: 18px; color: var(--ink); }
+.nd-site-menu .home { display: block; font-family: var(--font-display), sans-serif; font-stretch: var(--display-stretch); font-weight: 700; text-transform: uppercase; font-size: 18px; color: var(--ink); }
 .nd-site-menu .group { font-size: 11.5px; letter-spacing: 0.01em; font-weight: 600; color: var(--mut2); }
 .nd-site-menu ul { margin-top: 8px; display: grid; gap: 4px; }
 .nd-site-menu ul a { display: block; padding: 8px 0; font-size: 15.5px; color: var(--mut); text-decoration: none; }
@@ -345,7 +363,7 @@ body {
 /* ---------- hero ---------- */
 .nd-hero { position: relative; margin-top: calc(var(--nav) * -1); min-height: 88vh; display: flex; align-items: flex-end; overflow: hidden; }
 @media (min-width: 768px) { .nd-hero { min-height: 100vh; } }
-.nd-hero .bg { position: absolute; inset: 0; background: var(--bg2); }
+.nd-hero .bg { position: absolute; inset: 0; background: var(--hero-wash); }
 .nd-hero .media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; opacity: 0.9; }
 .nd-hero .media.loop { opacity: 0.42; object-position: center; }
 [data-theme="light"] .nd-hero .media.loop { opacity: 0.22; }
@@ -376,12 +394,11 @@ body {
 .nd-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
 @media (min-width: 768px) { .nd-stats { gap: 12px; } }
 @media (min-width: 1024px) { .nd-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
-.nd-stat { border: 1px solid hsla(0, 0%, 100%, 0.14); border-radius: 12px; padding: 10px 12px; background: rgba(18, 16, 14, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 6px; box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.45); }
-[data-theme="light"] .nd-stat { background: rgba(255, 255, 255, 0.9); border-color: rgba(31, 27, 24, 0.12); box-shadow: 0 12px 30px -16px rgba(31, 27, 24, 0.35); }
+.nd-stat { border: 1px solid var(--glass-line); border-radius: 14px; padding: 10px 12px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 6px; box-shadow: var(--shadow-card); }
 @media (min-width: 768px) { .nd-stat { padding: 12px 16px; } }
 @media (min-width: 1024px) { .nd-stat { padding: 14px 16px; gap: 8px; } }
 .nd-stat .k { font-size: 12px; letter-spacing: 0; line-height: 1.35; color: var(--ink-soft); font-weight: 500; max-width: 20ch; }
-.nd-stat .v { font-family: var(--font-display), sans-serif; font-stretch: 125%; font-weight: 900; font-size: 19px; color: var(--accent); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nd-stat .v { font-family: var(--font-display), sans-serif; font-stretch: var(--display-stretch); font-weight: 900; font-size: 19px; color: var(--accent); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (min-width: 768px) { .nd-stat .k { font-size: 12px; } .nd-stat .v { font-size: 22px; } }
 
 /* ---------- section ---------- */
@@ -395,14 +412,16 @@ body {
 .nd-punchline cite { display: block; font-style: normal; margin-top: 12px; font-size: 13.5px; font-weight: 500; color: var(--mut); }
 
 /* ---------- cards ---------- */
-.nd-card { position: relative; overflow: hidden; border-radius: var(--radius-card); border: 1px solid var(--line2); padding: 20px; background: var(--tile-grad-a); height: 100%; display: block; color: inherit; text-decoration: none; }
+.nd-card { position: relative; overflow: hidden; border-radius: var(--radius-card); border: 1px solid var(--line); padding: 20px; background: linear-gradient(180deg, var(--tile-grad-hi-a), var(--tile-grad-a)); box-shadow: var(--shadow-card); transition: box-shadow 300ms var(--ease), transform 300ms var(--ease); height: 100%; display: block; color: inherit; text-decoration: none; }
 .nd-card.banded { padding-top: 24px; }
+a.nd-card:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { a.nd-card:hover { transform: none; } }
 /* Coloured card bands are hidden (unslop, 3 Dec 2026): a different hue per card
    read as decoration. The category is already named in each card. */
 .nd-card-band { display: none; }
 .nd-card h3 { font-weight: 600; color: var(--ink); font-size: 16px; line-height: 1.4; }
 .nd-card .text { color: var(--mut); font-size: 14.5px; line-height: 1.6; margin-top: 8px; }
-.nd-card .num { font-family: var(--font-display), sans-serif; font-stretch: 125%; font-weight: 700; font-size: 13px; color: var(--mut2); font-variant-numeric: tabular-nums; }
+.nd-card .num { font-family: var(--font-display), sans-serif; font-stretch: var(--display-stretch); font-weight: 700; font-size: 13px; color: var(--mut2); font-variant-numeric: tabular-nums; }
 .nd-points { display: grid; gap: 6px; margin-top: 12px; }
 .nd-points li { display: flex; gap: 8px; font-size: 14px; color: var(--mut); line-height: 1.5; }
 .nd-points li::before { content: "\00B7"; color: var(--accent); }
@@ -412,7 +431,7 @@ body {
 @media (min-width: 640px) { .nd-grid-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .nd-grid-4 { grid-template-columns: repeat(4, 1fr); } }
 .nd-area-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.nd-area-name { font-family: var(--font-display), sans-serif; font-stretch: 125%; font-weight: 700; text-transform: none; font-size: 18px; color: var(--ink); line-height: 1.15; margin-top: 12px; }
+.nd-area-name { font-family: var(--font-display), sans-serif; font-stretch: var(--display-stretch); font-weight: 700; text-transform: none; font-size: 18px; color: var(--ink); line-height: 1.15; margin-top: 12px; }
 .nd-card .claim { color: var(--ink); font-weight: 600; font-size: 15.5px; line-height: 1.45; margin-top: 14px; }
 .nd-card .products { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mut2); }
 .nd-card .nd-textlink { margin-top: 16px; }
@@ -445,7 +464,7 @@ body {
 .nd-why ol { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .nd-why li { display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); }
 .nd-why li:first-child { border-top: 0; }
-.nd-why li .n { font-family: var(--font-display), sans-serif; font-stretch: 125%; font-weight: 700; color: var(--accent); font-size: 15px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.nd-why li .n { font-family: var(--font-display), sans-serif; font-stretch: var(--display-stretch); font-weight: 700; color: var(--accent); font-size: 15px; padding-top: 2px; font-variant-numeric: tabular-nums; }
 .nd-why li .t { color: var(--ink); font-size: 16px; line-height: 1.55; }
 @media (min-width: 768px) { .nd-why li .t { font-size: 17px; } }
 .nd-why-photo { margin-top: 32px; width: 100%; max-width: 360px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius-figure); border: 1px solid var(--line2); box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.6); }
@@ -461,7 +480,7 @@ body {
 @media (min-width: 1024px) { .nd-journey { grid-template-columns: repeat(7, 1fr); } }
 .nd-journey .nd-card { padding: 16px; }
 .nd-journey .nd-card.loop { border-color: rgba(var(--accent-rgb), 0.55); background: linear-gradient(158deg, var(--tile-grad-hi-a) 0%, var(--tile-grad-hi-b) 85%); }
-.nd-journey .nd-card h3 { font-family: var(--font-display), sans-serif; font-stretch: 125%; font-weight: 700; text-transform: none; font-size: 14px; margin-top: 8px; }
+.nd-journey .nd-card h3 { font-family: var(--font-display), sans-serif; font-stretch: var(--display-stretch); font-weight: 700; text-transform: none; font-size: 14px; margin-top: 8px; }
 .nd-journey .nd-card .text { font-size: 13.5px; }
 
 .nd-media-card { padding: 0; display: flex; flex-direction: column; }
@@ -471,8 +490,24 @@ body {
 .nd-cta-row { position: relative; display: flex; flex-direction: column; gap: 32px; }
 @media (min-width: 768px) { .nd-cta-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
 .nd-close { overflow: hidden; }
+/* The closing call to action is the one dark stage in every theme (v3, 5 Dec 2026):
+   warm black with an ember glow. Tokens are set here so light mode gets them too. */
+.nd-close {
+  color-scheme: dark;
+  --bg: #0c0a09; --bg2: #0c0a09; --panel: #1d1916; --panel2: #24201c;
+  --tile-grad-a: #1d1916; --tile-grad-b: #191512; --tile-grad-hi-a: #24201c; --tile-grad-hi-b: #1d1916;
+  --line: rgba(255, 240, 225, 0.1); --line2: rgba(255, 240, 225, 0.2); --surface-overlay: rgba(255, 240, 225, 0.04);
+  --ink: #f3eee8; --ink-soft: #cfc6bc; --mut: #a39a90; --mut2: #948a80;
+  --accent: #ff7a2e; --accent-hover: #ff9152; --accent-fg: #1a0d05; --accent-rgb: 255, 122, 46;
+  --glass: rgba(255, 255, 255, 0.06); --glass-line: rgba(255, 240, 225, 0.12);
+  --shadow-card: inset 0 1px 0 rgba(255, 240, 225, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  --section-scrim-strong: rgba(12, 10, 9, 0.94); --section-scrim-mid: rgba(12, 10, 9, 0.8); --section-scrim-soft: rgba(12, 10, 9, 0.55);
+  --color-bone: #0c0a09; --color-cream: #0c0a09; --color-paper: #1d1916; --color-corbeau: #f3eee8; --color-night: #cfc6bc;
+  --color-eyebrow: #a39a90; --color-papaya: #ff7a2e;
+  background: radial-gradient(50% 80% at 78% 30%, rgba(181, 58, 0, 0.45), rgba(12, 10, 9, 0) 70%), #0c0a09;
+  color: var(--ink);
+}
 .nd-close .band-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; }
-[data-theme="light"] .nd-close .band-video { opacity: 0.18; }
 .nd-close .band-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, var(--section-scrim-strong) 0%, var(--section-scrim-mid) 55%, var(--section-scrim-soft) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 35%), linear-gradient(180deg, var(--bg) 0%, transparent 35%); }
 
 /* Free tools: a quiet line of text links under the books (unslop, 3 Dec 2026). */
@@ -502,7 +537,7 @@ body {
 .nd-banner { position: relative; margin-top: calc(var(--nav) * -1); min-height: 46vh; display: flex; align-items: flex-end; overflow: hidden; border-bottom: 1px solid var(--line); }
 @media (min-width: 768px) { .nd-banner { min-height: 54vh; } }
 .nd-banner.compact { min-height: 0; }
-.nd-banner .bg { position: absolute; inset: 0; background: var(--bg2); }
+.nd-banner .bg { position: absolute; inset: 0; background: var(--hero-wash); }
 .nd-banner .media { position: absolute; right: 0; bottom: 0; height: 96%; width: auto; max-width: 60%; object-fit: contain; object-position: right bottom; opacity: 0.85; z-index: 1; }
 .nd-banner .media.parallax { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%), linear-gradient(0deg, transparent 0%, #000 12%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 22%), linear-gradient(0deg, transparent 0%, #000 12%); mask-composite: intersect; }
 .nd-banner .media.loop { left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; opacity: 0.42; z-index: 0; }
@@ -740,7 +775,7 @@ html:not([lang="en"]) :is(.nd-display, h1, h2, h3) { hyphens: auto; overflow-wra
    work behind it, separated by hairlines. One accent, used only on hover. */
 .nd-practice { margin-top: 56px; border-top: 1px solid var(--line2); }
 .nd-practice-row { display: grid; gap: 24px; padding: 44px 0; border-bottom: 1px solid var(--line2); }
-.nd-practice-row h3 { font-family: var(--font-display), sans-serif; font-stretch: 125%; font-weight: 700; text-transform: none; font-size: clamp(26px, 3vw, 40px); line-height: 1.04; letter-spacing: -0.01em; color: var(--ink); hyphens: auto; -webkit-hyphens: auto; }
+.nd-practice-row h3 { font-family: var(--font-display), sans-serif; font-stretch: var(--display-stretch); font-weight: 700; text-transform: none; font-size: clamp(26px, 3vw, 40px); line-height: 1.04; letter-spacing: -0.01em; color: var(--ink); hyphens: auto; -webkit-hyphens: auto; }
 .nd-practice-row header p { margin-top: 16px; font-size: 18px; line-height: 1.5; color: var(--ink-soft); max-width: 32ch; }
 .nd-practice-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; padding-bottom: 4px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line2); transition: color 200ms ease, border-color 200ms ease; }
 .nd-practice-link:hover, .nd-practice-link:focus-visible { color: var(--accent); border-color: var(--accent); }
@@ -899,7 +934,7 @@ html:not([lang="en"]) :is(.nd-display, h1, h2, h3) { hyphens: auto; overflow-wra
 @media (min-width: 900px) { .nd-academy-goal { padding: 28px 36px; } }
 .nd-academy-figures { display: flex; align-items: stretch; gap: 28px; }
 .nd-academy-figures span { display: flex; flex-direction: column; }
-.nd-academy-figures b { font-family: var(--font-display), sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(64px, 8vw, 104px); line-height: 0.9; letter-spacing: -0.02em; color: var(--accent); }
+.nd-academy-figures b { font-family: var(--font-display), sans-serif; font-stretch: var(--display-stretch); font-weight: 800; font-size: clamp(64px, 8vw, 104px); line-height: 0.9; letter-spacing: -0.02em; color: var(--accent); }
 .nd-academy-figures small { margin-top: 10px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--mut); }
 .nd-academy-figures i { width: 1px; background: var(--line2); }
 .nd-academy-goal-text p { margin: 14px 0 0; max-width: 36ch; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.45; color: var(--ink); }
@@ -907,11 +942,11 @@ html:not([lang="en"]) :is(.nd-display, h1, h2, h3) { hyphens: auto; overflow-wra
 .nd-jrail { --node: 42px; --gap: 16px; position: relative; list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
 .nd-rail-step { position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); column-gap: 18px; padding-bottom: 26px; }
 .nd-rail-step:last-child { padding-bottom: 0; }
-.nd-rail-step .node { grid-row: span 2; position: relative; z-index: 1; width: var(--node); height: var(--node); display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), 0.6); background: var(--bg); color: var(--ink); font-family: var(--font-display), sans-serif; font-stretch: 125%; font-weight: 700; font-size: 12px; transition: border-color 400ms ease, color 400ms ease, background 400ms ease, box-shadow 400ms ease, scale 300ms var(--ease); }
+.nd-rail-step .node { grid-row: span 2; position: relative; z-index: 1; width: var(--node); height: var(--node); display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), 0.6); background: var(--bg); color: var(--ink); font-family: var(--font-display), sans-serif; font-stretch: var(--display-stretch); font-weight: 700; font-size: 12px; transition: border-color 400ms ease, color 400ms ease, background 400ms ease, box-shadow 400ms ease, scale 300ms var(--ease); }
 .nd-rail-step.loop .node { border-style: dashed; }
 .nd-rail-step:last-child .node { border-color: var(--accent); color: var(--accent); }
 .nd-rail-step:hover .node { border-color: var(--accent); }
-.nd-rail-step h3 { margin: 10px 0 0; font-family: var(--font-display), sans-serif; font-stretch: 125%; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; text-transform: none; color: var(--ink); }
+.nd-rail-step h3 { margin: 10px 0 0; font-family: var(--font-display), sans-serif; font-stretch: var(--display-stretch); font-weight: 700; font-size: 14px; letter-spacing: 0.02em; text-transform: none; color: var(--ink); }
 .nd-rail-step p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--mut); }
 /* Segments from each stop to the next: a grey track and an accent fill. */
 .nd-rail-step:not(:last-child)::before, .nd-rail-step:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: calc(var(--node) / 2); top: calc(var(--node) / 2); bottom: calc(var(--node) / -2); width: 1px; }
@@ -950,13 +985,13 @@ html:not([lang="en"]) :is(.nd-display, h1, h2, h3) { hyphens: auto; overflow-wra
 @keyframes nd-loop-in-rtl { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
 /* ---------- Books shelf ---------- */
-.nd-books { position: relative; overflow: hidden; margin-top: 16px; display: grid; gap: 28px; align-items: end; padding: 32px 24px 0; border-radius: var(--radius-figure); border: 1px solid rgba(255, 255, 255, 0.08); background: #12100e; color: #e8edf5; }
+.nd-books { position: relative; overflow: hidden; margin-top: 16px; display: grid; gap: 28px; align-items: end; padding: 32px 24px 0; border-radius: var(--radius-figure); border: 1px solid rgba(255, 255, 255, 0.08); background: #12100e; color: #f3eee8; }
 @media (min-width: 900px) { .nd-books { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding: 0 56px; } }
 .nd-books-copy { align-self: center; }
 @media (min-width: 900px) { .nd-books-copy { padding: 48px 0; } }
 .nd-books-copy .nd-label { color: var(--accent); }
 .nd-books-copy h3 { margin-top: 12px; font-size: clamp(26px, 3vw, 40px); line-height: 1.08; color: #fff; text-transform: none; }
-.nd-books-copy p { margin-top: 14px; max-width: 40ch; font-size: 16px; line-height: 1.6; color: #b9c3d3; }
+.nd-books-copy p { margin-top: 14px; max-width: 40ch; font-size: 16px; line-height: 1.6; color: #cfc6bc; }
 .nd-books-copy .nd-btn { margin-top: 24px; }
 .nd-books .nd-btn-primary { background: #fff; border-color: #fff; color: #0a0a0a; }
 .nd-books-shelf { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: flex-end; perspective: 1400px; }
@@ -1103,3 +1138,84 @@ html[lang="ar"] :is(.nd-lede, .nd-hero .sub, .nd-practice-row li, .nd-aip-body p
 
 /* Description text is Instrument Sans (--font-body); buttons and navigation keep Outfit (17 October 2026). */
 html:not([lang="ar"]) :is(.nd-btn, .nd-nav) { font-family: var(--font-outfit), system-ui, sans-serif; }
+
+/* ---------- type (v3, 5 Dec 2026) ----------
+   Headings move from heavy, expanded capitals to regular-weight, sentence-case
+   display type: contrast comes from size and colour, not weight. Fonts are
+   unchanged (Archivo for display, Outfit for text). Arabic keeps its own weights
+   (html[lang="ar"] rules win on specificity). Negative tracking is limited to
+   Latin, Cyrillic and Greek scripts: it breaks Arabic joining and Devanagari
+   conjuncts, and cramps CJK. */
+:is(.nd-display, .nd-h2, .nd-hero h1) { font-weight: 400; text-transform: none; }
+:is(.nd-area-name, .nd-practice-row h3, .nd-journey .nd-card h3, .nd-rail-step h3) { font-weight: 500; }
+html:is(:lang(en), :lang(de), :lang(es), :lang(fr), :lang(it), :lang(nl), :lang(pt), :lang(ru), :lang(tr), :lang(el), :lang(hr)) :is(.nd-display, .nd-h2, .nd-hero h1) { letter-spacing: -0.025em; }
+html:is(:lang(en), :lang(de), :lang(es), :lang(fr), :lang(it), :lang(nl), :lang(pt), :lang(ru), :lang(tr), :lang(el), :lang(hr)) :is(.nd-area-name, .nd-practice-row h3) { letter-spacing: -0.015em; }
+.nd-hero h1 { font-size: clamp(34px, 3.9vw, 56px); line-height: 1.04; }
+/* Page banner titles stay in capitals for now: about 18 service-page titles are
+   written in Title Case, and capitals hide that until the copy is fixed. */
+.nd-banner h1.nd-display { text-transform: uppercase; }
+html:is(:lang(en), :lang(de), :lang(es), :lang(fr), :lang(it), :lang(nl), :lang(pt), :lang(ru), :lang(tr), :lang(el), :lang(hr)) .nd-banner h1.nd-display { letter-spacing: 0; }
+/* Normal-width type sets longer lines: keep the headline clear of the portrait. */
+.nd-hero h1 { max-width: 690px; }
+.nd-hero .sub { font-size: 16px; line-height: 1.6; }
+@media (min-width: 768px) { .nd-hero .sub { font-size: 17px; } }
+.nd-stat .v { font-weight: 500; font-size: 26px; letter-spacing: -0.02em; }
+
+/* ---------- fine grain (v3, 5 Dec 2026) ----------
+   A barely visible noise layer over the page gives flat surfaces some texture.
+   It never takes pointer events and is left out of print. */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; opacity: 0.045; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="light"] body::after { mix-blend-mode: multiply; opacity: 0.035; }
+@media print { body::after { display: none; } }
+
+/* Frosted panels fall back to solid surfaces when the visitor asks for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .nd-stat, .nd-btn-secondary { background: var(--panel); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ---------- hero photo and expertise tiles (v3, 5 Dec 2026) ----------
+   The photo fades out on all four sides, so its studio backdrop never shows
+   as a rectangle against the hero glow. The inner edge keeps the long fade. */
+.nd-hero .media.hero-photo {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%, #000 88%, transparent 100%), linear-gradient(to top, transparent 0%, #000 24%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 34%, #000 88%, transparent 100%), linear-gradient(to top, transparent 0%, #000 24%, #000 86%, transparent 100%);
+}
+[dir="rtl"] .nd-hero .media.hero-photo {
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 34%, #000 88%, transparent 100%), linear-gradient(to top, transparent 0%, #000 24%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 34%, #000 88%, transparent 100%), linear-gradient(to top, transparent 0%, #000 24%, #000 86%, transparent 100%);
+}
+
+/* Expertise areas sit on raised tiles, so the long light stretch has layers. */
+.nd-practice { border-top: 0; display: grid; gap: 16px; }
+.nd-practice-row { padding: 24px; border: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: var(--radius-figure); background: linear-gradient(180deg, var(--tile-grad-hi-a), var(--tile-grad-a)); box-shadow: var(--shadow-card); }
+@media (min-width: 768px) { .nd-practice-row { padding: 40px; } }
+@media (min-width: 1024px) { .nd-practice-row { padding: 48px; gap: 64px; } }
+
+/* ---------- header over the dark hero (v3, 6 Dec 2026) ----------
+   Pages that open with the hero or a banner show the header without a fill
+   until the page scrolls, so the hero reads as one surface. Once scrolled, in
+   hybrid mode the header takes the light tokens (see the token list in
+   section 1) and matches the light page. Light and dark modes keep their own
+   header colours. The header stays solid while the mobile menu is open. */
+:root:has(.nd-main > :is(.nd-hero, .nd-banner):first-child, .nd-main > .nd-article:first-child > .nd-banner:first-child):not(:has(#nd-site-menu:not([hidden]))) .nd-header:not(.is-scrolled) :is(.nd-nav, .nd-utility) {
+  background: transparent;
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Legacy colour bridge for the scrolled header in hybrid mode. Not added to the
+   light-area rule itself: that rule paints and clips its area, which would cut
+   off the menu panels below the bar. */
+[data-theme="hybrid"] .nd-header.is-scrolled {
+  --color-bone: var(--bg);
+  --color-cream: var(--bg2);
+  --color-paper: var(--panel);
+  --color-corbeau: var(--ink);
+  --color-night: var(--ink-soft);
+  --color-eyebrow: var(--mut);
+  --color-papaya: var(--accent);
+  color: var(--ink);
+}
