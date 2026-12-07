@@ -12,7 +12,7 @@ import {
   SignupBand,
   WorkingWithMe,
 } from "@/components/home/HomeSections";
-import VideoMarquee from "@/components/home/VideoMarquee";
+import Talks from "@/components/home/Talks";
 import { translator } from "@/i18n";
 import type { Locale } from "@/lib/locales";
 import { homeAlternates } from "@/lib/home-meta";
@@ -44,7 +44,7 @@ export default function HomePage({ locale = "en" }: { locale?: Locale }) {
         <HowIHelp locale={locale} />
         <Expertise locale={locale} />
         <ClientWork locale={locale} />
-        <VideoMarquee locale={locale} />
+        <Talks locale={locale} />
         <AcademyChapter locale={locale} />
         <ArticlesAndTools locale={locale} />
         <WorkingWithMe locale={locale} />

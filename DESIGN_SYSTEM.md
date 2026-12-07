@@ -93,8 +93,13 @@ Notes:
    (8, 16, 24, 32, 48, 64px, added 6 Dec 2026), UI transitions use
    `--dur-ui` (300ms), and the accent appears only on the link hover. The
    section uses two font families: the platform line is in the body face.
-   Other sections move onto the spacing tokens in later batches. Do not turn other homepage groups into cards: articles
-   and recommendations already use cards.
+   The sections below it use picture-led modules (`nd-home.css`, 6 Dec 2026,
+   after Noel compared the page with EY and PwC). A photograph heads each
+   module and the words sit on a solid panel joined to it: white (`--panel`) or
+   dark (`--panel-dark`). No shadow, gradient or outer border, 24px between
+   modules, square edges. One module per group may be wide and dark. Pictures
+   show places, products or Noel. Never use stock or generated people, and
+   never present a picture as a client's own site.
 4. A fine grain layer (`body::after`, 3.5 to 4.5% opacity, no pointer events,
    hidden in print) gives flat surfaces texture.
 5. Frosted surfaces (`--glass`) fall back to solid panels under
@@ -111,6 +116,10 @@ Notes:
 | 999px | Pills, counts, round buttons |
 
 Nothing larger than 16px on a card.
+
+Homepage exception (6 Dec 2026): `--radius-card` and `--radius-figure` are 0 on
+the homepage, so photographs and panels join cleanly. Buttons stay at 10px and
+portraits of referees are round, because their source files are round crops.
 
 ### Buttons
 
