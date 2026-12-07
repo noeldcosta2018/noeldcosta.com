@@ -255,53 +255,67 @@ export function HowIHelp({ locale }: L) {
   );
 }
 
-// "What I work on" (6 Dec 2026): one stance per area, how I help, one example
-// already on record elsewhere on the site, then the platforms. Plain English
-// for an international audience; each phrase is translated on its own.
+// "What I work on" (7 Dec 2026, from Noel's mockup): for each area a headline
+// and one sentence beside a picture, four short lines under the picture, then
+// the platforms. Plain English for an international audience.
 const AREAS = [
   {
     id: "area-apps",
     name: "Enterprise applications",
-    stance: "Understand the business first. Then choose the system.",
+    stance: "Bring your hardest process to the demo.",
+    lede: "I help you test the shortlist, plan the move and keep the implementation partner accountable.",
     points: [
-      ["Choosing a platform.", "An independent view before you sign a contract."],
-      ["Planning the move.", "Upgrade, rebuild or move step by step, based on how your business works."],
-      ["Overseeing the programme.", "An independent check on the implementation partner, from design to after go-live."],
-      ["Recovering a programme.", "When it is late or over budget, a clear plan to get it back on track."],
+      ["Platform selection", "Test each vendor against the same business process."],
+      ["Migration planning", "Decide what moves first and what can wait."],
+      ["Programme oversight", "Check progress before signing off the next milestone."],
+      ["Programme recovery", "Find the blocker and agree who owns the fix."],
     ],
-    example: "Adviser on a move to Oracle Fusion for 84 government entities.",
     products: "SAP S/4HANA · Oracle Fusion · Microsoft Dynamics 365 · ServiceNow",
-    link: { label: "Enterprise applications", href: "/erp-ai-services/#enterprise-applications" },
+    shot: "area-apps",
+    link: { label: "Explore enterprise applications", href: "/erp-ai-services/#enterprise-applications" },
   },
   {
     id: "area-data",
     name: "Data and analytics",
-    stance: "Reports that leaders can trust.",
+    stance: "Make every report match the accounts.",
+    lede: "I help you agree the numbers, connect the systems behind them and clean the data before it moves.",
     points: [
-      ["Finance reporting.", "Numbers that match the accounts at month-end."],
-      ["Planning.", "One set of numbers across all your systems."],
-      ["A data platform.", "On Databricks, Microsoft or SAP, joining ERP data with the rest of the business."],
-      ["Clean data for a new system.", "So it starts with numbers people trust."],
+      ["Finance reporting", "Match the reports to the accounts at month-end."],
+      ["Planning", "Use one set of numbers across all your systems."],
+      ["Data platform", "Join ERP data with the rest of the business."],
+      ["Data migration", "Clean the data before the new system goes live."],
     ],
-    example: "Built and ran the SAP centre of excellence at a national airline, including finance reporting.",
     products: "Databricks · Microsoft reporting · SAP Analytics Cloud",
-    link: { label: "Data and analytics", href: "/erp-ai-services/#data-and-analytics" },
+    shot: "area-data",
+    link: { label: "Explore data and analytics", href: "/erp-ai-services/#data-and-analytics" },
   },
   {
     id: "area-ai",
     name: "AI",
-    stance: "Start with the few AI uses that pay back.",
+    stance: "Fund the few AI ideas that pay back.",
+    lede: "I help you choose what to build, protect your company data and keep people in charge of key decisions.",
     points: [
-      ["Choosing what to build.", "The two or three uses worth funding first."],
-      ["Private AI.", "Your company data stays inside your own systems."],
-      ["AI in daily processes.", "A person still approves the important steps."],
-      ["SAP Joule.", "What your licence already includes, and what you need to use it."],
+      ["Choosing what to build", "Pick the two or three ideas worth funding first."],
+      ["Private AI", "Keep company data inside your own systems."],
+      ["AI in daily processes", "Have a person approve the important steps."],
+      ["SAP Joule", "Check what your licence already includes."],
     ],
-    example: "A private AI assistant that helps government staff find answers in their own policies and rules.",
     products: "Enterprise AI · Private AI · SAP Joule",
-    link: { label: "Enterprise and private AI", href: "/erp-ai-services/#enterprise-ai" },
+    shot: "area-ai",
+    link: { label: "Explore enterprise and private AI", href: "/erp-ai-services/#enterprise-ai" },
   },
 ];
+
+/** The area name with its last word in bold, as in the mockup. One-word names are all bold. */
+function AreaName({ name }: { name: string }) {
+  const cut = name.lastIndexOf(" ") + 1;
+  return (
+    <>
+      {name.slice(0, cut)}
+      <b>{name.slice(cut)}</b>
+    </>
+  );
+}
 
 export function Expertise({ locale }: L) {
   const { tr, href } = tools(locale);
@@ -314,47 +328,48 @@ export function Expertise({ locale }: L) {
           lede={tr("Most programmes I work on cover two or more of these areas.")}
           link={{ label: tr("All expertise"), href: href(EXPERTISE) }}
         />
-        {/* Editorial index: full-width rows ruled in hairlines, no cards. The
-            stance stays in view on wide screens while the detail scrolls. */}
         <div className="nd-practice">
           {AREAS.map((a) => (
-            <article key={a.id} className="nd-practice-row" aria-labelledby={a.id} data-inview>
-              <header className="nd-practice-head">
-                <h3 id={a.id} className="nd-practice-area nd-in">
-                  {tr(a.name)}
+            <article key={a.id} className="nd-practice-row" aria-labelledby={a.id}>
+              <div className="nd-practice-head">
+                <h3 id={a.id} className="nd-practice-area">
+                  <AreaName name={tr(a.name)} />
                 </h3>
-                <p className="nd-practice-stance nd-in" style={{ ["--d" as string]: 1 }}>
-                  {tr(a.stance)}
-                </p>
-                <Link className="nd-practice-link nd-in" style={{ ["--d" as string]: 2 }} href={href(a.link.href)}>
-                  {tr(a.link.label)} <span aria-hidden="true">→</span>
+                <p className="nd-practice-stance">{tr(a.stance)}</p>
+                <p className="nd-practice-lede">{tr(a.lede)}</p>
+                <Link className="nd-practice-link" href={href(a.link.href)}>
+                  <span>{tr(a.link.label)}</span>
+                  <span className="arrow" aria-hidden="true">
+                    →
+                  </span>
                 </Link>
-              </header>
-              <div className="nd-practice-body">
-                <p className="nd-practice-label">{tr("How I help")}</p>
-                <ul>
-                  {a.points.map(([lead, rest], i) => (
-                    <li key={lead} className="nd-in" style={{ ["--d" as string]: i + 1 }}>
-                      <b>{tr(lead)}</b> {tr(rest)}
-                    </li>
-                  ))}
-                </ul>
-                <div className="nd-practice-example">
-                  <p className="nd-practice-label">{tr("Example")}</p>
-                  <p>{tr(a.example)}</p>
-                </div>
-                <p className="nd-practice-note">
-                  {/* Each product is its own isolated run, so Latin names keep their order in Arabic. */}
-                  {tr(a.products)
-                    .split(/\s*·\s*/)
-                    .map((item, i) => (
-                      <span key={item}>
-                        {i > 0 && <span aria-hidden="true"> · </span>}
-                        <bdi>{item}</bdi>
-                      </span>
-                    ))}
-                </p>
               </div>
+              <div className="nd-practice-body">
+                <Shot name={a.shot} widths={[800, 1600]} size={[1600, 662]} sizes="(min-width: 1024px) 700px, 100vw" />
+                <dl>
+                  {a.points.map(([lead, rest]) => (
+                    <div key={lead}>
+                      <dt>{tr(lead)}</dt>
+                      <dd>{tr(rest)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <p className="nd-practice-note">
+                {/* Each product is its own isolated run, so Latin names keep their order in Arabic. */}
+                {tr(a.products)
+                  .split(/\s*·\s*/)
+                  .map((item, i, all) => (
+                    <span key={item}>
+                      <bdi>{item}</bdi>
+                      {i < all.length - 1 && (
+                        <span className="dot" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                    </span>
+                  ))}
+              </p>
             </article>
           ))}
         </div>

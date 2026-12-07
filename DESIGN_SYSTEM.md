@@ -84,15 +84,15 @@ Notes:
 2. Shadows are tinted, never pure black on light: light shadows use the ink
    colour `rgba(31, 27, 24, …)` with a warm brown in the lift. Dark shadows
    add a faint warm top edge (`inset 0 1px 0`).
-3. The homepage expertise areas ("What I work on") are an editorial index
-   without cards (6 Dec 2026, replacing the raised tiles of batch 5). Full-width
-   rows ruled with hairlines: an ink rule above the first and below the last,
-   `--line2` between areas, `--line` between points. Each row pairs a large
-   display-face stance (5 columns, sticky on wide screens) with the detail
-   (7 columns). Spacing uses the `--space-1` to `--space-6` tokens
-   (8, 16, 24, 32, 48, 64px, added 6 Dec 2026), UI transitions use
-   `--dur-ui` (300ms), and the accent appears only on the link hover. The
-   section uses two font families: the platform line is in the body face.
+3. The homepage expertise areas ("What I work on") follow Noel's mockup of
+   7 Dec 2026 (`nd-home.css`). Each area is one spread on the page ground, with
+   no card: the area name (last word semibold), a 38 to 60px headline, one
+   sentence and an underlined link in 2 columns of 5; a wide picture (1600 by
+   662) with four ruled lines under it in 3 of 5; then a rule and the platforms.
+   The pictures are still lifes of paper, steel and one orange pencil on dark
+   stone, with no people and no lettering. New ones must match. Spacing uses the
+   `--space-1` to `--space-6` tokens (8, 16, 24, 32, 48, 64px), UI transitions
+   use `--dur-ui` (300ms), and the accent is on the arrow and the link hover.
    The sections below it use picture-led modules (`nd-home.css`, 6 Dec 2026,
    after Noel compared the page with EY and PwC). A photograph heads each
    module and the words sit on a solid panel joined to it: white (`--panel`) or
