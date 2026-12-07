@@ -8,7 +8,7 @@ import { publicPrefixFromContentLocale } from "@/lib/locale-url";
 import AiProjects from "@/components/pages/AiProjects";
 import Doodle, { HandNote } from "@/components/doodles/Doodle";
 import { TESTIMONIALS } from "@/components/article/testimonials/data";
-import ReferencesMarquee, { type Reference } from "./ReferencesMarquee";
+import References, { type Reference } from "./References";
 import {
   ABOUT,
   ACADEMY,
@@ -87,6 +87,32 @@ function SectionHead({
 function splitHeadline(text: string): [string, string] {
   const at = text.indexOf(" / ");
   return at < 0 ? [text, ""] : [text.slice(0, at).trim(), text.slice(at + 3).trim()];
+}
+
+/** A photograph that heads a module. Decorative: the words beside it say what it is about. */
+function Shot({ name, widths, size, sizes, className = "shot" }: {
+  name: string;
+  widths: [number, number];
+  /** Intrinsic size of the larger file. */
+  size: [number, number];
+  sizes: string;
+  className?: string;
+}) {
+  const file = (w: number) => `/media/home/${name}-${w}.webp`;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className={className}
+      src={file(widths[1])}
+      srcSet={widths.map((w) => `${file(w)} ${w}w`).join(", ")}
+      sizes={sizes}
+      alt=""
+      width={size[0]}
+      height={size[1]}
+      loading="lazy"
+      decoding="async"
+    />
+  );
 }
 
 export function HomeHero({ locale }: L) {
@@ -333,12 +359,11 @@ export function Expertise({ locale }: L) {
           ))}
         </div>
         <AiProjects locale={locale} />
-        <ReferencesMarquee
+        <References
           references={REFERENCES}
+          first="Adam Boukadida"
           title={tr("Recommendations")}
           link={{ label: tr("Read the recommendations"), href: `${href(ABOUT)}#recommendations` }}
-          pauseLabel={tr("Pause")}
-          playLabel={tr("Play")}
           readLabel={tr("Read the full recommendation")}
           closeLabel={tr("Close")}
           quoteLang={locale && locale !== "en" ? "en" : undefined}
@@ -374,6 +399,41 @@ const REFERENCES: Reference[] = TESTIMONIALS.map((t) => {
   };
 });
 
+// Three programmes side by side (6 Dec 2026, replaces the boxed table). Same
+// facts and the same order: what changed leads, then the role and the platforms.
+// The pictures are ones the site already publishes on its aviation, public sector
+// and case study pages. They show the kind of place, never the client.
+const PROGRAMMES = [
+  {
+    shot: "airline",
+    widths: [640, 1600] as [number, number],
+    size: [1600, 900] as [number, number],
+    name: "National airline",
+    change:
+      "Built and ran the SAP centre of excellence. Technical delivery of the SAP finance transformation: 18 months, on time, on budget.",
+    role: "In-house, IT leadership team",
+    platforms: "SAP, Microsoft reporting, RPA",
+  },
+  {
+    shot: "government",
+    widths: [640, 1100] as [number, number],
+    size: [1100, 619] as [number, number],
+    name: "Government department",
+    change: "Move to Oracle Fusion across 84 entities.",
+    role: "Adviser",
+    platforms: "Oracle E-Business Suite to Oracle Fusion",
+  },
+  {
+    shot: "gulf",
+    widths: [640, 1100] as [number, number],
+    size: [1100, 619] as [number, number],
+    name: "Global IT services firm",
+    change: "Practices across the Middle East and Africa, 800+ consultants.",
+    role: "Leadership, now CTO",
+    platforms: "SAP, Oracle, Microsoft",
+  },
+];
+
 export function ClientWork({ locale }: L) {
   const { tr, href } = tools(locale);
   return (
@@ -387,45 +447,32 @@ export function ClientWork({ locale }: L) {
           )}
           link={{ label: tr("All case studies"), href: href(CLIENT_WORK) }}
         />
-        <div className="nd-role-wrap">
-          <div className="nd-table-wrap" tabIndex={0} role="region" aria-label={tr("Programmes table")}>
-            <table>
-              <caption className="sr-only">{tr("Programmes, Noel's relationship to each, platforms and what changed")}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{tr("Programme")}</th>
-                  <th scope="col">{tr("My role")}</th>
-                  <th scope="col">{tr("Platforms")}</th>
-                  <th scope="col">{tr("What changed")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">{tr("National airline")}</th>
-                  <td>{tr("In-house, IT leadership team")}</td>
-                  <td>{tr("SAP, Microsoft reporting, RPA")}</td>
-                  <td>
-                    {tr(
-                      "Built and ran the SAP centre of excellence. Technical delivery of the SAP finance transformation: 18 months, on time, on budget.",
-                    )}
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("Government department")}</th>
-                  <td>{tr("Adviser")}</td>
-                  <td>{tr("Oracle E-Business Suite to Oracle Fusion")}</td>
-                  <td>{tr("Move to Oracle Fusion across 84 entities.")}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("Global IT services firm")}</th>
-                  <td>{tr("Leadership, now CTO")}</td>
-                  <td>{tr("SAP, Oracle, Microsoft")}</td>
-                  <td>{tr("Practices across the Middle East and Africa, 800+ consultants.")}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <ul className="nd-progs">
+          {PROGRAMMES.map((p, i) => (
+            <li key={p.name}>
+              <Shot
+                name={p.shot}
+                widths={p.widths}
+                size={p.size}
+                sizes={i === 0 ? "(min-width: 1024px) 680px, 100vw" : "(min-width: 1024px) 570px, 100vw"}
+              />
+              <div className="body">
+                <h3>{tr(p.name)}</h3>
+                <p>{tr(p.change)}</p>
+                <dl>
+                  <div>
+                    <dt>{tr("My role")}</dt>
+                    <dd>{tr(p.role)}</dd>
+                  </div>
+                  <div>
+                    <dt>{tr("Platforms")}</dt>
+                    <dd>{tr(p.platforms)}</dd>
+                  </div>
+                </dl>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -499,21 +546,21 @@ export function AcademyChapter({ locale }: L) {
 const READS = [
   {
     slug: "sap-clean-core-strategy-what-it-means-for-your-business",
-    color: "var(--area-apps)",
+    shot: "clean-core",
     label: "Enterprise applications",
     title: "SAP clean core strategy: what it means and how to apply it",
     text: "SAP's five principles, the A to D extension levels and where to start.",
   },
   {
     slug: "sap-analytics-cloud",
-    color: "var(--area-data)",
+    shot: "analytics",
     label: "Data & analytics",
     title: "SAP Analytics Cloud: strategy, pricing, when it works",
     text: "Why SAC only works when the data feeding it is trusted.",
   },
   {
     slug: "ai-governance-in-sap-implementations-compliance-security",
-    color: "var(--area-ai)",
+    shot: "governance",
     label: "AI",
     title: "AI governance in SAP: compliance, security, accountability",
     text: "Controls to settle before AI touches your ERP.",
@@ -547,14 +594,17 @@ export function ArticlesAndTools({ locale }: L) {
           lede={tr("Articles, calculators and books I wrote for people making these decisions.")}
           link={{ label: tr("All articles"), href: href(ARTICLES_INDEX) }}
         />
-        <ul className="nd-grid-3">
+        {/* Each article with the picture from its own page (6 Dec 2026). */}
+        <ul className="nd-reads">
           {reads.map((r) => (
             <li key={r.slug}>
-              <Link className="nd-card banded nd-glow" href={r.href}>
-                <span className="nd-card-band" style={{ background: r.color }} aria-hidden="true" />
-                <div className="nd-label">{tr(r.label)}</div>
-                <h3 style={{ marginTop: 10 }}>{r.title}</h3>
-                <p className="text">{tr(r.text)}</p>
+              <Link href={r.href}>
+                <Shot name={r.shot} widths={[640, 1100]} size={[1100, 619]} sizes="(min-width: 900px) 380px, 100vw" />
+                <div className="body">
+                  <span className="area">{tr(r.label)}</span>
+                  <h3>{r.title}</h3>
+                  <p>{tr(r.text)}</p>
+                </div>
               </Link>
             </li>
           ))}
@@ -602,33 +652,31 @@ export function WorkingWithMe({ locale }: L) {
     "I came to ERP through finance and internal audit, so I look at the close, the controls and the numbers first.",
   ];
   return (
-    <section data-tone="light" className="nd-section" aria-labelledby="why-title">
-      <div className="nd-container nd-why">
-        <div>
+    <section data-tone="light" className="nd-section nd-why-section" aria-labelledby="why-title">
+      <div className="nd-why">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="nd-why-photo"
+          src="/media/home/noel-desk-1122.webp"
+          srcSet="/media/home/noel-desk-640.webp 640w, /media/home/noel-desk-1122.webp 1122w"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          alt="Noel D'Costa"
+          width={1122}
+          height={1402}
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="nd-why-copy">
           <h2 id="why-title" className="nd-display nd-h2">
             {tr("How I work")}
           </h2>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="nd-why-photo is-photo"
-            src="/media/noel-navy-720.webp"
-            srcSet="/media/noel-navy-480.webp 480w, /media/noel-navy-720.webp 720w"
-            sizes="(min-width: 1024px) 360px, 280px"
-            alt="Noel D'Costa"
-            width={720}
-            height={900}
-            loading="lazy"
-            decoding="async"
-          />
+          {/* No numbers: these are four habits, in no order. */}
+          <ul>
+            {points.map((p) => (
+              <li key={p}>{tr(p)}</li>
+            ))}
+          </ul>
         </div>
-        <ol>
-          {points.map((p, i) => (
-            <li key={p}>
-              <span className="n">{String(i + 1).padStart(2, "0")}</span>
-              <span className="t">{tr(p)}</span>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );
@@ -680,12 +728,13 @@ export function Ecosystem({ locale }: L) {
             "If you are a consultant rather than a buyer, these two are for you: one for your CV and career, one for learning and my books.",
           )}
         />
-        <ul className="nd-grid-2">
+        <ul className="nd-eco-pair">
           <li>
-            <article className="nd-card banded nd-glow nd-eco" aria-labelledby="eco-erpcv">
-              <span className="nd-card-band" style={{ background: "var(--area-apps)" }} aria-hidden="true" />
-              <div className="nd-label">ERPCV</div>
-              <h3 id="eco-erpcv" className="nd-area-name">
+            <article className="nd-eco" aria-labelledby="eco-erpcv">
+              <Shot name="erpcv" widths={[640, 1100]} size={[1100, 619]} sizes="(min-width: 900px) 570px, 100vw" />
+              <div className="body">
+              <p className="name" translate="no">ERPCV</p>
+              <h3 id="eco-erpcv" className="job">
                 {tr("Careers for ERP consultants")}
               </h3>
               <p className="text">
@@ -693,7 +742,7 @@ export function Ecosystem({ locale }: L) {
                   "Recruiter-ready career documents for SAP, Oracle and Microsoft consultants: CV, project portfolio, interview preparation and LinkedIn outreach. Start with a free CV diagnosis.",
                 )}
               </p>
-              <ul className="nd-points">
+              <ul className="offers">
                 <li>{tr("Free CV diagnosis")}</li>
                 <li>{tr("Career Evidence Pack")}</li>
                 <li>{tr("One-to-one career advice with me (paid)")}</li>
@@ -706,13 +755,15 @@ export function Ecosystem({ locale }: L) {
                   {tr("Book career advice")} <span aria-hidden="true">↗</span>
                 </a>
               </div>
+              </div>
             </article>
           </li>
           <li>
-            <article className="nd-card banded nd-glow nd-eco" aria-labelledby="eco-sapopedia">
-              <span className="nd-card-band" style={{ background: "var(--area-data)" }} aria-hidden="true" />
-              <div className="nd-label">SAPopedia</div>
-              <h3 id="eco-sapopedia" className="nd-area-name">
+            <article className="nd-eco" aria-labelledby="eco-sapopedia">
+              <Shot name="sapopedia" widths={[640, 1100]} size={[1100, 619]} sizes="(min-width: 900px) 570px, 100vw" />
+              <div className="body">
+              <p className="name" translate="no">SAPopedia</p>
+              <h3 id="eco-sapopedia" className="job">
                 {tr("Career paths, skills and books")}
               </h3>
               <p className="text">
@@ -720,7 +771,7 @@ export function Ecosystem({ locale }: L) {
                   "Career navigation and professional skills for enterprise technology people: SAP career paths, courses, The Authority Code, and my books.",
                 )}
               </p>
-              <ul className="nd-points">
+              <ul className="offers">
                 <li>{tr("SAP career paths")}</li>
                 <li>{tr("Professional skills courses")}</li>
                 <li>{tr("Books by Noel")}</li>
@@ -733,6 +784,7 @@ export function Ecosystem({ locale }: L) {
                 <Link className="nd-textlink" href={href("/books/")}>
                   {tr("See the books")} <span aria-hidden="true">→</span>
                 </Link>
+              </div>
               </div>
             </article>
           </li>

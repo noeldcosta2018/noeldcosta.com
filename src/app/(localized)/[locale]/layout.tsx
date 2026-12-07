@@ -10,6 +10,7 @@ import "../../nd-theme.css";
 import "../../nd-articles.css";
 import "../../nd-archives.css";
 import "../../nd-pages.css";
+import "../../nd-home.css";
 import "../../nd-doodles.css";
 import { fontVariables } from "@/components/site/fonts";
 import ThemeScript from "@/components/site/ThemeScript";
