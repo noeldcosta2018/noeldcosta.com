@@ -271,7 +271,7 @@ const AREAS = [
       ["Programme recovery", "Find the blocker and agree who owns the fix."],
     ],
     products: "SAP S/4HANA · Oracle Fusion · Microsoft Dynamics 365 · ServiceNow",
-    shot: "area-apps",
+    shot: "client-work-apps",
     link: { label: "Explore enterprise applications", href: "/erp-ai-services/#enterprise-applications" },
   },
   {
@@ -286,7 +286,7 @@ const AREAS = [
       ["Data migration", "Clean the data before the new system goes live."],
     ],
     products: "Databricks · Microsoft reporting · SAP Analytics Cloud",
-    shot: "area-data",
+    shot: "client-work-data",
     link: { label: "Explore data and analytics", href: "/erp-ai-services/#data-and-analytics" },
   },
   {
@@ -301,7 +301,7 @@ const AREAS = [
       ["SAP Joule", "Check what your licence already includes."],
     ],
     products: "Enterprise AI · Private AI · SAP Joule",
-    shot: "area-ai",
+    shot: "client-work-ai",
     link: { label: "Explore enterprise and private AI", href: "/erp-ai-services/#enterprise-ai" },
   },
 ];
@@ -345,7 +345,7 @@ export function Expertise({ locale }: L) {
                 </Link>
               </div>
               <div className="nd-practice-body">
-                <Shot name={a.shot} widths={[800, 1600]} size={[1600, 662]} sizes="(min-width: 1024px) 700px, 100vw" />
+                <Shot name={a.shot} widths={[800, 1600]} size={[1600, 686]} sizes="(min-width: 1024px) 700px, 100vw" />
                 <dl>
                   {a.points.map(([lead, rest]) => (
                     <div key={lead}>
