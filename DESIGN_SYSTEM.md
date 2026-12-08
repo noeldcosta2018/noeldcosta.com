@@ -88,9 +88,14 @@ Notes:
    7 Dec 2026 (`nd-home.css`). Each area is one spread on the page ground, with
    no card: the area name (last word semibold), a 38 to 60px headline, one
    sentence and an underlined link in 2 columns of 5; a wide picture (1600 by
-   662) with four ruled lines under it in 3 of 5; then a rule and the platforms.
-   The pictures are still lifes of paper, steel and one orange pencil on dark
-   stone, with no people and no lettering. New ones must match. Spacing uses the
+   686) with four ruled lines under it in 3 of 5; then a rule and the platforms.
+   The pictures show Noel at work with clients (Noel's request, 7 Dec 2026):
+   ordinary bright offices, daylight, everyday clothes that change per scene and
+   normal desk clutter, like a staff photographer's work. No dark studio rooms,
+   film lighting, blank props or readable lettering. They are generated in Higgsfield from Noel's own photos, and the
+   clients in them are generated too. This is the one exception to the rule below
+   on generated people. Never caption them as a real client, project or event.
+   Spacing uses the
    `--space-1` to `--space-6` tokens (8, 16, 24, 32, 48, 64px), UI transitions
    use `--dur-ui` (300ms), and the accent is on the arrow and the link hover.
    The sections below it use picture-led modules (`nd-home.css`, 6 Dec 2026,
@@ -98,7 +103,7 @@ Notes:
    module and the words sit on a solid panel joined to it: white (`--panel`) or
    dark (`--panel-dark`). No shadow, gradient or outer border, 24px between
    modules, square edges. One module per group may be wide and dark. Pictures
-   show places, products or Noel. Never use stock or generated people, and
+   show places, products or Noel. Never use stock or generated people there, and
    never present a picture as a client's own site.
 4. A fine grain layer (`body::after`, 3.5 to 4.5% opacity, no pointer events,
    hidden in print) gives flat surfaces texture.
