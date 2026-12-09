@@ -29,6 +29,7 @@ export default function PageBanner({
   label,
   crumbLang,
   portraitNote,
+  plainCase,
 }: {
   crumbs: Crumb[];
   title: ReactNode;
@@ -46,9 +47,11 @@ export default function PageBanner({
   crumbLang?: string;
   /** A few handwritten words with an arrow to the portrait (desktop, where the portrait shows). */
   portraitNote?: string;
+  /** Show the title as written, in sentence case, instead of in capitals. */
+  plainCase?: boolean;
 }) {
   return (
-    <section className={`nd-banner${compact ? " compact" : ""}${photo ? " has-photo" : ""}`} aria-label={label}>
+    <section className={`nd-banner${compact ? " compact" : ""}${photo ? " has-photo" : ""}${plainCase ? " plain-case" : ""}`} aria-label={label}>
       <div className="bg" aria-hidden="true" />
       {video && <LoopVideo className="media loop" src={video.src} poster={video.poster} />}
       {cover && (

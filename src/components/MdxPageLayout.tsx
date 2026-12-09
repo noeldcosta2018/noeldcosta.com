@@ -62,6 +62,30 @@ function sentenceCase(label: string): string {
   return label.charAt(0) + label.slice(1).toLowerCase().replace("ai ", "AI ");
 }
 
+/**
+ * Expertise pages carried 9-10 generated stock pictures each from the WordPress
+ * import (orange laptops, binders, empty factories, titles baked into images).
+ * They show nothing true about the work, so they are dropped at render time in
+ * every language. A picture that linked to a free tool becomes a link on the
+ * tool's heading, so the tool stays one click away.
+ */
+function dropStockImages(md: string): string {
+  // An image target: the path, then an optional quoted title that may hold brackets.
+  const target = String.raw`\((?:[^()"\s]+)(?:\s+"[^"]*")?\)`;
+  const image = String.raw`!\[[^\]]*\]` + target;
+  return md
+    .replace(
+      new RegExp(
+        String.raw`^\[\]\(([^)\s]+)\)\[` + image + String.raw`\]\(\1\)[ \t]*\r?\n(?:[ \t]*\r?\n)*(#{2,4})[ \t]+\*\*(.+?)\*\*[ \t\r]*$`,
+        "gm",
+      ),
+      "$2 [$3]($1)",
+    )
+    .replace(new RegExp(String.raw`\[` + image + String.raw`\]\([^)\s]*\)`, "g"), "")
+    .replace(new RegExp(image, "g"), "")
+    .replace(/\[\]\([^)\s]*\)/g, "");
+}
+
 /** Display width of a title: CJK and Hangul glyphs are about two Latin characters wide. */
 function visualLength(text: string): number {
   const wide: [number, number][] = [
@@ -156,7 +180,10 @@ export default function MdxPageLayout({
   const media = bannerMedia(section, fm.slug);
 
   // Body: strip leftover WordPress shortcodes (they rendered as literal text).
-  const cleaned = normalizeHeadingLevels(repairLinks(cleanWordPressArtifacts(page.body), prefix));
+  const isExpertise = section?.section === "Expertise";
+  const cleaned = normalizeHeadingLevels(
+    repairLinks(cleanWordPressArtifacts(isExpertise ? dropStockImages(page.body) : page.body), prefix),
+  );
   const testimonialLinks = isEnglish
     ? undefined
     : `[${tr("All case studies")}](${lhref("/case-studies/")}) · [${tr("Read the recommendations")}](https://www.linkedin.com/in/noeldcosta/)`;
@@ -187,6 +214,7 @@ export default function MdxPageLayout({
   const title = fm.h1 || fm.title;
   const lede =
     fm.excerpt ||
+    (isExpertise ? fm.metaDescription : undefined) ||
     (isLibrary
       ? tr("Every article I have written on enterprise applications, data, AI and running programmes, grouped by area.")
       : undefined);
@@ -202,6 +230,7 @@ export default function MdxPageLayout({
           title={title}
           lede={lede}
           long={visualLength(title) > 46}
+          plainCase={isExpertise}
           {...media}
           portraitNote={"portrait" in media ? tr("That's me") : undefined}
         >
@@ -233,7 +262,7 @@ export default function MdxPageLayout({
             />
           )}
           <div className="nd-article-body">
-            {fm.hero && !isLibrary && (
+            {fm.hero && !isLibrary && !isExpertise && (
               <figure className="nd-figure-hero">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={fm.hero} alt={fm.title} />
