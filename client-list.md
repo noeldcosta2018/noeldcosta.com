@@ -120,6 +120,10 @@ has its own dedicated case study page (S-04 through S-08 in PRD.md).
 
 ### 5. Department of Government Enablement (UAE) — Digital Advisor
 
+- **Confirmed by Noel (10 December 2026):** the wording "As Digital
+  Executive Advisor to the UAE Department of Government Enablement,
+  I advised on this move [Oracle E-Business Suite to Oracle Fusion
+  Cloud] across 84 government entities" is correct.
 - **Programme:** Digital Executive Advisor role across 84 entities
 - **Period:** Recent / ongoing // TODO verify
 - **Scope:** SAP and Oracle landscape strategy. Oracle EBS to
@@ -248,6 +252,9 @@ Noel has hands-on programme leadership experience with:
   Datasphere, Analytics Cloud
 - **Oracle** — EBS, Fusion Cloud (advisory and migration)
 - **Microsoft Dynamics** — Sure Step methodology, integrations
+- **ServiceNow** — SAP and ServiceNow integration for an oil company
+  in Nigeria (Noel, 10 December 2026). Client not named; describe it
+  only as "an oil company in Nigeria".
 - **IFS** — Manufacturing-focused engagements
 - **NetSuite** — Smaller scope work // TODO confirm extent
 
