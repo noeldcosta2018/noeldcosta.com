@@ -7,7 +7,9 @@ import { localizeHref } from "@/lib/link-repair";
 // language. The English strings are keys into src/i18n/locales/<locale>.json;
 // anchors (ids) stay English so menu links work in every locale. Each anchor is a
 // destination in the Expertise menu. Copy comes from the approved revamp plan
-// (section 4.3), plus ServiceNow (added by Noel, 8 October 2026); no claims
+// (section 4.3), plus ServiceNow (added by Noel, 8 October 2026). Proof lines and
+// the Oracle and Microsoft detail come from client-list.md and published
+// recommendations (10 December 2026); no claims
 // beyond them.
 
 type Item = {
@@ -15,8 +17,8 @@ type Item = {
   title: string;
   text: string;
   link?: { label: string; href: string };
-  /** Words in the text to circle by hand (one phrase per page at most). */
-  circle?: string;
+  /** A short sourced proof line under the text: client and scale. */
+  proof?: string;
 };
 type Area = { id: string; num: string; name: string; color: string; claim: string; items: Item[] };
 
@@ -33,18 +35,20 @@ const AREAS: Area[] = [
         title: "SAP",
         text: "Selection and business case, the S/4HANA route (greenfield, brownfield or selective), and oversight of an SI-led programme from blueprint to post-go-live.",
         link: { label: "SAP implementation", href: "/sap-implementation/" },
+        proof: "Etihad Airways: SAP Finance Transformation, live in 18 months",
       },
       {
         id: "oracle",
         title: "Oracle",
-        text: "Oracle Fusion decisions and programme oversight. I advised on a move from Oracle E-Business Suite to Oracle Fusion across 84 government entities.",
+        text: "The move from Oracle E-Business Suite to Oracle Fusion Cloud: the migration strategy, the target architecture and the oversight of the programme. As Digital Executive Advisor to the UAE Department of Government Enablement, I advised on this move across 84 government entities, and on the SAP and Oracle landscape around it.",
         link: { label: "Oracle ERP vs SAP", href: "/oracle-erp-vs-sap/" },
-        circle: "84 government entities",
+        proof: "UAE Department of Government Enablement: 84 entities",
       },
       {
         id: "microsoft",
         title: "Microsoft",
-        text: "Microsoft Dynamics 365 and Microsoft reporting, chosen and delivered against the business processes they have to support.",
+        text: "Microsoft Dynamics delivery with the Sure Step method, and finance reporting on Microsoft tools. At Etihad Airways, the finance roadmap I helped define and deliver used Microsoft reporting and robotic process automation alongside SAP. As Managing Partner at DXC for the Middle East and Africa, I led its SAP, Oracle and Microsoft practices.",
+        proof: "Etihad Airways and DXC Technology, Middle East and Africa",
       },
       {
         id: "servicenow",
@@ -121,21 +125,6 @@ const AREAS: Area[] = [
   },
 ];
 
-/** The text with one phrase circled by hand. */
-function Circled({ text, phrase }: { text: string; phrase: string }) {
-  const at = text.indexOf(phrase);
-  if (at < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, at)}
-      <span className="nd-circled">
-        {phrase}
-      </span>
-      {text.slice(at + phrase.length)}
-    </>
-  );
-}
-
 export default function ExpertiseAreas({ locale = "en", prefix = null }: { locale?: Locale; prefix?: string | null }) {
   const t = translator(locale);
   const href = (h: string) => localizeHref(prefix, h);
@@ -155,12 +144,13 @@ export default function ExpertiseAreas({ locale = "en", prefix = null }: { local
             {area.items.map((item) => (
               <li key={item.id} id={item.id} className="nd-card nd-glow">
                 <h3>{t(item.title)}</h3>
-                <p className="text">{item.circle ? <Circled text={t(item.text)} phrase={t(item.circle)} /> : t(item.text)}</p>
+                <p className="text">{t(item.text)}</p>
                 {item.link && (
                   <Link className="nd-textlink" href={href(item.link.href)}>
                     {t(item.link.label)} <span aria-hidden="true">→</span>
                   </Link>
                 )}
+                {item.proof && <p className="proof">{t(item.proof)}</p>}
               </li>
             ))}
           </ul>
