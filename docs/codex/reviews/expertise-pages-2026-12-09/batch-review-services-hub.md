@@ -48,3 +48,9 @@ No URL, anchor, menu link, canonical, hreflang or sitemap change. The `#oracle`,
 3. `eslint` on ExpertiseAreas.tsx: clean. `npm run build`: passed, twice. The second build followed one change: the proof line moved from the mono font to the body font, because the mono font has no Arabic or CJK glyphs.
 4. Local production server: the page in all 17 languages at 1440 px, plus English and Arabic at 390 px (19 loads). All 200, no page errors, no sideways scroll, the `#sap`, `#oracle`, `#microsoft` and `#servicenow` anchors present, 3 proof lines, 3 contents entries, no old prose, Arabic `dir="rtl"`. Checked by screenshot: English desktop and Arabic phone.
 5. Not tested: screen reader, page speed. No native-speaker review of the translations.
+
+## Follow-up: Noel's answers (10 December 2026)
+
+1. Department of Government Enablement wording: confirmed correct. Recorded in client-list.md, section 5.
+2. Microsoft card link: Noel wants a Microsoft services page like the SAP one. That page needs a new URL and sourced content, so it is a separate batch and needs his decisions first. No link added yet.
+3. ServiceNow client: an oil company in Nigeria with SAP and ServiceNow integration. Added to client-list.md (client unnamed) and to the ServiceNow card as a proof line, "Oil company in Nigeria: SAP and ServiceNow integration", in all 17 languages (translations written by Claude, not reviewed by native speakers).

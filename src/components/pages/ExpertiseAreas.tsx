@@ -55,6 +55,7 @@ const AREAS: Area[] = [
         title: "ServiceNow",
         text: "ServiceNow for the workflows around your ERP. SAP runs the structured transactions, ServiceNow runs the service and approval work around them, and the value comes from connecting the two.",
         link: { label: "ERP modernization with SAP and ServiceNow", href: "/erp-modernization-sap-servicenow/" },
+        proof: "Oil company in Nigeria: SAP and ServiceNow integration",
       },
     ],
   },
