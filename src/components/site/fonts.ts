@@ -1,4 +1,12 @@
-import { Archivo, Caveat, Instrument_Sans, Outfit, JetBrains_Mono, Noto_Kufi_Arabic, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Archivo, Caveat, Instrument_Sans, Outfit, JetBrains_Mono, Noto_Kufi_Arabic, IBM_Plex_Sans_Arabic, Poppins } from "next/font/google";
+
+// Stripe look (DESIGN.md, 18 December 2026): Poppins for every Latin-script role, Noel's choice, as on cyberverto.com.
+export const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
+});
 
 // Display: Archivo with its width axis, set to 125% (Expanded) by .nd-display.
 // Free stand-in for the GT Standard Extended face in the MDLBeast reference.
@@ -70,4 +78,4 @@ export const caveat = Caveat({
   preload: false,
 });
 
-export const fontVariables = `${archivo.variable} ${outfit.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${kufiArabic.variable} ${plexArabic.variable} ${caveat.variable}`;
+export const fontVariables = `${poppins.variable} ${archivo.variable} ${outfit.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${kufiArabic.variable} ${plexArabic.variable} ${caveat.variable}`;

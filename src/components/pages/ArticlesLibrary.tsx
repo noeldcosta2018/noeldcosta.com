@@ -1,4 +1,5 @@
 import { isRetiredHero } from "@/lib/retired-images";
+import TitleCard from "@/components/article/TitleCard";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
@@ -84,12 +85,7 @@ export function PostCard({ item, dateLocale, readSuffix, area }: { item: Library
             // eslint-disable-next-line @next/next/no-img-element
             <img src={fm.hero} alt={fm.h1 || fm.title} aria-hidden="true" loading="lazy" decoding="async" width={dims?.width} height={dims?.height} />
           ) : (
-            <span className="nd-thumb-fallback" style={area ? { ["--area" as string]: area } : undefined} aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="nd-on-dark" src="/brand/nd-monogram-on-dark.svg" alt="Noel D'Costa" width={72} height={44} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="nd-on-light" src="/brand/nd-monogram.svg" alt="Noel D'Costa" width={72} height={44} />
-            </span>
+            <TitleCard title={fm.h1 || fm.title} seed={fm.slug} size="thumb" />
           )}
         </div>
         <div className="inner">

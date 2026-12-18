@@ -112,7 +112,7 @@ export default function Footer({
         {signup && (
           <div className="nd-footer-signup" id="newsletter">
             <div>
-              <h2 className="nd-display">{tr("New articles, first.")}</h2>
+              <h2 className="nd-display">{tr("New articles, first")}</h2>
               <p>{tr("Articles, videos and AI Academy updates by email. Leave any time.")}</p>
             </div>
             <SignupForm source="footer" copy={signupCopy(locale)} />

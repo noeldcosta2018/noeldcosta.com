@@ -13,7 +13,7 @@ export default function NotFoundView() {
           label="Page not found"
           crumbs={[{ label: "404" }]}
           title="This page has"
-          highlight="moved on."
+          highlight="moved on"
           lede="The address may have changed, or the page is being refreshed. Everything I have written is in the library, and the rest of the site is one click away."
         >
           <div className="nd-actions">

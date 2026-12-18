@@ -12,7 +12,7 @@ export const TOOL = {
   description:
     "SAP-specific cost, licence model and timeline estimate for RISE, GROW, on-premise or brownfield. Includes Fiori, ABAP, BTP and migration costs.",
   title: "SAP implementation",
-  highlight: "cost calculator.",
+  highlight: "cost calculator",
   group: "Calculators",
 };
 

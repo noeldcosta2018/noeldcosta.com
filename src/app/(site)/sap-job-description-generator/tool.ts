@@ -12,7 +12,7 @@ export const TOOL = {
   description:
     "Role-accurate SAP job descriptions with compensation bands and interview focus areas, calibrated to seniority, region and the specific SAP role family.",
   title: "SAP job description",
-  highlight: "generator.",
+  highlight: "generator",
   group: "Generators",
 };
 

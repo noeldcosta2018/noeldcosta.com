@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./nd-theme.css";
 import "./nd-pages.css";
+import "./nd-stripe.css";
 import { fontVariables } from "@/components/site/fonts";
 import ThemeScript from "@/components/site/ThemeScript";
 import PointerLayer from "@/components/site/PointerLayer";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" dir="ltr" className={fontVariables} data-theme="hybrid" suppressHydrationWarning>
+    <html lang="en" dir="ltr" className={fontVariables} data-theme="light" data-skin="stripe" suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

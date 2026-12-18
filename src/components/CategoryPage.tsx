@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { isRetiredHero } from "@/lib/retired-images";
+import TitleCard from "@/components/article/TitleCard";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -56,8 +57,8 @@ export const CATEGORY_TAGLINES: Record<string, string> = {
   "erp-strategy": "Real numbers. Not estimates.",
   "ai-governance": "Grounded. Not hype.",
   "agentic-ai": "What works now.",
-  "data-and-ai": "Platforms, costs, trade-offs.",
-  "sap-case-studies": "Real programmes. Real outcomes.",
+  "data-and-ai": "Platforms, costs, trade-offs",
+  "sap-case-studies": "Real programmes. Real outcomes",
 };
 
 const ALL_CATEGORIES = [
@@ -151,9 +152,7 @@ export function PostCard({
               sizes={feature ? "(min-width: 1100px) 640px, (min-width: 700px) 50vw, 100vw" : "(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw"}
             />
           ) : (
-            <div className="ph" aria-hidden="true">
-              <span>{eyebrow ?? tr("Article")}</span>
-            </div>
+            <TitleCard title={fm.title} label={eyebrow ?? tr("Article")} seed={fm.slug} size="thumb" />
           )}
         </div>
         <div className="inner">
@@ -304,7 +303,7 @@ export default function CategoryPage({ category, locale = "en" }: { category: st
                 <div>
                   <div className="nd-eyebrow">{tr("Start here")}</div>
                   <h2 id="start-title" className="nd-display nd-h2">
-                    {tr("The quickest")} <span className="nd-hl">{tr("way in.")}</span>
+                    {tr("The quickest")} <span className="nd-hl">{tr("way in")}</span>
                   </h2>
                   <p className="nd-lede">
                     {tr(
@@ -350,7 +349,7 @@ export default function CategoryPage({ category, locale = "en" }: { category: st
               <div>
                 <div className="nd-eyebrow">{label}</div>
                 <h2 id="all-title" className="nd-display nd-h2">
-                  {tr("Every article")} <span className="nd-hl">{tr("in this category.")}</span>
+                  {tr("Every article")} <span className="nd-hl">{tr("in this category")}</span>
                 </h2>
               </div>
               <p className="nda-kicker">

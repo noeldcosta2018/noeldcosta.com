@@ -62,7 +62,7 @@ export default function AuthorArchive({ locale = "en" }: { locale?: Locale }) {
           label="Noel D'Costa"
           crumbs={[{ label: tr("About"), href: href(ABOUT) }, { label: tr("Author") }]}
           title="Noel"
-          highlight="D'Costa."
+          highlight="D'Costa"
           lede={tr(
             "Enterprise applications, data and AI. I work with leadership teams to choose the right platforms, deliver programmes and put AI to work where it earns its place. Everything I have written is below.",
           )}

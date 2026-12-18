@@ -3,11 +3,29 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, Search, X } from "lucide-react";
+import {
+  ArrowRightLeft, BarChart3, BookOpen, Bookmark, Boxes, Briefcase, Calculator, CalendarDays, CirclePlay,
+  ClipboardCheck, Compass, Database, FileText, GraduationCap, Handshake, IdCard, Layers, LayoutGrid, Library,
+  Lightbulb, MessageSquare, PenLine, PieChart, Puzzle, Scale, Search, Send, ShieldCheck, Snowflake, Sparkles,
+  Store, UserRound, Workflow, Wrench, X, type LucideIcon,
+} from "lucide-react";
 import type { Locale } from "@/lib/content";
 import { publicPrefixFromContentLocale } from "@/lib/locale-url";
 import { LANGUAGE_NAMES, YOUTUBE, type MenuGroup } from "@/data/site-menu";
 import { SAVED_EVENT, readSaved, removeSaved, type SavedItem } from "@/lib/saved-items";
+
+/** Icons named in site-menu.ts (Capexo-style menu: icon, label, one-line note). */
+const MENU_ICONS: Record<string, LucideIcon> = {
+  ArrowRightLeft, BarChart3, BookOpen, Boxes, Briefcase, Calculator, CalendarDays, CirclePlay, ClipboardCheck,
+  Compass, Database, FileText, GraduationCap, Handshake, IdCard, Layers, LayoutGrid, Library, Lightbulb,
+  MessageSquare, PenLine, PieChart, Puzzle, Scale, Send, ShieldCheck, Snowflake, Sparkles, Store, UserRound,
+  Workflow, Wrench,
+};
+
+function MenuIcon({ name }: { name?: string }) {
+  const Icon = name ? MENU_ICONS[name] : undefined;
+  return Icon ? <Icon className="nd-menu-icon" size={18} strokeWidth={1.6} aria-hidden="true" /> : null;
+}
 
 /** Interface text for the navigation, already translated by the server wrapper (Nav.tsx). */
 export type NavCopy = {
@@ -651,13 +669,20 @@ function PanelGroups({
             {g.links.map((l) => (
               <li key={l.href}>
                 {l.external ? (
-                  <a href={l.href} target="_blank" rel="noopener noreferrer">
-                    {l.label} <span aria-hidden="true">↗</span>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className={l.icon ? "has-icon" : undefined}>
+                    <MenuIcon name={l.icon} />
+                    <span className="txt">
+                      {l.label} <span aria-hidden="true">↗</span>
+                      {l.note && <small>{l.note}</small>}
+                    </span>
                   </a>
                 ) : (
-                  <Link href={l.href}>
-                    {l.label}
-                    {l.note && <small>{l.note}</small>}
+                  <Link href={l.href} className={l.icon ? "has-icon" : undefined}>
+                    <MenuIcon name={l.icon} />
+                    <span className="txt">
+                      {l.label}
+                      {l.note && <small>{l.note}</small>}
+                    </span>
                   </Link>
                 )}
               </li>

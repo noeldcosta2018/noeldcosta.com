@@ -1139,7 +1139,7 @@ function ScenarioCompare({
     return (
       <div className="nda-empty">
         <div className="nd-label">Scenarios</div>
-        <h3>Your saved scenarios appear here.</h3>
+        <h3>Your saved scenarios appear here</h3>
         <p>Click &quot;Save scenario&quot; above to keep this estimate, then change the inputs and compare up to three side by side.</p>
       </div>
     );

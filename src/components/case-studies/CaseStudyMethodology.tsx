@@ -10,19 +10,19 @@
 const CELLS = [
   {
     num: "01",
-    title: "Named where I can.",
+    title: "Named where I can",
     body:
       "Public references, client-approved stories, projects signed off as public. Where I can put a name on the work, I do, and the case study points to a citable source.",
   },
   {
     num: "02",
-    title: "Anonymous where I must.",
+    title: "Anonymous where I must",
     body:
       "NDA-bound engagements stay anonymous. Industry, region, scale and timeline are preserved so a reader can judge fit. Identifying details are removed.",
   },
   {
     num: "03",
-    title: "Real numbers, no padding.",
+    title: "Real numbers, no padding",
     body:
       "What I report is what was signed off. No vanity metrics, no rounding up to the next pretty figure. If the close went from 15 days to 5, that's what the case study says.",
   },
@@ -33,7 +33,7 @@ export default function CaseStudyMethodology() {
     <section className="nda-section" aria-labelledby="method-title">
       <div className="nda-wrap">
         <h2 id="method-title" className="nd-display nd-h2">
-          Full numbers. <span className="nd-hl">Anonymous where it matters.</span>
+          Full numbers. <span className="nd-hl">Anonymous where it matters</span>
         </h2>
         <p className="nd-lede">
           Most case studies either name everyone or anonymise everything and tell you nothing. Here is the rule I
