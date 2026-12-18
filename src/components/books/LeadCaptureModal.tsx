@@ -247,7 +247,7 @@ export default function LeadCaptureModal({
             {status === "success-free" ? (
               <div role="status">
                 <div className="nd-eyebrow">On its way</div>
-                <h2 id="lead-modal-title">Sent. Check your inbox.</h2>
+                <h2 id="lead-modal-title">Sent. Check your inbox</h2>
                 <p className="sub">The download link for {context.bookTitle} is on its way.</p>
                 {downloadUrl && (
                   <a
@@ -264,7 +264,7 @@ export default function LeadCaptureModal({
             ) : status === "success-paid" ? (
               <div role="status">
                 <div className="nd-eyebrow">You&apos;re on the list</div>
-                <h2 id="lead-modal-title">Thank you. I&apos;ll be in touch.</h2>
+                <h2 id="lead-modal-title">Thank you. I&apos;ll be in touch</h2>
                 <p className="sub">{message}</p>
               </div>
             ) : (

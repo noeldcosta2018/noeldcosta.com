@@ -7,6 +7,7 @@ import "../nd-archives.css";
 import "../nd-pages.css";
 import "../nd-home.css";
 import "../nd-doodles.css";
+import "../nd-stripe.css";
 import { fontVariables } from "@/components/site/fonts";
 import ThemeScript from "@/components/site/ThemeScript";
 import PointerLayer from "@/components/site/PointerLayer";
@@ -79,7 +80,8 @@ export default function SiteRootLayout({
       lang="en"
       dir="ltr"
       className={fontVariables}
-      data-theme="hybrid"
+      data-theme="light"
+      data-skin="stripe"
       suppressHydrationWarning
     >
       <head>

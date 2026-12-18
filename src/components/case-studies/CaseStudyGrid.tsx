@@ -94,7 +94,7 @@ export default function CaseStudyGrid({ items, variant, unfiltered }: Props) {
     return (
       <div className="nda-empty" role="status">
         <div className="nd-label">Coming soon</div>
-        <h3>More case studies for this mix are on the way.</h3>
+        <h3>More case studies for this mix are on the way</h3>
         <p>New programmes are being written up. Stay tuned, or clear a filter to see related work now.</p>
         <button type="button" className="nd-btn nd-btn-secondary" onClick={clear}>
           Clear filters

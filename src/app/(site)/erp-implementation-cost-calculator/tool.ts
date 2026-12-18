@@ -11,6 +11,6 @@ export const TOOL = {
   description:
     "Vendor-agnostic cost and timeline estimate for an ERP implementation. Software, SI fees, data migration, training and contingency included.",
   title: "ERP implementation",
-  highlight: "cost calculator.",
+  highlight: "cost calculator",
   group: "Calculators",
 };

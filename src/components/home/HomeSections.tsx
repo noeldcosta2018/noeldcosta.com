@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HeroRibbon from "./HeroRibbon";
 import SignupForm from "@/components/site/SignupForm";
 import { signupCopy } from "@/components/site/signup-copy";
 import { translator } from "@/i18n";
@@ -117,12 +118,13 @@ function Shot({ name, widths, size, sizes, className = "shot" }: {
 
 export function HomeHero({ locale }: L) {
   const { tr, href } = tools(locale);
-  const [heroLead, heroHighlight] = splitHeadline(tr("I help you build systems / and then make them smart."));
+  const [heroLead, heroHighlight] = splitHeadline(tr("I help you build systems / and then make them smart"));
   return (
     <section className="nd-hero" aria-labelledby="hero-title">
       {/* One flat field behind the hero (Hallmark audit, 7 Nov 2026): the skyline
           loop, grid wash and cursor spotlight read as blurred particles. */}
       <div className="bg" aria-hidden="true" />
+      <HeroRibbon />
       <div className="scrim" aria-hidden="true" />
       <div className="nd-hero-inner">
         {/* Desktop portrait: Noel in a grey suit, on the right of the content
@@ -262,7 +264,7 @@ const AREAS = [
   {
     id: "area-apps",
     name: "Enterprise applications",
-    stance: "Bring your hardest process to the demo.",
+    stance: "Bring your hardest process to the demo",
     lede: "I help you test the shortlist, plan the move and keep the implementation partner accountable.",
     points: [
       ["Platform selection", "Test each vendor against the same business process."],
@@ -701,7 +703,7 @@ export function CloseBand({
   locale,
   eyebrow,
   title = "Tell me what",
-  highlight = "you're working on.",
+  highlight = "you're working on",
   lede = "A 30-minute call. You describe the programme, the decision or the problem. I'll tell you whether I can help, and if I can't, who might.",
 }: L & {
   eyebrow?: string;

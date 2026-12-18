@@ -12,7 +12,7 @@ export const TOOL = {
   description:
     "Effort, tooling and risk estimate for ERP data migration programmes on SAP, Oracle and Microsoft. Covers master data, transactional history, custom objects and cutover strategy.",
   title: "Data migration",
-  highlight: "estimator.",
+  highlight: "estimator",
   group: "Estimators",
 };
 

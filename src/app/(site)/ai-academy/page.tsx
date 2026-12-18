@@ -252,7 +252,7 @@ export default function AiAcademyPage() {
               <p className="nd-eyebrow">AI Ready in 30 Days · Taught by a CTO</p>
               <h1 id="ar-title" className="nd-display ar-h1">
                 <span className="sm">Get AI ready</span> <span className="xl">in 30 days.</span>{" "}
-                <span className="sm">On your own work.</span>
+                <span className="sm">On your own work</span>
               </h1>
               <p className="ar-sub">
                 You set up your own AI. Then you use it to produce your reports, proposals, decks and spreadsheets. I review
@@ -298,7 +298,7 @@ export default function AiAcademyPage() {
         <section data-tone="light" className="nd-section ar-nums" aria-labelledby="ar-nums-title">
           <div className="nd-container">
             <h2 id="ar-nums-title" className="nd-display nd-h2">
-              The whole programme, in one line.
+              The whole programme, in one line
             </h2>
             {/* A sentence, not four count-up circles (Hallmark audit, 7 Nov 2026):
                 these are programme facts, not results. */}
@@ -317,7 +317,7 @@ export default function AiAcademyPage() {
           <div className="nd-container">
             <div className="ar-narrow">
               <h2 id="ar-worry-title" className="nd-display nd-h2">
-                You are good at your job. AI still feels like someone else&apos;s game.
+                You are good at your job. AI still feels like someone else&apos;s game
               </h2>
               <p className="ar-worry-intro">
                 You have ten or more years behind you. You know your field. Then AI arrived, and now everyone has an opinion on it.
@@ -393,7 +393,7 @@ export default function AiAcademyPage() {
         <section className="nd-section ar-lanes" aria-labelledby="ar-lanes-title">
           <div className="nd-container">
             <h2 id="ar-lanes-title" className="nd-display nd-h2">
-              One rule. <span className="nd-mark">Two lanes.</span>
+              One rule. <span className="nd-mark">Two lanes</span>
             </h2>
             <p className="ar-lanes-intro">This is the first thing I teach. Every piece of work goes down one of two lanes.</p>
             <div className="ar-diagram">
@@ -434,7 +434,7 @@ export default function AiAcademyPage() {
         <section data-tone="light" className="nd-section ar-weeks" aria-labelledby="ar-weeks-title">
           <div className="nd-container ar-narrow-wide">
             <h2 id="ar-weeks-title" className="nd-display nd-h2">
-              Four weeks. <span className="nd-mark">One result</span> each week.
+              Four weeks. <span className="nd-mark">One result</span> each week
             </h2>
             <ol className="ar-timeline">
               {WEEKS.map(({ label, title, text, learn, finish }, i) => (
@@ -472,7 +472,7 @@ export default function AiAcademyPage() {
         <section data-tone="light" className="nd-section ar-outputs-section" aria-labelledby="ar-outputs-title">
           <div className="nd-container">
             <h2 id="ar-outputs-title" className="nd-display nd-h2">
-              What you will produce.
+              What you will produce
             </h2>
             <p className="nd-lede">Illustrations of the four pieces of work. Yours are built on your own documents and data.</p>
             <OutputCards
@@ -681,7 +681,7 @@ export default function AiAcademyPage() {
         <section className="nd-section ar-final" id="waitlist" aria-labelledby="ar-final-title">
           <div className="nd-container ar-final-inner">
             <h2 id="ar-final-title" className="nd-display nd-h2">
-              Thirty days from now, <span className="nd-mark">you are AI ready.</span>
+              Thirty days from now, <span className="nd-mark">you are AI ready</span>
             </h2>
             <p className="ar-final-line">{SCARCITY}</p>
             {SHOW_FORM ? (

@@ -106,7 +106,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     headline: {
       primary: "Decade of custom ECC.",
-      italic: "Cleaned in one programme.",
+      italic: "Cleaned in one programme",
     },
     headlineStat: { value: "44%", label: "custom code, cut to near-zero" },
     outcome:
@@ -131,7 +131,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     headline: {
       primary: "15 days to close.",
-      italic: "Five.",
+      italic: "Five",
     },
     headlineStat: { value: "15 → 5", label: "day month-end close" },
     outcome:
@@ -156,7 +156,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     headline: {
       primary: "Six weeks for a permit.",
-      italic: "Ten days.",
+      italic: "Ten days",
     },
     headlineStat: { value: "6w → 10d", label: "permit processing time" },
     outcome:
@@ -181,7 +181,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     headline: {
       primary: "120-page SOW.",
-      italic: "$850K out before signature.",
+      italic: "$850K out before signature",
     },
     headlineStat: { value: "$850K", label: "removed before kick-off" },
     outcome:
@@ -206,7 +206,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     headline: {
       primary: "Two ERPs, two answers.",
-      italic: "One source of truth.",
+      italic: "One source of truth",
     },
     headlineStat: { value: "6 mo", label: "from stalled to relaunched" },
     outcome:
@@ -231,7 +231,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     headline: {
       primary: "$1.2M nearly spent.",
-      italic: "Saved in twelve weeks.",
+      italic: "Saved in twelve weeks",
     },
     headlineStat: { value: "$1.2M", label: "avoided in unnecessary scope" },
     outcome:
@@ -256,7 +256,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     headline: {
       primary: "Three systems.",
-      italic: "One customer record.",
+      italic: "One customer record",
     },
     headlineStat: { value: "35%", label: "faster quote turnaround" },
     outcome:
@@ -281,7 +281,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     headline: {
       primary: "Paper tenders.",
-      italic: "Auditable in months.",
+      italic: "Auditable in months",
     },
     headlineStat: { value: "30–40%", label: "faster tender cycle times" },
     outcome:

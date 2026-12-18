@@ -40,6 +40,7 @@ import { localizeHref, repairLinks } from "@/lib/link-repair";
 import { normalizeHeadingLevels } from "@/lib/md-repair";
 import { imageAvailable } from "@/components/article/image-available";
 import { isRetiredHero } from "@/lib/retired-images";
+import TitleCard from "@/components/article/TitleCard";
 import {
   getArticleCategoryLabel,
   getArticleMessages,
@@ -288,6 +289,11 @@ export default function PostPage({
 
             <div className="nd-article-body nd-article-main">
               <div className="nd-article-col">
+                {!hero && (
+                  <figure className="nd-figure-hero nd-titlecard-fig">
+                    <TitleCard title={fm.h1 || fm.title} label={categoryLabel} seed={fm.slug} />
+                  </figure>
+                )}
                 {hero && (
                   <figure className="nd-figure-hero">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

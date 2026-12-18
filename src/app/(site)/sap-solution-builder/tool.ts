@@ -8,6 +8,6 @@ export const TOOL = {
   description:
     "Translate a business problem into a phased SAP solution outline: modules, integration architecture, roadmap and budget envelope.",
   title: "SAP solution",
-  highlight: "builder.",
+  highlight: "builder",
   group: "Builders",
 };

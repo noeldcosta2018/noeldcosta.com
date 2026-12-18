@@ -45,7 +45,7 @@ export default function RelatedCaseStudies({ current }: { current: CaseStudy }) 
           <div>
             <div className="nd-eyebrow">Other programmes</div>
             <h2 id="related-cs-title" className="nd-display nd-h2">
-              Different industries. <span className="nd-hl">Same playbook.</span>
+              Different industries. <span className="nd-hl">Same playbook</span>
             </h2>
           </div>
           <Link className="nd-textlink" href={CLIENT_WORK}>

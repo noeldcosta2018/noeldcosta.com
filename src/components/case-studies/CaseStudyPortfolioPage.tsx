@@ -86,7 +86,7 @@ export default function CaseStudyPortfolioPage() {
           label="Case studies"
           crumbs={[{ label: "Client work" }, { label: "Case studies" }]}
           title="Programmes"
-          highlight="I've worked on."
+          highlight="I've worked on"
           lede={
             <>
               What each programme needed, what I did and what changed. Named where I can, anonymous where an NDA applies, and{" "}
@@ -114,7 +114,7 @@ export default function CaseStudyPortfolioPage() {
                 <h2 id="anchor-title" className="nd-display nd-h2">
                   Programmes that show{" "}
                   <span className="nd-hl nd-u">
-                    the range.
+                    the range
                   </span>
                 </h2>
                 <p className="nd-lede">Different industries, same playbook.</p>
@@ -135,7 +135,7 @@ export default function CaseStudyPortfolioPage() {
                 <div>
                   <div className="nd-eyebrow">The archive</div>
                   <h2 id="archive-title" className="nd-display nd-h2">
-                    Everything else. <span className="nd-hl">Filter to your situation.</span>
+                    Everything else. <span className="nd-hl">Filter to your situation</span>
                   </h2>
                 </div>
               </div>

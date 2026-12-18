@@ -153,7 +153,7 @@ export default async function BooksPage() {
           label="Books"
           crumbs={[{ label: "Articles", href: ARTICLES_INDEX }, { label: "Books" }]}
           title="Books for teams building, fixing, or surviving"
-          highlight="ERP and AI programmes."
+          highlight="ERP and AI programmes"
           long
           lede="I write for SAP consultants, CIOs, CFOs and programme leaders who need clear answers. The things I wish more teams knew before they spent millions getting it wrong."
           portrait={{ src: "/media/noel-with-book.webp", width: 1139, height: 1128 }}
@@ -195,7 +195,7 @@ export default async function BooksPage() {
             sectionId="free-books"
             eyebrow="Free books"
             heading="Free reading."
-            highlight="On SAPopedia."
+            highlight="On SAPopedia"
             intro="Three field guides from active SAP and AI work. Get them on SAPopedia, where all my books live."
             books={freeBooks}
           />
@@ -206,7 +206,7 @@ export default async function BooksPage() {
             sectionId="paid-books"
             eyebrow="Paid books"
             heading="The deep one."
-            highlight="On SAPopedia."
+            highlight="On SAPopedia"
             intro="The full book is on SAPopedia."
             books={paidBooks}
           />
