@@ -153,7 +153,7 @@ export function HomeHero({ locale }: L) {
           </h1>
           <p className="sub">
             {tr(
-              "I help your team pick the right platforms, deliver programmes, improve reporting and use AI where it solves real problems.",
+              "I help your leadership team pick the right platforms, deliver programmes, fix reporting and use AI where it pays back.",
             )}
           </p>
           <div className="nd-actions">
@@ -193,17 +193,75 @@ export function HomeHero({ locale }: L) {
               <span className="v" data-count>25</span>
             </div>
             <div className="nd-stat">
-              <span className="k">{tr("Government entities moved to Oracle Fusion")}</span>
+              <span className="k">{tr("Government entities advised on the move to Oracle Fusion")}</span>
               {/* The circle sits beside the figure, not inside it: the count-up rewrites the figure's text. */}
               <span className="nd-stat-ring">
                 <span className="v" data-count>84</span>
               </span>
             </div>
             <div className="nd-stat">
-              <span className="k">{tr("SAP, Oracle, Microsoft & AI consultants led")}</span>
+              <span className="k">{tr("SAP, Oracle and Microsoft consultants led")}</span>
               <span className="v" data-count>800+</span>
             </div>
           </aside>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * One interview straight after the hero (Noel, 19 Dec 2026): MIT Sloan Middle
+ * East's AI Research Forum. The title is the video's own English title.
+ */
+const INTERVIEW = {
+  id: "Hj8otCwqE3A",
+  title: "Where Should AI Agents Stop Making Decisions?",
+  source: "MIT Sloan Middle East · AI Research Forum",
+};
+
+export function FeaturedInterview({ locale }: L) {
+  const { tr, en } = tools(locale);
+  const url = `https://www.youtube.com/watch?v=${INTERVIEW.id}`;
+  const base = `https://i.ytimg.com/vi/${INTERVIEW.id}`;
+  return (
+    <section className="nd-interview" aria-labelledby="interview-title">
+      <div className="nd-container nd-interview-grid">
+        <a
+          className="nd-interview-media"
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${base}/sddefault.jpg`}
+            srcSet={`${base}/sddefault.jpg 640w, ${base}/hq720.jpg 1280w`}
+            sizes="(min-width: 1024px) 520px, 100vw"
+            alt=""
+            width={1280}
+            height={720}
+            loading="lazy"
+            decoding="async"
+          />
+          <span className="play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M7 4v16l13-8z" />
+            </svg>
+          </span>
+        </a>
+        <div className="nd-interview-copy">
+          <p className="nd-interview-source">
+            <bdi>{INTERVIEW.source}</bdi>
+          </p>
+          <h2 id="interview-title" lang={en}>
+            {INTERVIEW.title}
+          </h2>
+          <a className="nd-interview-link" href={url} target="_blank" rel="noopener noreferrer">
+            {tr("Watch on YouTube")} <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -274,7 +332,10 @@ const AREAS = [
     ],
     products: "SAP S/4HANA · Oracle Fusion · Microsoft Dynamics 365 · ServiceNow",
     shot: "client-work-apps",
-    link: { label: "Explore enterprise applications", href: "/erp-ai-services/#enterprise-applications" },
+    link: {
+      label: "Explore enterprise applications",
+      href: "/erp-ai-services/#enterprise-applications",
+    },
   },
   {
     id: "area-data",
@@ -289,7 +350,10 @@ const AREAS = [
     ],
     products: "Databricks · Microsoft reporting · SAP Analytics Cloud",
     shot: "client-work-data",
-    link: { label: "Explore data and analytics", href: "/erp-ai-services/#data-and-analytics" },
+    link: {
+      label: "Explore data and analytics",
+      href: "/erp-ai-services/#data-and-analytics",
+    },
   },
   {
     id: "area-ai",
@@ -304,83 +368,90 @@ const AREAS = [
     ],
     products: "Enterprise AI · Private AI · SAP Joule",
     shot: "client-work-ai",
-    link: { label: "Explore enterprise and private AI", href: "/erp-ai-services/#enterprise-ai" },
+    link: {
+      label: "Explore enterprise and private AI",
+      href: "/erp-ai-services/#enterprise-ai",
+    },
   },
 ];
 
-/** The area name with its last word in bold, as in the mockup. One-word names are all bold. */
-function AreaName({ name }: { name: string }) {
-  const cut = name.lastIndexOf(" ") + 1;
-  return (
-    <>
-      {name.slice(0, cut)}
-      <b>{name.slice(cut)}</b>
-    </>
-  );
+/** Headings carry no closing full stop (Noel's rule); some translated stances still end in one. */
+function stripStop(text: string) {
+  return text.replace(/[.\u3002\u0964]\s*$/, "");
 }
+
+/** Rows the homepage leaves to the expertise pages, so each area shows three. */
+const HOME_SKIP = new Set(["Migration planning", "Data migration", "SAP Joule"]);
 
 export function Expertise({ locale }: L) {
   const { tr, href } = tools(locale);
   return (
-    <section data-tone="light" className="nd-section" id="expertise" aria-labelledby="expertise-title">
-      <div className="nd-container">
-        <SectionHead
-          id="expertise-title"
-          title={tr("What I work on")}
-          lede={tr("Most programmes I work on cover two or more of these areas.")}
-          link={{ label: tr("All expertise"), href: href(EXPERTISE) }}
-        />
-        <div className="nd-practice">
-          {AREAS.map((a) => (
-            <article key={a.id} className="nd-practice-row" aria-labelledby={a.id}>
-              <div className="nd-practice-head">
-                <h3 id={a.id} className="nd-practice-area">
-                  <AreaName name={tr(a.name)} />
-                </h3>
-                <p className="nd-practice-stance">{tr(a.stance)}</p>
-                <p className="nd-practice-lede">{tr(a.lede)}</p>
-                <Link className="nd-practice-link" href={href(a.link.href)}>
-                  <span>{tr(a.link.label)}</span>
-                  <span className="arrow" aria-hidden="true">
-                    →
-                  </span>
-                </Link>
-              </div>
-              <div className="nd-practice-body">
-                <Shot name={a.shot} widths={[800, 1600]} size={[1600, 686]} sizes="(min-width: 1024px) 700px, 100vw" />
-                <dl>
-                  {a.points.map(([lead, rest]) => (
-                    <div key={lead}>
-                      <dt>{tr(lead)}</dt>
-                      <dd>{tr(rest)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <p className="nd-practice-note">
-                {/* Each product is its own isolated run, so Latin names keep their order in Arabic. */}
-                {tr(a.products)
-                  .split(/\s*·\s*/)
-                  .map((item, i, all) => (
-                    <span key={item}>
-                      <bdi>{item}</bdi>
-                      {i < all.length - 1 && (
-                        <span className="dot" aria-hidden="true">
-                          ·
-                        </span>
-                      )}
+    <>
+      <section data-tone="light" className="nd-section" id="expertise" aria-labelledby="expertise-title">
+        <div className="nd-container">
+          <SectionHead
+            id="expertise-title"
+            title={tr("What I work on")}
+            lede={tr("Most programmes I work on cover two or more of these areas.")}
+            link={{ label: tr("All expertise"), href: href(EXPERTISE) }}
+          />
+          <div className="nd-practice">
+            {AREAS.map((a) => (
+              <article key={a.id} className="nd-practice-row" aria-labelledby={a.id}>
+                <div className="nd-practice-head">
+                  {/* The stance is the heading; the area name is read out first and shown by the platforms line. */}
+                  <h3 id={a.id} className="nd-practice-stance">
+                    <span className="sr-only">{tr(a.name)}: </span>
+                    {stripStop(tr(a.stance))}
+                  </h3>
+                  <p className="nd-practice-lede">{tr(a.lede)}</p>
+                  <Link className="nd-practice-link" href={href(a.link.href)}>
+                    <span>{tr(a.link.label)}</span>
+                    <span className="arrow" aria-hidden="true">
+                      →
                     </span>
-                  ))}
-              </p>
-            </article>
-          ))}
+                  </Link>
+                </div>
+                <div className="nd-practice-body">
+                  <dl>
+                    {a.points
+                      .filter(([lead]) => !HOME_SKIP.has(lead))
+                      .map(([lead, rest]) => (
+                        <div key={lead}>
+                          <dt>{tr(lead)}</dt>
+                          <dd>{tr(rest)}</dd>
+                        </div>
+                      ))}
+                  </dl>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-        <AiProjects locale={locale} />
+      </section>
+      <section className="nd-section nd-aip-home" aria-label={tr("AI projects")}>
+        <div className="nd-container">
+          <AiProjects locale={locale} limit={3} />
+        </div>
+      </section>
+    </>
+  );
+}
+
+/** Nine LinkedIn recommendations, quoted verbatim, as their own section (19 Dec 2026). */
+export function Recommendations({ locale }: L) {
+  const { tr, href } = tools(locale);
+  return (
+    <section data-tone="light" className="nd-section nd-refs-section" aria-label={tr("Recommendations")}>
+      <div className="nd-container">
         <References
           references={REFERENCES}
           first="Adam Boukadida"
           title={tr("Recommendations")}
-          link={{ label: tr("Read the recommendations"), href: `${href(ABOUT)}#recommendations` }}
+          link={{
+            label: tr("Read the recommendations"),
+            href: `${href(ABOUT)}#recommendations`,
+          }}
           readLabel={tr("Read the full recommendation")}
           closeLabel={tr("Close")}
           quoteLang={locale && locale !== "en" ? "en" : undefined}
@@ -426,8 +497,9 @@ const PROGRAMMES = [
     widths: [640, 1600] as [number, number],
     size: [1600, 900] as [number, number],
     name: "National airline",
+    figure: "$36M",
     change:
-      "Built and ran the SAP centre of excellence. Technical delivery of the SAP finance transformation: 18 months, on time, on budget.",
+      "I built and ran the SAP centre of excellence for 8 years: $36M in direct benefits. I led technical delivery of the SAP finance transformation: 18 months, on time, on budget.",
     role: "In-house, IT leadership team",
     platforms: "SAP, Microsoft reporting, RPA",
   },
@@ -436,7 +508,8 @@ const PROGRAMMES = [
     widths: [640, 1100] as [number, number],
     size: [1100, 619] as [number, number],
     name: "Government department",
-    change: "Move to Oracle Fusion across 84 entities.",
+    figure: "84",
+    change: "I advised on the move to Oracle Fusion across 84 government entities.",
     role: "Adviser",
     platforms: "Oracle E-Business Suite to Oracle Fusion",
   },
@@ -445,8 +518,10 @@ const PROGRAMMES = [
     widths: [640, 1100] as [number, number],
     size: [1100, 619] as [number, number],
     name: "Global IT services firm",
-    change: "Practices across the Middle East and Africa, 800+ consultants.",
-    role: "Leadership, now CTO",
+    figure: "$300M",
+    change:
+      "I led SAP, Oracle and Microsoft practices across the Middle East and Africa: 800+ consultants and a $300M pipeline.",
+    role: "CTO",
     platforms: "SAP, Oracle, Microsoft",
   },
 ];
@@ -459,9 +534,7 @@ export function ClientWork({ locale }: L) {
         <SectionHead
           id="work-title"
           title={tr("Programmes I've worked on")}
-          lede={tr(
-            "Some of this work was as an employee, some as an adviser. I say which, because it changes what I was responsible for.",
-          )}
+          lede={tr("Some of this work was as an employee, some as an adviser.")}
           link={{ label: tr("All case studies"), href: href(CLIENT_WORK) }}
         />
         <ul className="nd-progs">
@@ -474,6 +547,10 @@ export function ClientWork({ locale }: L) {
                 sizes={i === 0 ? "(min-width: 1024px) 680px, 100vw" : "(min-width: 1024px) 570px, 100vw"}
               />
               <div className="body">
+                {/* The figure is the one named in the sentence below it. */}
+                <p className="fig" aria-hidden="true">
+                  <bdi>{p.figure}</bdi>
+                </p>
                 <h3>{tr(p.name)}</h3>
                 <p>{tr(p.change)}</p>
                 <dl>
@@ -519,9 +596,7 @@ export function JourneyRail({ locale }: L) {
           className={`nd-rail-step nd-in${s.loop ? " loop" : ""}${s.n === "04" ? " loop-start" : ""}`}
           style={{ ["--d" as string]: i + 1 }}
         >
-          <span className="node" aria-hidden="true">
-            {s.n}
-          </span>
+          <span className="node" aria-hidden="true" />
           {s.n === "04" && <span className="loop-arc" aria-hidden="true" />}
           <h3>{tr(s.t)}</h3>
           <p>{tr(s.d)}</p>
@@ -549,7 +624,6 @@ export function AcademyChapter({ locale }: L) {
             {/* The big 3 / 30 figures were removed (Hallmark audit, 8 Nov 2026):
                 they restated this sentence as number theatre. */}
             <div className="nd-academy-goal-text">
-              <span className="nd-pill">{tr("Launching soon")}</span>
               <p>{tr("The goal: build and deploy three working business automations in 30 days.")}</p>
             </div>
           </div>
@@ -616,9 +690,7 @@ export function ArticlesAndTools({ locale }: L) {
           {reads.map((r) => (
             <li key={r.slug}>
               <Link href={r.href}>
-                <Shot name={r.shot} widths={[640, 1100]} size={[1100, 619]} sizes="(min-width: 900px) 380px, 100vw" />
                 <div className="body">
-                  <span className="area">{tr(r.label)}</span>
                   <h3>{r.title}</h3>
                   <p>{tr(r.text)}</p>
                 </div>
@@ -628,7 +700,6 @@ export function ArticlesAndTools({ locale }: L) {
         </ul>
         <div className="nd-books" data-inview>
           <div className="nd-books-copy nd-in">
-            <div className="nd-label">{tr("Books")}</div>
             <h3 className="nd-display">{tr("Books by Noel")}</h3>
             <p>{tr("Short, practical books on SAP careers and enterprise AI, published by SAPopedia Press.")}</p>
             <Link className="nd-btn nd-btn-primary" href={href("/books/")}>
@@ -661,12 +732,12 @@ export function ArticlesAndTools({ locale }: L) {
 }
 
 export function WorkingWithMe({ locale }: L) {
-  const { tr } = tools(locale);
+  const { tr, href } = tools(locale);
   const points = [
     "I work with your leadership team myself. No junior team learning on your budget.",
     "I start with what the business needs to achieve, then decide what technology gets you there.",
     "If your current system needs adjusting rather than replacing, I'll tell you.",
-    "I came to ERP through finance and internal audit, so I look at the close, the controls and the numbers first.",
+    "I came to ERP through finance and internal audit (CIMA, AICPA, Masters in Accounting), so I look at the close, the controls and the numbers first.",
   ];
   return (
     <section data-tone="light" className="nd-section nd-why-section" aria-labelledby="why-title">
@@ -693,6 +764,9 @@ export function WorkingWithMe({ locale }: L) {
               <li key={p}>{tr(p)}</li>
             ))}
           </ul>
+          <Link className="nd-textlink nd-why-cta" href={href(CONTACT)}>
+            {tr("Discuss your project")} <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>
@@ -821,13 +895,11 @@ export function SignupBand({ locale }: L) {
             {tr("Get new articles by email")}
           </h2>
           <p className="nd-lede">
-            {tr(
-              "When I publish a new article, video or AI Academy update, you get it by email. No spam, and you can leave any time.",
-            )}
+            {tr("When I publish a new article or video, you get it by email. No spam, and you can leave any time.")}
           </p>
         </div>
         <div className="nd-signup-col">
-          <SignupForm source="newsletter" copy={signupCopy(locale)} privacyHref={href("/privacy-policy-noeldcosta/")} />
+          <SignupForm source="newsletter" copy={signupCopy(locale, undefined, false)} privacyHref={href("/privacy-policy-noeldcosta/")} />
         </div>
       </div>
     </section>

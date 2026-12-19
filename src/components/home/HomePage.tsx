@@ -1,18 +1,17 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import {
-  AcademyChapter,
   ArticlesAndTools,
   ClientWork,
   CloseBand,
   Ecosystem,
   Expertise,
+  FeaturedInterview,
   HomeHero,
-  HowIHelp,
+  Recommendations,
   SignupBand,
   WorkingWithMe,
 } from "@/components/home/HomeSections";
-import Talks from "@/components/home/Talks";
 import { translator } from "@/i18n";
 import type { Locale } from "@/lib/locales";
 import { homeAlternates } from "@/lib/home-meta";
@@ -40,16 +39,19 @@ export default function HomePage({ locale = "en" }: { locale?: Locale }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogLd) }} />
       <Nav locale={locale} languages={Object.keys(languages).length > 2 ? languages : undefined} />
       <main id="main-content" className="nd-main nd-tones">
+        {/* Order for a CEO or CFO (19 Dec 2026): proof, then who does the work,
+            then what I work on and what referees say; material for consultants last.
+            No AI Academy chapter on the homepage (Noel, 19 Dec 2026). The video
+            list moved off the homepage; the channel stays linked in the header and footer. */}
         <HomeHero locale={locale} />
-        <HowIHelp locale={locale} />
-        <Expertise locale={locale} />
+        <FeaturedInterview locale={locale} />
         <ClientWork locale={locale} />
-        <Talks locale={locale} />
-        <AcademyChapter locale={locale} />
-        <ArticlesAndTools locale={locale} />
         <WorkingWithMe locale={locale} />
-        <Ecosystem locale={locale} />
+        <Recommendations locale={locale} />
+        <Expertise locale={locale} />
+        <ArticlesAndTools locale={locale} />
         <SignupBand locale={locale} />
+        <Ecosystem locale={locale} />
         <CloseBand locale={locale} />
       </main>
       <Footer locale={locale} signup={false} />
