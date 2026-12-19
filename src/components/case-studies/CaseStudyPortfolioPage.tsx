@@ -1,152 +1,172 @@
-import { Suspense } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import PageBanner from "@/components/site/PageBanner";
 import { CloseBand } from "@/components/home/HomeSections";
 import {
   type CaseStudy,
-  CASE_STUDIES,
-  INDUSTRY_LABEL,
+  REGION_LABEL,
   getAnchorCaseStudies,
   getArchiveCaseStudies,
   getFeaturedCaseStudy,
 } from "@/lib/case-studies";
+import { TESTIMONIALS } from "@/components/article/testimonials/data";
 import { getPage } from "@/lib/content";
 import { buildLanguageAlternates } from "@/lib/seo-graph";
-import CaseStudyHero from "./CaseStudyHero";
-import CaseStudyCard from "./CaseStudyCard";
-import FilterChips from "./FilterChips";
-import CaseStudyGrid from "./CaseStudyGrid";
-import CaseStudyMethodology from "./CaseStudyMethodology";
 
 /**
- * The cards as plain server HTML, newest first (the filter grid's default
- * order). The filter grid reads the URL, so it only renders in the browser;
- * without this its Suspense fallback was empty and the page's HTML carried no
- * links to the case studies at all.
+ * /case-studies/ portfolio page, written for a CEO or CFO deciding in a few
+ * minutes whether my experience matches their programme (redesign, Noel,
+ * 19 December 2026).
+ *
+ *   1. Hero       the claim and who it is for
+ *   2. Featured   the largest programme and its signed-off figures
+ *   3. Ledger     every other programme, result first, with my role
+ *   4. Reference  one LinkedIn recommendation, quoted verbatim
+ *   5. Close band shared call to action
+ *
+ * Everything renders on the server, so the first HTML carries every link.
+ * Figures come from src/lib/case-studies.ts, which takes them from the case
+ * study articles. Nothing here is invented or rounded up.
  */
-function StaticCaseStudyGrid({ items, variant }: { items: CaseStudy[]; variant: "anchor" | "compact" }) {
+
+/** Sub-line under a title: who, where, how long and what I did. */
+function subline(c: CaseStudy) {
+  const region = REGION_LABEL[c.region];
+  // Skip the region when the client label already names it ("UK, Africa, Asia").
+  const parts = c.client.label.includes(region) ? [c.client.label] : [c.client.label, region];
+  return [...parts, c.duration, c.role].join(" · ");
+}
+
+function LedgerRow({ c }: { c: CaseStudy }) {
   return (
-    <div className={`nda-cs-grid ${variant}`}>
-      {items.map((c) => (
-        <div key={c.slug} style={{ display: "flex", minWidth: 0 }}>
-          <CaseStudyCard c={c} variant={variant} />
-        </div>
-      ))}
-    </div>
+    <li>
+      <Link href={`/${c.slug}/`} className="csx-row">
+        <span className="csx-row-stat">
+          <strong>{c.headlineStat.value}</strong>
+          <span>{c.headlineStat.label}</span>
+        </span>
+        <span className="csx-row-body">
+          <h3>
+            {c.headline.primary} <span className="nd-hl">{c.headline.italic}</span>
+          </h3>
+          <span className="csx-sub">{subline(c)}</span>
+        </span>
+        <span className="csx-row-go" aria-hidden="true">
+          →
+        </span>
+      </Link>
+    </li>
   );
 }
 
-const newestFirst = (items: CaseStudy[]) =>
-  [...items].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : a.publishedAt > b.publishedAt ? -1 : 0));
-
-/**
- * /case-studies/ portfolio page (/category/sap-case-studies/ lists the articles).
- *
- * Composition (top to bottom):
- *   1. Banner       Client work / Case studies, page H1
- *   2. Featured     the showpiece programme, cover + stats
- *   3. Anchor grid  4 hand-picked cards, 2-up
- *   4. Archive      sticky filter strip + the remaining cases, 3-up, URL-synced filters
- *   5. Methodology  "How I write these" trust block
- *   6. Close band   shared closing call to action
- *
- * The anchor row is editorial, so the filters only apply to the archive.
- * FilterChips / CaseStudyGrid use useSearchParams, which must sit inside a
- * Suspense boundary; both are wrapped here so neither blocks the server render.
- */
 export default function CaseStudyPortfolioPage() {
   const featured = getFeaturedCaseStudy();
-  const anchors = getAnchorCaseStudies();
-  const archive = getArchiveCaseStudies();
+  const others = [...getAnchorCaseStudies(), ...getArchiveCaseStudies()];
 
   // The flat /case-studies/ URL has translated versions (/de/case-studies/ ...),
   // so the nav offers the language menu.
   const casePage = getPage("case-studies", "en");
   const languages = casePage ? buildLanguageAlternates("page", casePage) : undefined;
 
-  // Three stats for the featured study, all sourced from its MDX body and
-  // frontmatter. 44% custom code is the headline stat.
-  const heroStats =
-    featured.slug === "sap-ecc-to-s4hana-migration-case-study"
-      ? [
-          { value: "44%", label: "custom code, cleaned" },
-          { value: "1,200+", label: "outlets migrated" },
-          { value: "7", label: "countries in scope" },
-        ]
-      : [{ value: featured.headlineStat.value, label: featured.headlineStat.label }];
+  // The featured programme: two sentences and three figures, all from its article.
+  const isMigration = featured.slug === "sap-ecc-to-s4hana-migration-case-study";
+  const featuredSummary = isMigration
+    ? "A decade of custom ECC code had become a liability. Brownfield S/4HANA with selective redesign, and finance close went from weekends to before lunch."
+    : featured.outcome;
+  const featuredStats = isMigration
+    ? [
+        { value: "44%", label: "custom code cut to near zero" },
+        { value: "1,200+", label: "outlets migrated across 7 countries" },
+      ]
+    : [{ value: featured.headlineStat.value, label: featured.headlineStat.label }];
 
-  const industries = Array.from(new Set(CASE_STUDIES.map((c) => INDUSTRY_LABEL[c.industry])));
+  // Andrew MacFarlane's LinkedIn recommendation, verbatim (see testimonials/data.ts).
+  const reference = TESTIMONIALS.find((t) => t.name === "Andrew MacFarlane");
 
   return (
     <>
       <Nav languages={languages} />
-      <main id="main-content" className="nd-main">
-        <PageBanner
-          label="Case studies"
-          crumbs={[{ label: "Client work" }, { label: "Case studies" }]}
-          title="Programmes"
-          highlight="I've worked on"
-          lede={
-            <>
-              What each programme needed, what I did and what changed. Named where I can, anonymous where an NDA applies, and{" "}
-              <span className="nd-mark">the numbers are the ones that were signed off.</span>
-            </>
-          }
-        >
-          <div className="nda-banner-meta">
-            <span className="nd-pill">{CASE_STUDIES.length} case studies</span>
-            <span>{industries.join(" · ")}</span>
-          </div>
-        </PageBanner>
-
-        <section className="nda-section tight flush" aria-label="Featured case study">
-          <div className="nda-wrap">
-            <CaseStudyHero c={featured} stats={heroStats} />
-          </div>
-        </section>
-
-        <section className="nda-section" aria-labelledby="anchor-title">
-          <div className="nda-wrap">
-            <div className="nda-head">
-              <div>
-                <div className="nd-eyebrow">Hand-picked</div>
-                <h2 id="anchor-title" className="nd-display nd-h2">
-                  Programmes that show{" "}
-                  <span className="nd-hl nd-u">
-                    the range
-                  </span>
-                </h2>
-                <p className="nd-lede">Different industries, same playbook.</p>
-              </div>
+      <main id="main-content" className="nd-main csx">
+        <section className="csx-hero" aria-labelledby="csx-title">
+          <div className="csx-wrap csx-hero-grid">
+            <h1 id="csx-title" className="csx-h1">
+              Programmes <span className="nd-hl">I&apos;ve worked on</span>
+            </h1>
+            <div className="csx-hero-side">
+              <p className="csx-lede">
+                What each programme needed, what I did and what changed. Public sector, manufacturing, finance, retail
+                and defence, across the GCC, the UK, Europe and South Asia.
+              </p>
+              <Link href="/contact-noel-erp-support/" className="nd-btn nd-btn-primary">
+                Discuss your programme <span aria-hidden="true">→</span>
+              </Link>
             </div>
-            {/* Hand-picked and never filtered, so it needs no client grid. */}
-            <StaticCaseStudyGrid items={anchors} variant="anchor" />
           </div>
         </section>
 
-        <div className="nda-archive">
-          <Suspense fallback={null}>
-            <FilterChips />
-          </Suspense>
-          <section className="nda-section tight flush" aria-labelledby="archive-title">
-            <div className="nda-wrap">
-              <div className="nda-head">
-                <div>
-                  <div className="nd-eyebrow">The archive</div>
-                  <h2 id="archive-title" className="nd-display nd-h2">
-                    Everything else. <span className="nd-hl">Filter to your situation</span>
-                  </h2>
-                </div>
+        <section className="csx-featured" aria-labelledby="csx-featured-title">
+          <div className="csx-wrap csx-featured-grid">
+            <Link href={`/${featured.slug}/`} className="csx-featured-media" tabIndex={-1} aria-hidden="true">
+              <Image src={featured.cover.src} alt="" fill priority quality={80} sizes="(min-width: 1024px) 580px, 100vw" />
+            </Link>
+            <div className="csx-featured-body">
+              <h2 id="csx-featured-title">
+                {featured.headline.primary} <span className="nd-hl">{featured.headline.italic}</span>
+              </h2>
+              <p className="csx-sub">{subline(featured)}</p>
+              <p className="csx-outcome">{featuredSummary}</p>
+              <dl className="csx-stats">
+                {featuredStats.map((s) => (
+                  <div key={s.label}>
+                    <dt>{s.label}</dt>
+                    <dd>{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Link href={`/${featured.slug}/`} className="csx-link">
+                Read the full case study <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="programmes" className="csx-ledger" aria-labelledby="csx-ledger-title">
+          <div className="csx-wrap">
+            <div className="csx-ledger-head">
+              <h2 id="csx-ledger-title" className="csx-h2">
+                Every programme, <span className="nd-hl">result first</span>
+              </h2>
+              <p>Clients stay anonymous under NDA. Industry, scale and timeline stay in, and every figure is the one the client signed off.</p>
+            </div>
+            <ol className="csx-list">
+              {others.map((c) => (
+                <LedgerRow key={c.slug} c={c} />
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {reference && (
+          <section className="csx-ref" aria-label="Recommendation">
+            <div className="csx-wrap csx-ref-grid">
+              <blockquote>
+                {reference.quote.map((q) => (
+                  <p key={q}>{q}</p>
+                ))}
+              </blockquote>
+              <div className="csx-ref-who">
+                <Image src={reference.avatarUrl} alt="" width={56} height={56} />
+                <p>
+                  <strong>{reference.name}</strong>
+                  <span>{reference.title}</span>
+                  <span>LinkedIn recommendation</span>
+                </p>
               </div>
-              <Suspense fallback={<StaticCaseStudyGrid items={newestFirst(archive)} variant="compact" />}>
-                <CaseStudyGrid items={archive} variant="compact" />
-              </Suspense>
             </div>
           </section>
-        </div>
+        )}
 
-        <CaseStudyMethodology />
         <CloseBand />
       </main>
       <Footer />
