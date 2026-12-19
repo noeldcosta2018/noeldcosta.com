@@ -133,7 +133,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       primary: "15 days to close.",
       italic: "Five",
     },
-    headlineStat: { value: "15 → 5", label: "day month-end close" },
+    headlineStat: { value: "15 → 5 days", label: "month-end close" },
     outcome:
       "Multi-entity group running consolidation on spreadsheets across three continents. SAP S/4HANA Group Reporting plus SAC for planning. The CFO could finally act on opportunities weeks earlier.",
     publishedAt: "2025-08-17",
@@ -158,7 +158,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       primary: "Six weeks for a permit.",
       italic: "Ten days",
     },
-    headlineStat: { value: "6w → 10d", label: "permit processing time" },
+    headlineStat: { value: "6 weeks → 10 days", label: "permit processing time" },
     outcome:
       "Service Cloud, Customer Data Cloud, Marketing Cloud and Commerce Cloud, scoped surgically. 65% of requests moved online in year one without forcing digital-only. Call volume dropped before features even landed.",
     publishedAt: "2025-08-29",
@@ -208,7 +208,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       primary: "Two ERPs, two answers.",
       italic: "One source of truth",
     },
-    headlineStat: { value: "6 mo", label: "from stalled to relaunched" },
+    headlineStat: { value: "6 months", label: "from stalled to relaunched" },
     outcome:
       "Singapore on Oracle, UK on SAP, numbers that never matched. SAP Analytics Cloud connected live to both. Six months from recovery start to a unified reporting model finance and operations actually trusted.",
     publishedAt: "2025-08-18",
@@ -283,7 +283,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       primary: "Paper tenders.",
       italic: "Auditable in months",
     },
-    headlineStat: { value: "30–40%", label: "faster tender cycle times" },
+    headlineStat: { value: "30–40%", label: "faster tender cycles" },
     outcome:
       "Multi-billion-dirham procurement run on paper and spreadsheets. SAP Ariba integrated with S/4HANA under UAE data-residency law. Tender cycles down 30–40%; the quietest win was a structured audit trail that auditors could read.",
     publishedAt: "2025-08-25",
