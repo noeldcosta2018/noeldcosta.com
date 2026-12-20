@@ -485,14 +485,6 @@ function NavForPath({
           <Link className="home" href={menu.href.home}>
             {copy.home}
           </Link>
-          {languageList.length > 1 && (
-            <MenuColumn
-              group={{
-                title: copy.thisPageIn,
-                links: languageList.map((l) => ({ label: l.name, href: l.href })),
-              }}
-            />
-          )}
           {menu.expertise.map((g) => (
             <MenuColumn key={g.title} group={{ ...g, title: `${copy.expertisePrefix} · ${g.title}` }} />
           ))}
@@ -511,6 +503,22 @@ function NavForPath({
           <MenuColumn group={menu.about} />
           {saved.length > 0 && (
             <MenuColumn group={{ title: copy.saved, links: saved.map((i) => ({ label: i.title, href: i.href })) }} />
+          )}
+          {/* Languages last and compact: 17 names in a list filled most of the
+              mobile menu (Noel, 20 Dec 2026). */}
+          {languageList.length > 1 && (
+            <div className="nd-menu-langs">
+              <div className="group">{copy.thisPageIn}</div>
+              <ul>
+                {languageList.map((l) => (
+                  <li key={l.code}>
+                    <Link href={l.href} hrefLang={l.code} aria-current={l.code === currentCode ? "page" : undefined}>
+                      {l.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </nav>
       </div>
