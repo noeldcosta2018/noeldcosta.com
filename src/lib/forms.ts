@@ -6,7 +6,7 @@ import type { NextRequest } from "next/server";
 // nd_contacts and nd_meeting_requests (server-only, RLS on, no policies).
 
 export const CONSENT_TEXT =
-  "I agree to receive occasional emails from Noel D'Costa about new articles, videos and the AI Academy. I can unsubscribe at any time.";
+  "I agree to receive occasional emails from Noel D'Costa about new articles and videos. I can unsubscribe at any time.";
 
 /** Consent wording shown on the AI Ready in 30 Days waitlist form (/ai-academy/). */
 export const WAITLIST_CONSENT_TEXT =

@@ -92,12 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // /ai-academy/ — new page (2026 revamp), English only.
-  items.push({
-    url: `${SITE_URL}/ai-academy/`,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  });
+  // /ai-academy/ is left out: the page is noindex and unlinked (Noel, 20 Dec 2026).
 
   // /author/noeldcosta/ — live WordPress author archive, kept at the same path.
   items.push({

@@ -8,7 +8,7 @@ const ENGLISH: SignupCopy = {
   name: "Your name",
   email: "Work email",
   consent:
-    "I agree to receive occasional emails from Noel D'Costa about new articles, videos and the AI Academy. I can unsubscribe at any time.",
+    "I agree to receive occasional emails from Noel D'Costa about new articles and videos. I can unsubscribe at any time.",
   privacy: "Privacy",
   sending: "Sending…",
   done: "You're on the list. New articles and videos will reach your inbox.",

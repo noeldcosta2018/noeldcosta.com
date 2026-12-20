@@ -22,7 +22,6 @@ import { TESTIMONIALS } from "@/components/article/testimonials/data";
 import sections from "@/data/page-sections.json";
 import {
   ABOUT,
-  ACADEMY,
   ARTICLES_INDEX,
   CLIENT_WORK,
   CONTACT,
@@ -46,7 +45,7 @@ const SECTIONS = sections as Record<string, SectionEntry>;
 const SECTION_HREF: Record<string, string> = {
   Expertise: EXPERTISE,
   "Client work": CLIENT_WORK,
-  "AI Academy": ACADEMY,
+  "Consulting careers and learning": `${ARTICLES_INDEX}#academy`,
   Articles: ARTICLES_INDEX,
   Tools: "/simplify-your-business-with-erp-ai-tools/",
   About: ABOUT,

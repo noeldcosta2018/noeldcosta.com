@@ -29,7 +29,7 @@ export const LIBRARY_GROUPS = [
   { id: "ai", title: "AI", area: "var(--area-ai)", match: (s: SectionEntry) => s.section === "Articles" && s.group === "AI" },
   { id: "consulting-practice", title: "Consulting practice", area: "var(--accent2)", match: (s: SectionEntry) => s.section === "Articles" && s.group === "Consulting practice" },
   { id: "case-studies", title: "Case studies", area: "var(--accent)", match: (s: SectionEntry) => s.section === "Client work" },
-  { id: "academy", title: "Consulting careers and learning", area: "var(--mut2)", match: (s: SectionEntry) => s.section === "AI Academy" },
+  { id: "academy", title: "Consulting careers and learning", area: "var(--mut2)", match: (s: SectionEntry) => s.section === "Consulting careers and learning" },
 ] as const;
 
 /** Local hero images are checked on disk so a missing file never shows as a broken image. */

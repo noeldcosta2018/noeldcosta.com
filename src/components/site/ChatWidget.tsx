@@ -10,25 +10,34 @@ const ADVISORY = "https://erpcv.com/advisory";
 
 
 
-/** Render [text](url) links and line breaks from assistant text; everything else stays plain text. */
+/**
+ * Render assistant text safely: [text](url) links, bare URLs, **bold** and line
+ * breaks. Markdown headings lose their hashes; everything else stays plain text.
+ */
 function RichText({ text }: { text: string }) {
+  const clean = text.replace(/^#{1,6}\s+/gm, "").replace(/^\s*[-*]\s+/gm, "• ");
   const parts: React.ReactNode[] = [];
-  const re = /\[([^\]]{1,120})\]\(((?:https?:\/\/|\/)[^\s)]{1,300})\)/g;
+  const re = /\[([^\]]{1,120})\]\(((?:https?:\/\/|\/)[^\s)]{1,300})\)|(https?:\/\/[^\s)<]{1,300}[^\s)<.,;:!?])|\*\*([^*\n]{1,200})\*\*/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let k = 0;
-  while ((m = re.exec(text))) {
-    if (m.index > last) parts.push(text.slice(last, m.index));
-    const href = m[2];
-    const external = href.startsWith("http") && !href.startsWith("https://noeldcosta.com");
-    parts.push(
-      <a key={k++} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
-        {m[1]}
-      </a>,
-    );
+  while ((m = re.exec(clean))) {
+    if (m.index > last) parts.push(clean.slice(last, m.index));
+    if (m[4]) {
+      parts.push(<strong key={k++}>{m[4]}</strong>);
+    } else {
+      const href = m[2] ?? m[3];
+      const label = m[1] ?? m[3];
+      const external = href.startsWith("http") && !href.startsWith("https://noeldcosta.com");
+      parts.push(
+        <a key={k++} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+          {label}
+        </a>,
+      );
+    }
     last = m.index + m[0].length;
   }
-  if (last < text.length) parts.push(text.slice(last));
+  if (last < clean.length) parts.push(clean.slice(last));
   return <>{parts.map((p, i) => (typeof p === "string" ? p.split("\n").flatMap((line, j) => (j ? [<br key={`${i}-${j}`} />, line] : [line])) : p))}</>;
 }
 

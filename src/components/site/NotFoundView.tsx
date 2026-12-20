@@ -2,7 +2,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageBanner from "@/components/site/PageBanner";
-import { ACADEMY, ARTICLES_INDEX, CONTACT, EXPERTISE } from "@/data/site-menu";
+import { ARTICLES_INDEX, CONTACT, EXPERTISE } from "@/data/site-menu";
 
 export default function NotFoundView() {
   return (
@@ -31,7 +31,6 @@ export default function NotFoundView() {
               <span className="nd-label">Popular</span>
               <Link href={EXPERTISE}>Expertise</Link>
               <Link href="/case-studies/">Client work</Link>
-              <Link href={ACADEMY}>AI Academy</Link>
               <Link href="/sap-implementation-cost-calculator/">SAP cost calculator</Link>
               <Link href={CONTACT}>
                 Discuss your project <span aria-hidden="true">→</span>

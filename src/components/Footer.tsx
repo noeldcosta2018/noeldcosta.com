@@ -9,7 +9,6 @@ import { getArticleMessages } from "@/lib/article-localization";
 import { publicPrefixFromContentLocale } from "@/lib/locale-url";
 import {
   ABOUT,
-  ACADEMY,
   ARTICLES_INDEX,
   CLIENT_WORK,
   CONTACT,
@@ -34,11 +33,10 @@ const COLUMNS: MenuGroup[] = [
     ],
   },
   {
-    title: "Work and academy",
+    title: "Client work",
     links: [
       { label: "Case studies", href: CLIENT_WORK },
       { label: "Case study articles", href: "/category/sap-case-studies/" },
-      { label: "AI Academy", href: ACADEMY },
       { label: "Consulting career guides", href: "/consulting-career-guides/" },
     ],
   },
@@ -113,9 +111,9 @@ export default function Footer({
           <div className="nd-footer-signup" id="newsletter">
             <div>
               <h2 className="nd-display">{tr("New articles, first")}</h2>
-              <p>{tr("Articles, videos and AI Academy updates by email. Leave any time.")}</p>
+              <p>{tr("Articles and videos by email. Leave any time.")}</p>
             </div>
-            <SignupForm source="footer" copy={signupCopy(locale, undefined, false)} />
+            <SignupForm source="footer" copy={signupCopy(locale)} />
           </div>
         )}
         <div className="cols">
