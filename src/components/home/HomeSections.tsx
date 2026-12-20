@@ -917,7 +917,7 @@ export function SignupBand({ locale }: L) {
           </p>
         </div>
         <div className="nd-signup-col">
-          <SignupForm source="newsletter" copy={signupCopy(locale, undefined, false)} privacyHref={href("/privacy-policy-noeldcosta/")} />
+          <SignupForm source="newsletter" copy={signupCopy(locale)} privacyHref={href("/privacy-policy-noeldcosta/")} />
         </div>
       </div>
     </section>

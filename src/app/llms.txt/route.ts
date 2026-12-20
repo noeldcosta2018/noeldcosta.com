@@ -57,9 +57,6 @@ export async function GET() {
   );
   lines.push(`- [Client work](${SITE_URL}/case-studies/): Case studies and recommendations`);
   lines.push(
-    `- [AI Academy](${SITE_URL}/ai-academy/): AI Automation Practitioner for consultants: build and deploy three working business automations in 30 days (launching soon)`,
-  );
-  lines.push(
     `- [Article library](${SITE_URL}/best-sap-articles-for-implementation-noel-dcosta/): Every article, grouped by enterprise applications, data, AI and consulting practice`,
   );
   lines.push("");

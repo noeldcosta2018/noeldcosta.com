@@ -36,7 +36,6 @@ export type NavCopy = {
   siteLabel: string;
   expertise: string;
   clientWork: string;
-  aiAcademy: string;
   articlesTools: string;
   aboutNoel: string;
   about: string;
@@ -47,7 +46,6 @@ export type NavCopy = {
   thisPageIn: string;
   allExpertise: string;
   browseLibrary: string;
-  clientWorkAcademy: string;
   caseStudies: string;
   expertisePrefix: string;
   themeToggle: string;
@@ -78,7 +76,6 @@ export type NavMenu = {
     home: string;
     expertise: string;
     clientWork: string;
-    academy: string;
     about: string;
     contact: string;
     library: string;
@@ -153,7 +150,6 @@ function NavForPath({
   const navLang = copy.lang;
   const EXPERTISE = menu.href.expertise;
   const CLIENT_WORK = menu.href.clientWork;
-  const ACADEMY = menu.href.academy;
   const CONTACT = menu.href.contact;
 
   const languageList = languages
@@ -388,11 +384,6 @@ function NavForPath({
               </Link>
             </li>
             <li className="nd-nav-item">
-              <Link className="nd-nav-link" href={ACADEMY} aria-current={pathname === ACADEMY ? "page" : undefined}>
-                {copy.aiAcademy}
-              </Link>
-            </li>
-            <li className="nd-nav-item">
               <button
                 type="button"
                 className="nd-nav-link"
@@ -507,10 +498,9 @@ function NavForPath({
           ))}
           <MenuColumn
             group={{
-              title: copy.clientWorkAcademy,
+              title: copy.clientWork,
               links: [
                 { label: copy.caseStudies, href: CLIENT_WORK },
-                { label: copy.aiAcademy, href: ACADEMY },
                 { label: copy.allExpertise, href: EXPERTISE },
               ],
             }}

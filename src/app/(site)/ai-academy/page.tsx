@@ -52,6 +52,8 @@ export function generateMetadata(): Metadata {
     title: { absolute: `${TITLE} | ${SITE_NAME}` },
     description: DESCRIPTION,
     alternates: { canonical: PAGE_URL },
+    // Hidden from search and from the site's menus (Noel, 20 Dec 2026); reachable by direct link only.
+    robots: { index: false, follow: true },
     openGraph: {
       title: TITLE,
       description: DESCRIPTION,

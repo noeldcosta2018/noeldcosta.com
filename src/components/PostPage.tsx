@@ -72,7 +72,7 @@ const ARTICLES_INDEX = "/best-sap-articles-for-implementation-noel-dcosta/";
 
 const SECTION_HREF: Record<string, string> = {
   Articles: ARTICLES_INDEX,
-  "AI Academy": "/ai-academy/",
+  "Consulting careers and learning": `${ARTICLES_INDEX}#academy`,
   "Client work": "/case-studies/",
 };
 
@@ -121,7 +121,7 @@ function bannerCrumbs({
   const entry = locale === "en" ? SECTIONS[`/${slug}/`] : undefined;
   if (entry && entry.section !== "Index (all articles)") {
     const anchor =
-      entry.section === "AI Academy" ? "academy" : GROUP_ANCHOR[entry.group];
+      entry.section === "Consulting careers and learning" ? "academy" : GROUP_ANCHOR[entry.group];
     return [
       { label: entry.section, href: SECTION_HREF[entry.section] ?? ARTICLES_INDEX },
       {

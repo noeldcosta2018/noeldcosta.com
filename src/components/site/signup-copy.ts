@@ -14,24 +14,16 @@ export type SignupCopy = {
   button: string;
 };
 
-/**
- * `academy: false` drops the AI Academy from the consent line: the homepage and
- * the footer sign up for articles and videos only (Noel, 19 Dec 2026).
- */
+/** Sign-up forms cover articles and videos only; the AI Academy is off the site (Noel, 20 Dec 2026). */
 export function signupCopy(
   locale: Locale | undefined,
   button = "Get new articles",
-  academy = true,
 ): SignupCopy {
   const tr = translator(locale);
   return {
     name: tr("Your name"),
     email: tr("Work email"),
-    consent: academy
-      ? tr(
-          "I agree to receive occasional emails from Noel D'Costa about new articles, videos and the AI Academy. I can unsubscribe at any time.",
-        )
-      : tr("I agree to receive occasional emails from Noel D'Costa about new articles and videos. I can unsubscribe at any time."),
+    consent: tr("I agree to receive occasional emails from Noel D'Costa about new articles and videos. I can unsubscribe at any time."),
     privacy: tr("Privacy"),
     sending: tr("Sending…"),
     done: tr("You're on the list. New articles and videos will reach your inbox."),
