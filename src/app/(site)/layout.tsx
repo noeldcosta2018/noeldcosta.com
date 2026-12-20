@@ -13,6 +13,7 @@ import ThemeScript from "@/components/site/ThemeScript";
 import PointerLayer from "@/components/site/PointerLayer";
 import { DoodleSprite } from "@/components/doodles/Doodle";
 import ChatWidget from "@/components/site/ChatWidget";
+import RouteScrollReset from "@/components/site/RouteScrollReset";
 import { chatCopy } from "@/components/site/chat-copy";
 import CookieConsent from "@/components/site/CookieConsent";
 import { consentCopy } from "@/components/site/consent-copy";
@@ -107,6 +108,7 @@ export default function SiteRootLayout({
           }}
         />
         {children}
+        <RouteScrollReset />
         <ChatWidget copy={chatCopy("en")} />
         <CookieConsent copy={consentCopy("en")} policyHref="/privacy/" termsHref="/terms/" />
       </body>

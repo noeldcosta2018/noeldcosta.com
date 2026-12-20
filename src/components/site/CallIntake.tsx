@@ -77,7 +77,7 @@ export default function CallIntake() {
       )}
 
       {purpose === "consulting" && (
-        <form className="nd-book-fields" onSubmit={submit} noValidate>
+        <form className="nd-book-fields nd-intake" onSubmit={submit} noValidate>
           <label className="nd-book-input">
             <span>Intent of the meeting</span>
             <textarea required rows={4} value={intent} onChange={(e) => setIntent(e.target.value)} placeholder="What is happening in the programme, and what would make the call worth it?" />
