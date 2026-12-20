@@ -12,9 +12,6 @@ export default function CapabilitiesRow() {
     <FadeUp as="section" className="not-prose nd-block nd-capabilities">
       {CAPABILITIES.map((c) => (
         <div key={c.title} className="nd-card nd-glow">
-          <span className="ico" aria-hidden="true">
-            {c.icon}
-          </span>
           <h3>{c.title}</h3>
           <p className="text">{c.body}</p>
         </div>

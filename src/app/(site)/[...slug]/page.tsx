@@ -5,6 +5,7 @@ import MdxPageLayout from "@/components/MdxPageLayout";
 import CategoryPage from "@/components/CategoryPage";
 import CaseStudyPortfolioPage from "@/components/case-studies/CaseStudyPortfolioPage";
 import CaseStudyArticlePage from "@/components/case-studies/CaseStudyArticlePage";
+import StoryPage, { STORY_SLUG } from "@/components/about/StoryPage";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import {
   CATEGORIES,
@@ -194,6 +195,12 @@ export default async function LocalizedRoute(
   // lists the case-study articles.
   if (slug.length === 1 && lastSlug === CASE_STUDIES_INDEX_SLUG) {
     return <CaseStudyPortfolioPage />;
+  }
+
+  // The English story page (/about/ redirects here) has its own editorial
+  // layout; translated story pages keep the MDX layout.
+  if (slug.length === 1 && lastSlug === STORY_SLUG) {
+    return <StoryPage />;
   }
 
   // Category slug shortcut: /<category-slug> renders the same

@@ -21,13 +21,6 @@ export default function AboutHero() {
           Email me directly
         </a>
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/media/noel-headshot-320.webp"
-        alt="Portrait of Noel D'Costa"
-        width={148}
-        height={148}
-      />
     </FadeUp>
   );
 }

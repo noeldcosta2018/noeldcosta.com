@@ -17,9 +17,9 @@ interface Stat {
 
 const STATS: Stat[] = [
   { value: "$700M+", label: "delivered in transformations" },
-  { value: "25 yrs", label: "across ERP and AI programmes" },
-  { value: "3", label: "credentials: CIMA · AICPA · MAcc" },
-  { value: "6", label: "named clients: EDGE · Etihad · ADNOC · PIF · DXC · UAE Gov" },
+  { value: "25 years", label: "across ERP and AI programmes" },
+  { value: "CIMA · AICPA", label: "Masters in Accounting, Big Four internal audit background" },
+  { value: "6", label: "named clients: EDGE, Etihad, ADNOC, PIF, DXC, UAE Government" },
 ];
 
 export default function CredibilityBand() {

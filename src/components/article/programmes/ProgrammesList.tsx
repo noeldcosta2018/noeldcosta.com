@@ -7,21 +7,11 @@ import { PROGRAMMES, type Programme } from "./data";
  * the title and body. An accent bar marks the row under the pointer.
  */
 
-const CHIP_COLOUR: Record<Programme["badgeType"], string> = {
-  p: "var(--accent)",
-  g: "var(--area-data)",
-  c: "var(--accent2)",
-};
-
 function Row({ p }: { p: Programme }) {
   return (
     <div className="nd-programme">
       <div className="meta">
         <span className="sector">{p.sectorRegion}</span>
-        <span className="nd-chip">
-          <i style={{ background: CHIP_COLOUR[p.badgeType] }} aria-hidden="true" />
-          {p.badge}
-        </span>
       </div>
       <h3>{p.title}</h3>
       {p.body.map((para, i) => (
