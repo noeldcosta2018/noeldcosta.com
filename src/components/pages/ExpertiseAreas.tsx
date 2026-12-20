@@ -1,9 +1,5 @@
-import Link from "next/link";
-import { translator } from "@/i18n";
-import type { Locale } from "@/lib/locales";
-import { localizeHref } from "@/lib/link-repair";
 
-// Anchored expertise sections on /erp-ai-services/ in every published
+// Expertise areas shown on /erp-ai-services/ (rendered by ExpertiseHub) in every published
 // language. The English strings are keys into src/i18n/locales/<locale>.json;
 // anchors (ids) stay English so menu links work in every locale. Each anchor is a
 // destination in the Expertise menu. Copy comes from the approved revamp plan
@@ -12,7 +8,7 @@ import { localizeHref } from "@/lib/link-repair";
 // recommendations (10 December 2026); no claims
 // beyond them.
 
-type Item = {
+export type Item = {
   id: string;
   title: string;
   text: string;
@@ -20,9 +16,9 @@ type Item = {
   /** A short sourced proof line under the text: client and scale. */
   proof?: string;
 };
-type Area = { id: string; num: string; name: string; color: string; claim: string; items: Item[] };
+export type Area = { id: string; num: string; name: string; color: string; claim: string; items: Item[] };
 
-const AREAS: Area[] = [
+export const AREAS: Area[] = [
   {
     id: "enterprise-applications",
     num: "01",
@@ -125,38 +121,3 @@ const AREAS: Area[] = [
     ],
   },
 ];
-
-export default function ExpertiseAreas({ locale = "en", prefix = null }: { locale?: Locale; prefix?: string | null }) {
-  const t = translator(locale);
-  const href = (h: string) => localizeHref(prefix, h);
-  return (
-    <div className="nd-areas">
-      {AREAS.map((area) => (
-        <section key={area.id} id={area.id} className="nd-area" aria-labelledby={`${area.id}-title`}>
-          <div className="nd-area-top">
-            <span className="nd-card-band" style={{ background: area.color }} aria-hidden="true" />
-            <span className="num">{area.num}</span>
-            <h2 id={`${area.id}-title`} className="nd-display">
-              {t(area.name)}
-            </h2>
-            <p className="claim">{t(area.claim)}</p>
-          </div>
-          <ul className="nd-area-items">
-            {area.items.map((item) => (
-              <li key={item.id} id={item.id} className="nd-card nd-glow">
-                <h3>{t(item.title)}</h3>
-                <p className="text">{t(item.text)}</p>
-                {item.link && (
-                  <Link className="nd-textlink" href={href(item.link.href)}>
-                    {t(item.link.label)} <span aria-hidden="true">→</span>
-                  </Link>
-                )}
-                {item.proof && <p className="proof">{t(item.proof)}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  );
-}

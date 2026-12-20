@@ -4,10 +4,10 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageBanner, { type Crumb } from "@/components/site/PageBanner";
 import SideRail from "@/components/site/SideRail";
-import { CloseBand } from "@/components/home/HomeSections";
+import { CloseBand, WorkingWithMe } from "@/components/home/HomeSections";
 import ArticlesLibrary, { getLibrary } from "@/components/pages/ArticlesLibrary";
 import AiProjects from "@/components/pages/AiProjects";
-import ExpertiseAreas from "@/components/pages/ExpertiseAreas";
+import ExpertiseHub from "@/components/pages/ExpertiseHub";
 import ComingSoon from "@/components/pages/ComingSoon";
 import { getPage, type PageRecord } from "@/lib/content";
 import { getArticleMessages } from "@/lib/article-localization";
@@ -201,13 +201,6 @@ export default function MdxPageLayout({
     : isLibrary
     ? getLibrary(page.locale).map((g) => ({ id: g.id, label: tr(g.title) }))
     : [
-        ...(isExpertiseHub
-          ? [
-              { id: "enterprise-applications", label: tr("Enterprise applications") },
-              { id: "data-and-analytics", label: tr("Data & analytics") },
-              { id: "ai", label: tr("AI") },
-            ]
-          : []),
         ...headings
           .filter((h) => h.level === 2 && !/^[\s\d.):#-]*$/.test(h.text))
           .map((h) => ({ id: h.id, label: h.text })),
@@ -227,6 +220,13 @@ export default function MdxPageLayout({
     <>
       <Nav locale={page.locale} languages={languages} />
       <main id="main-content" className="nd-main">
+        {isExpertiseHub ? (
+          <>
+            <ExpertiseHub locale={page.locale} prefix={prefix} title={title} lede={lede} />
+            <WorkingWithMe locale={page.locale} />
+          </>
+        ) : (
+        <>
         <PageBanner
           label={title}
           crumbs={crumbs}
@@ -272,7 +272,6 @@ export default function MdxPageLayout({
                 <img src={fm.hero} alt={fm.title} />
               </figure>
             )}
-            {isExpertiseHub && <ExpertiseAreas locale={page.locale} prefix={prefix} />}
             {isLibrary && <ArticlesLibrary locale={page.locale} />}
             {isCaseStudies && <AiProjects locale={page.locale} level={2} />}
             {isPartners && !body && (
@@ -294,6 +293,8 @@ export default function MdxPageLayout({
             )}
           </div>
         </div>
+        </>
+        )}
         {!isContact && <CloseBand locale={page.locale} />}
       </main>
       <Footer locale={page.locale} />

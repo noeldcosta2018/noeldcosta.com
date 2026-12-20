@@ -10,6 +10,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageBanner from "@/components/site/PageBanner";
 import { CloseBand } from "@/components/home/HomeSections";
+import CaseStudyCategory from "@/components/case-studies/CaseStudyCategory";
 import {
   CATEGORIES,
   getPostsByCategory,
@@ -266,11 +267,17 @@ export default function CategoryPage({ category, locale = "en" }: { category: st
   const otherCategories = ALL_CATEGORIES.filter((c) => c.slug !== category);
   const tagline = tr(CATEGORY_TAGLINES[category] ?? "Practical. Not theoretical.");
   const latest = posts[0]?.frontmatter.date;
+  // English case-study archive: its own reading-list layout (Noel, 20 Dec 2026).
+  const caseLayout = category === "sap-case-studies" && locale === "en";
 
   return (
     <>
       <Nav locale={locale} languages={interfaceAlternates(englishPath)} />
       <main id="main-content" className="nd-main">
+        {caseLayout ? (
+          <CaseStudyCategory posts={posts} description={tr(meta.description)} />
+        ) : (
+        <>
         <PageBanner
           label={label}
           crumbs={[{ label: tr("Articles"), href: href(ARTICLES_INDEX) }, { label: tr("Category") }]}
@@ -369,6 +376,9 @@ export default function CategoryPage({ category, locale = "en" }: { category: st
             </ul>
           </div>
         </section>
+
+        </>
+        )}
 
         <section className="nda-section tight" aria-label={tr("About the author and other categories")}>
           <div className="nda-wrap" style={{ display: "grid", gap: 24 }}>
