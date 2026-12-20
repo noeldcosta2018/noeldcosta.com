@@ -29,16 +29,22 @@ export default function CallIntake() {
   const [email, setEmail] = useState("");
   const [intent, setIntent] = useState("");
   const [extra, setExtra] = useState<Record<string, string>>({});
-  const [error, setError] = useState("");
+  // The problem is shown under the field it belongs to, and that field gets the
+  // cursor (Noel, 20 Dec 2026: one message by the button read like a box to type in).
+  const [error, setError] = useState<{ field: string; message: string } | null>(null);
   const [bookingUrl, setBookingUrl] = useState("");
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!name.trim()) return setError("Please add your name.");
-    if (!EMAIL_RE.test(email.trim())) return setError("Please check your email address.");
-    if (!extra.company?.trim()) return setError("Please add your organisation.");
-    if (intent.trim().length < MIN_INTENT) return setError(`Please describe what you want from the call in a sentence or two (at least ${MIN_INTENT} characters).`);
-    setError("");
+    const fail = (field: string, message: string) => {
+      setError({ field, message });
+      document.getElementById(`intake-${field}`)?.focus();
+    };
+    if (intent.trim().length < MIN_INTENT) return fail("intent", `Write a sentence or two in this box about what you want from the call (at least ${MIN_INTENT} characters).`);
+    if (!extra.company?.trim()) return fail("company", "Please add your organisation.");
+    if (!name.trim()) return fail("name", "Please add your name.");
+    if (!EMAIL_RE.test(email.trim())) return fail("email", "Please check your email address.");
+    setError(null);
     const answers = FIELDS.map((f) => [f.label, extra[f.key] ?? ""]).filter(([, a]) => a.trim());
     setBookingUrl(consultingBookingUrl(CONSULTING_CAL_URL, { name: name.trim(), email: email.trim(), intent, answers }));
   }
@@ -80,7 +86,8 @@ export default function CallIntake() {
         <form className="nd-book-fields nd-intake" onSubmit={submit} noValidate>
           <label className="nd-book-input">
             <span>Intent of the meeting</span>
-            <textarea required rows={4} value={intent} onChange={(e) => setIntent(e.target.value)} placeholder="What is happening in the programme, and what would make the call worth it?" />
+            <textarea id="intake-intent" required rows={4} aria-invalid={error?.field === "intent" || undefined} value={intent} onChange={(e) => setIntent(e.target.value)} placeholder="What is happening in the programme, and what would make the call worth it?" />
+            {error?.field === "intent" && <em className="nd-field-error" role="alert">{error.message}</em>}
           </label>
           {FIELDS.map((f) => (
             <label className="nd-book-input" key={f.key}>
@@ -91,19 +98,21 @@ export default function CallIntake() {
                   {f.options.map((o) => <option key={o}>{o}</option>)}
                 </select>
               ) : (
-                <input value={extra[f.key] ?? ""} placeholder={f.placeholder} onChange={(e) => setExtra({ ...extra, [f.key]: e.target.value })} />
+                <input id={`intake-${f.key}`} aria-invalid={error?.field === f.key || undefined} value={extra[f.key] ?? ""} placeholder={f.placeholder} onChange={(e) => setExtra({ ...extra, [f.key]: e.target.value })} />
               )}
+              {error?.field === f.key && <em className="nd-field-error" role="alert">{error.message}</em>}
             </label>
           ))}
           <label className="nd-book-input">
             <span>Your name</span>
-            <input required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+            <input id="intake-name" required autoComplete="name" aria-invalid={error?.field === "name" || undefined} value={name} onChange={(e) => setName(e.target.value)} />
+            {error?.field === "name" && <em className="nd-field-error" role="alert">{error.message}</em>}
           </label>
           <label className="nd-book-input">
             <span>Work email</span>
-            <input required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input id="intake-email" required type="email" autoComplete="email" aria-invalid={error?.field === "email" || undefined} value={email} onChange={(e) => setEmail(e.target.value)} />
+            {error?.field === "email" && <em className="nd-field-error" role="alert">{error.message}</em>}
           </label>
-          {error && <p className="nd-book-error" role="alert">{error}</p>}
           <div className="nd-book-actions">
             <button type="submit" className="nd-btn nd-btn-accent">Choose a time</button>
           </div>
