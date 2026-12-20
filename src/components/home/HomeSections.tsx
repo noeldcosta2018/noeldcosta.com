@@ -7,6 +7,7 @@ import { getPost, type Locale } from "@/lib/content";
 import { localizeHref } from "@/lib/link-repair";
 import { publicPrefixFromContentLocale } from "@/lib/locale-url";
 import AiProjects from "@/components/pages/AiProjects";
+import { heroAvailable, libraryThumb } from "@/components/pages/ArticlesLibrary";
 import Doodle, { HandNote } from "@/components/doodles/Doodle";
 import { TESTIMONIALS } from "@/components/article/testimonials/data";
 import References, { type Reference } from "./References";
@@ -674,7 +675,10 @@ export function ArticlesAndTools({ locale }: L) {
     const target = href(path);
     const localized = target !== path && locale && locale !== "en" ? getPost(r.slug, locale) : null;
     const title = localized && !localized.isFallback ? localized.frontmatter.h1 || localized.frontmatter.title : tr(r.title);
-    return { ...r, href: target, title };
+    // The same original still life the articles library shows for this article.
+    const hero = getPost(r.slug, "en")?.frontmatter.hero;
+    const pic = libraryThumb(r.slug) ?? (heroAvailable(hero) && hero ? { src: hero, srcSmall: hero } : undefined);
+    return { ...r, href: target, title, pic };
   });
   return (
     <section data-tone="light" className="nd-section" id="articles" aria-labelledby="read-title">
@@ -685,11 +689,25 @@ export function ArticlesAndTools({ locale }: L) {
           lede={tr("Articles, calculators and books I wrote for people making these decisions.")}
           link={{ label: tr("All articles"), href: href(ARTICLES_INDEX) }}
         />
-        {/* Each article with the picture from its own page (6 Dec 2026). */}
+        {/* Each article with its library picture (19 Dec 2026). */}
         <ul className="nd-reads">
           {reads.map((r) => (
             <li key={r.slug}>
               <Link href={r.href}>
+                {r.pic && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    className="shot"
+                    src={r.pic.srcSmall}
+                    srcSet={r.pic.src === r.pic.srcSmall ? undefined : `${r.pic.srcSmall} 640w, ${r.pic.src} 1280w`}
+                    sizes="(min-width: 900px) 380px, 92vw"
+                    alt=""
+                    width={640}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
                 <div className="body">
                   <h3>{r.title}</h3>
                   <p>{tr(r.text)}</p>

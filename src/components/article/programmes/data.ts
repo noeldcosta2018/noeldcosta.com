@@ -17,7 +17,7 @@ export interface Programme {
 
 export const PROGRAMMES: Programme[] = [
   {
-    sectorRegion: "SUPPLY CHAIN · DUBAI",
+    sectorRegion: "Supply chain · Dubai",
     badge: "RECOVERY",
     badgeType: "c",
     title: "The 2am call from Dubai",
@@ -27,7 +27,7 @@ export const PROGRAMMES: Programme[] = [
     ],
   },
   {
-    sectorRegion: "RETAIL · GCC",
+    sectorRegion: "Retail · GCC",
     badge: "LEGACY REPLACEMENT",
     badgeType: "p",
     title: "The retail chain restarting every Friday",
@@ -37,7 +37,7 @@ export const PROGRAMMES: Programme[] = [
     ],
   },
   {
-    sectorRegion: "PUBLIC SECTOR · TELECOM",
+    sectorRegion: "Public sector · Telecom",
     badge: "S/4HANA BUILD",
     badgeType: "g",
     title: "The S/4HANA telecom programme",
@@ -47,7 +47,7 @@ export const PROGRAMMES: Programme[] = [
     ],
   },
   {
-    sectorRegion: "PUBLIC SECTOR · AVIATION",
+    sectorRegion: "Public sector · Aviation",
     badge: "DATA PLATFORM",
     badgeType: "p",
     title: "The aviation data warehouse",
@@ -56,7 +56,7 @@ export const PROGRAMMES: Programme[] = [
     ],
   },
   {
-    sectorRegion: "RETAIL · RIYADH",
+    sectorRegion: "Retail · Riyadh",
     badge: "AI ON ERP",
     badgeType: "g",
     title: "The Riyadh retail AI inventory project",
@@ -65,7 +65,7 @@ export const PROGRAMMES: Programme[] = [
     ],
   },
   {
-    sectorRegion: "GOVERNMENT · CITIZEN SERVICES",
+    sectorRegion: "Government · Citizen services",
     badge: "AGENTIC AI",
     badgeType: "g",
     title: "The government chatbot that actually helped",

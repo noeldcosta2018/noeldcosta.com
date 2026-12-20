@@ -56,6 +56,8 @@ const SECTION_HREF: Record<string, string> = {
 const LIBRARY_SLUG = "best-sap-articles-for-implementation-noel-dcosta";
 const PARTNERS_SLUG = "all-our-partners";
 const EXPERTISE_SLUG = "erp-ai-services";
+/** The story page (/about/ redirects here) gets an editorial layout without the contents rail. */
+const STORY_SLUG = "sap-erp-consultant-my-story-noel-dcosta";
 
 function sentenceCase(label: string): string {
   if (/^(AI|SAP|ERP)\b/.test(label)) return label;
@@ -192,9 +194,12 @@ export default function MdxPageLayout({
   const isCaseStudies = fm.slug === "case-studies";
   const isPartners = fm.slug === PARTNERS_SLUG;
   const isExpertiseHub = fm.slug === EXPERTISE_SLUG;
+  const isStory = fm.slug === STORY_SLUG;
 
   const headings = body ? extractHeadings(body) : [];
-  const railItems = isLibrary
+  const railItems = isStory
+    ? []
+    : isLibrary
     ? getLibrary(page.locale).map((g) => ({ id: g.id, label: tr(g.title) }))
     : [
         ...(isExpertiseHub
@@ -242,7 +247,7 @@ export default function MdxPageLayout({
           )}
         </PageBanner>
 
-        <div className={railItems.length > 1 ? "nd-frame" : "nd-frame nd-frame-single"}>
+        <div className={railItems.length > 1 ? "nd-frame" : isStory ? "nd-frame nd-frame-single nd-story" : "nd-frame nd-frame-single"}>
           {railItems.length > 1 && (
             <SideRail
               back={section ? { label: tr(section.section), href: lhref(SECTION_HREF[section.section] ?? "/") } : { label: messages.home, href: lhref("/") }}

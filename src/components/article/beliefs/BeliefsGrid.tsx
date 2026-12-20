@@ -12,7 +12,6 @@ function Card({ b }: { b: Belief }) {
     <div className="nd-card nd-glow">
       <div className="top">
         <span className="num">{b.num}</span>
-        <span className="nd-label">I believe</span>
       </div>
       <h3>{b.title}</h3>
       <p className="text">{b.body}</p>
